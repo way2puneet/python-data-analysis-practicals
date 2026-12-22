@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.4: Combine a DataFrame with a Series | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 5.4 of Python for Data Analysis and Visualization: Program to Combine a DataFrame with a Series">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch05.html">Chapter 5</a> &rsaquo; Program 5.4</p>
+<p class="kicker">Chapter 5 &middot; Pandas Data Operations &middot; Program 4 of 11</p>
+<h1><span class="num">Program 5.4</span> Combine a DataFrame with a Series</h1>
+<p class="sec">Section 5.2 Arithmetic and Data Alignment &middot; 4. Arithmetic between a DataFrame and a Series</p>
+<section><h2>About this program</h2><p>To match the Series with the row labels instead, the arithmetic method is used with the argument axis=&quot;index&quot;. Program 5.4 calculates the sales value of each product, in ₹ thousand, from a price list, and then the number of units sold per salesperson in each month.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c05p04.py">
+ <div class="codehead"><span class="fname">c05p04.py <small>11 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c05p04.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"TV"</span><span class="p">:</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">10</span><span class="p">],</span> <span class="s2">"Fridge"</span><span class="p">:</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">9</span><span class="p">]},</span>
+                     <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">])</span>
+
+<span class="n">price</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"TV"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"Fridge"</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span> <span class="s2">"AC"</span><span class="p">:</span> <span class="mi">40</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span> <span class="o">*</span> <span class="n">price</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">staff</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"Jan"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="n">staff</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"index"</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+sales = pd.DataFrame({&quot;TV&quot;: [12, 15, 10], &quot;Fridge&quot;: [8, 6, 9]},
+                     index=[&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;])
+
+price = pd.Series({&quot;TV&quot;: 30, &quot;Fridge&quot;: 25, &quot;AC&quot;: 40})
+print(sales * price)
+print()
+
+staff = pd.Series({&quot;Jan&quot;: 2, &quot;Feb&quot;: 3, &quot;Mar&quot;: 2})
+print(sales.div(staff, axis=&quot;index&quot;))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c05p04.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>     AC  Fridge   TV
+Jan NaN     200  360
+Feb NaN     150  450
+Mar NaN     225  300
+
+      TV  Fridge
+Jan  6.0     4.0
+Feb  5.0     2.0
+Mar  5.0     4.5</pre></details></section>
+<section><h2>How the program works</h2><p>The label AC of price has no matching column in sales, so an AC column appears filled with NaN, which shows that the columns of the result are the union of the column names and the Series labels. In the second result, axis=&quot;index&quot; matches staff with the row labels, so every value of Jan is divided by 2, every value of Feb by 3 and every value of Mar by 2.</p><p>Arithmetic with alignment produces totals and differences that are correct for every label, but the labels in the result often appear in an order that is not useful for reading, such as months in alphabetical order. Arranging the rows in a meaningful order, and giving each value a position number, is the work of sorting and ranking.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+sales = pd.DataFrame({&quot;TV&quot;: [12, 15, 10], &quot;Fridge&quot;: [8, 6, 9]},
+                     index=[&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;])
+
+price = pd.Series({&quot;TV&quot;: 30, &quot;Fridge&quot;: 25, &quot;AC&quot;: 40})
+print(sales * price)
+print()
+
+staff = pd.Series({&quot;Jan&quot;: 2, &quot;Feb&quot;: 3, &quot;Mar&quot;: 2})
+print(sales.div(staff, axis=&quot;index&quot;))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c05p03.html"><small>&larr; Previous</small>Program 5.3</a><a class="pn next" href="c05p05.html"><small>Next &rarr;</small>Program 5.5</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

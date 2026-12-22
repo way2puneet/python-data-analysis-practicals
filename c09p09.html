@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 9.9: Fill the Gaps of a Series and a DataFrame | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 9.9 of Python for Data Analysis and Visualization: Program to Fill the Gaps of a Series and a DataFrame">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch09.html">Chapter 9</a> &rsaquo; Program 9.9</p>
+<p class="kicker">Chapter 9 &middot; Combining Datasets &middot; Program 9 of 9</p>
+<h1><span class="num">Program 9.9</span> Fill the Gaps of a Series and a DataFrame</h1>
+<p class="sec">Section 9.4 Combining Data with Overlap &middot; 2. Filling the Gaps of a DataFrame</p>
+<section><h2>About this program</h2><p>For two DataFrames, combine_first() matches the values by row label and column name together. Program 9.9 combines two partial records of the same students, indexed by roll number. The office record has no city for roll number 101 and no phone number for roll number 102, while the department record includes roll number 104, a student missing from the office record.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c09p09.py">
+ <div class="codehead"><span class="fname">c09p09.py <small>16 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c09p09.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># Rainfall (mm) on the first days of June</span>
+<span class="n">main</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="n">backup</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">11.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">9.0</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">main</span><span class="o">.</span><span class="n">combine_first</span><span class="p">(</span><span class="n">backup</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">office</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"phone"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"9848012345"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="s2">"9959012345"</span><span class="p">],</span>
+                       <span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">]},</span>
+                      <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">103</span><span class="p">])</span>
+<span class="n">dept</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"phone"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"9000011111"</span><span class="p">,</span> <span class="s2">"9440012345"</span><span class="p">,</span> <span class="s2">"9866012345"</span><span class="p">],</span>
+                     <span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Visakhapatnam"</span><span class="p">,</span> <span class="s2">"Tenali"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">]},</span>
+                    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">104</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">office</span><span class="o">.</span><span class="n">combine_first</span><span class="p">(</span><span class="n">dept</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+import pandas as pd
+
+# Rainfall (mm) on the first days of June
+main = pd.Series([12.0, np.nan, 8.5, np.nan], index=[1, 2, 3, 4])
+backup = pd.Series([11.0, 4.0, 9.0, 6.5, 2.0], index=[1, 2, 3, 4, 5])
+print(main.combine_first(backup))
+print()
+
+office = pd.DataFrame({&quot;phone&quot;: [&quot;9848012345&quot;, np.nan, &quot;9959012345&quot;],
+                       &quot;city&quot;: [np.nan, &quot;Guntur&quot;, &quot;Nellore&quot;]},
+                      index=[101, 102, 103])
+dept = pd.DataFrame({&quot;phone&quot;: [&quot;9000011111&quot;, &quot;9440012345&quot;, &quot;9866012345&quot;],
+                     &quot;city&quot;: [&quot;Visakhapatnam&quot;, &quot;Tenali&quot;, &quot;Tirupati&quot;]},
+                    index=[101, 102, 104])
+print(office.combine_first(dept))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c09p09.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>1    12.0
+2     4.0
+3     8.5
+4     6.5
+5     2.0
+dtype: float64
+
+          phone           city
+101  9848012345  Visakhapatnam
+102  9440012345         Guntur
+103  9959012345        Nellore
+104  9866012345       Tirupati</pre></details></section>
+<section><h2>How the program works</h2><p>In the first result, days 2 and 4 are taken from the backup gauge, and day 5 is added. In the second result, roll number 101 keeps the office phone number and receives the city from dept, while the department values 9000011111 and Tenali are not used, because the office already holds values for those cells. The method fillna() would also fill the gaps of office, but it never adds rows, whereas combine_first() adds roll number 104, which only dept holds.</p><p>In simple words, combine_first() treats the calling object as the main source and the other object as a reserve from which only the missing values are taken.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+import pandas as pd
+
+# Rainfall (mm) on the first days of June
+main = pd.Series([12.0, np.nan, 8.5, np.nan], index=[1, 2, 3, 4])
+backup = pd.Series([11.0, 4.0, 9.0, 6.5, 2.0], index=[1, 2, 3, 4, 5])
+print(main.combine_first(backup))
+print()
+
+office = pd.DataFrame({&quot;phone&quot;: [&quot;9848012345&quot;, np.nan, &quot;9959012345&quot;],
+                       &quot;city&quot;: [np.nan, &quot;Guntur&quot;, &quot;Nellore&quot;]},
+                      index=[101, 102, 103])
+dept = pd.DataFrame({&quot;phone&quot;: [&quot;9000011111&quot;, &quot;9440012345&quot;, &quot;9866012345&quot;],
+                     &quot;city&quot;: [&quot;Visakhapatnam&quot;, &quot;Tenali&quot;, &quot;Tirupati&quot;]},
+                    index=[101, 102, 104])
+print(office.combine_first(dept))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy, pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c09p08.html"><small>&larr; Previous</small>Program 9.8</a><a class="pn next" href="c10p01.html"><small>Next &rarr;</small>Program 10.1</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

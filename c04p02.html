@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.2: Create a Series from a List | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 4.2 of Python for Data Analysis and Visualization: Program to Create a Series from a List">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch04.html">Chapter 4</a> &rsaquo; Program 4.2</p>
+<p class="kicker">Chapter 4 &middot; Pandas Data Structures and Selection &middot; Program 2 of 17</p>
+<h1><span class="num">Program 4.2</span> Create a Series from a List</h1>
+<p class="sec">Section 4.3 Series &middot; 2. Creating a Series from a List</p>
+<section><h2>About this program</h2><p>A Series is created with the function pd.Series(). When a Python list is passed to it, the list elements become the values, in the same order, and pandas attaches a default index of whole numbers from 0 to n − 1, where n is the number of values. Program 4.2 creates a Series of the marks of four students.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c04p02.py">
+ <div class="codehead"><span class="fname">c04p02.py <small>7 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c04p02.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">marks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">90</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Values:"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Index:"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Data type:"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+marks = pd.Series([78, 85, 62, 90])
+print(marks)
+print(&quot;Values:&quot;, marks.values)
+print(&quot;Index:&quot;, marks.index)
+print(&quot;Data type:&quot;, marks.dtype)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c04p02.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>0    78
+1    85
+2    62
+3    90
+dtype: int64
+Values: [78 85 62 90]
+Index: RangeIndex(start=0, stop=4, step=1)
+Data type: int64</pre></details></section>
+<section><h2>How the program works</h2><p>The attribute values returns the marks as a NumPy array, which is why they are printed inside square brackets without commas. The attribute index returns a RangeIndex with start 0, stop 4 and step 1; the stop value is excluded.</p><p>A Series of text values is created in the same way; in pandas 3, text values are stored with the dtype str.</p><p>The default labels 0, 1, 2 carry no meaning of their own. A more useful index is supplied with the argument index=, a list of labels, and a name with the argument name=. <a href="c04p03.html">Program 4.3</a> stores the rainfall of four cities of Andhra Pradesh in a Series labelled by city.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+marks = pd.Series([78, 85, 62, 90])
+print(marks)
+print(&quot;Values:&quot;, marks.values)
+print(&quot;Index:&quot;, marks.index)
+print(&quot;Data type:&quot;, marks.dtype)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c04p01.html"><small>&larr; Previous</small>Program 4.1</a><a class="pn next" href="c04p03.html"><small>Next &rarr;</small>Program 4.3</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

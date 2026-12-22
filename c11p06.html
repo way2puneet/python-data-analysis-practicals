@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 11.6: Draw a Pie Chart with Percentages and an Exploded Slice | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 11.6 of Python for Data Analysis and Visualization: Program to Draw a Pie Chart with Percentages and an Exploded Slice">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch11.html">Chapter 11</a> &rsaquo; Program 11.6</p>
+<p class="kicker">Chapter 11 &middot; Data Visualization with Matplotlib &middot; Program 6 of 12</p>
+<h1><span class="num">Program 11.6</span> Draw a Pie Chart with Percentages and an Exploded Slice</h1>
+<p class="sec">Section 11.3.3 Pie Chart</p>
+<section><h2>About this program</h2><p>startangle: The angle in degrees, measured counter-clockwise from the 3 o&#x27;clock position, at which the first slice begins. The value 90 makes the first slice begin at the top of the circle, the 12 o&#x27;clock position.</p><p>Program 11.6 draws the monthly expenditure of a family in Tirupati with these three arguments and highlights the slice for education.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c11p06.py">
+ <div class="codehead"><span class="fname">c11p06.py <small>9 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c11p06.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Rent"</span><span class="p">,</span> <span class="s2">"Food"</span><span class="p">,</span> <span class="s2">"Education"</span><span class="p">,</span> <span class="s2">"Transport"</span><span class="p">,</span> <span class="s2">"Savings"</span><span class="p">]</span>
+<span class="n">amount</span> <span class="o">=</span> <span class="p">[</span><span class="mi">12000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="mi">8000</span><span class="p">,</span> <span class="mi">4000</span><span class="p">,</span> <span class="mi">6000</span><span class="p">]</span>
+<span class="n">gap</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">pie</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">items</span><span class="p">,</span> <span class="n">autopct</span><span class="o">=</span><span class="s2">"</span><span class="si">%1.1f%%</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">explode</span><span class="o">=</span><span class="n">gap</span><span class="p">,</span> <span class="n">startangle</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre>
+ <textarea class="src" hidden>import matplotlib.pyplot as plt
+
+items = [&quot;Rent&quot;, &quot;Food&quot;, &quot;Education&quot;, &quot;Transport&quot;, &quot;Savings&quot;]
+amount = [12000, 10000, 8000, 4000, 6000]
+gap = [0, 0, 0.1, 0, 0]
+
+plt.pie(amount, labels=items, autopct=&quot;%1.1f%%&quot;,
+        explode=gap, startangle=90)
+plt.show()</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c11p06.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure></section>
+<section><h2>How the program works</h2><p>The argument autopct prints the percentages 30.0%, 25.0%, 20.0%, 10.0% and 15.0% inside the slices of Fig. 11.8. The list gap has 0.1 in its third position, so only the slice for Education is pulled outward. With startangle=90, the slice for Rent begins at the top of the circle and runs counter-clockwise.</p><p>Pie charts are easy to understand when they have only a few categories, but the eye judges angles less accurately than lengths. When there are more than about five or six categories, or when two slices have nearly equal values, the slices become difficult to compare, and a bar chart of the same values generally shows the differences more clearly.</p><p>The charts drawn so far show the data correctly, but none of them states what it shows. They have no title, axis labels or legend. These details are added by customizing the chart.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import matplotlib.pyplot as plt
+
+items = [&quot;Rent&quot;, &quot;Food&quot;, &quot;Education&quot;, &quot;Transport&quot;, &quot;Savings&quot;]
+amount = [12000, 10000, 8000, 4000, 6000]
+gap = [0, 0, 0.1, 0, 0]
+
+plt.pie(amount, labels=items, autopct=&quot;%1.1f%%&quot;,
+        explode=gap, startangle=90)
+plt.show()</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: matplotlib. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c11p05.html"><small>&larr; Previous</small>Program 11.5</a><a class="pn next" href="c11p07.html"><small>Next &rarr;</small>Program 11.7</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

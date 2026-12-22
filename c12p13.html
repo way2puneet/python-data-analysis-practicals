@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 12.13: Create a Dashboard of Four Charts | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 12.13 of Python for Data Analysis and Visualization: Program to Create a Dashboard of Four Charts">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch12.html">Chapter 12</a> &rsaquo; Program 12.13</p>
+<p class="kicker">Chapter 12 &middot; Data Visualization with Seaborn and Plotly &middot; Program 13 of 13</p>
+<h1><span class="num">Program 12.13</span> Create a Dashboard of Four Charts</h1>
+<p class="sec">Section 12.5.2 Dashboards &middot; 1. Arranging Several Charts in One Dashboard</p>
+<section><h2>About this program</h2><p>go.Pie(): It draws a pie chart from labels=, the category names, and values=, the amounts; textinfo=&quot;label+percent&quot; writes the name and the percentage on each slice.</p><p>Each trace is placed in its cell with fig.add_trace(trace, row=r, col=c), where the row and column numbers start from 1. Finally, fig.update_layout() sets the properties of the whole figure: height= gives its height in pixels, title_text= gives the main title of the dashboard, and showlegend=False hides the legend when the subplot titles already describe the charts. Program 12.13 builds a sales dashboard of a store with four charts.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c12p13.py">
+ <div class="codehead"><span class="fname">c12p13.py <small>30 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c12p13.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">plotly.subplots</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_subplots</span>
+
+<span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">,</span> <span class="s2">"Apr"</span><span class="p">,</span> <span class="s2">"May"</span><span class="p">,</span> <span class="s2">"Jun"</span><span class="p">]</span>
+<span class="n">sales</span> <span class="o">=</span> <span class="p">[</span><span class="mi">420</span><span class="p">,</span> <span class="mi">455</span><span class="p">,</span> <span class="mi">510</span><span class="p">,</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">560</span><span class="p">,</span> <span class="mi">605</span><span class="p">]</span>
+<span class="n">cities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">]</span>
+<span class="n">city_sales</span> <span class="o">=</span> <span class="p">[</span><span class="mi">605</span><span class="p">,</span> <span class="mi">470</span><span class="p">,</span> <span class="mi">390</span><span class="p">,</span> <span class="mi">430</span><span class="p">]</span>
+<span class="n">categories</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Groceries"</span><span class="p">,</span> <span class="s2">"Clothing"</span><span class="p">,</span> <span class="s2">"Electronics"</span><span class="p">,</span> <span class="s2">"Stationery"</span><span class="p">]</span>
+<span class="n">category_sales</span> <span class="o">=</span> <span class="p">[</span><span class="mi">540</span><span class="p">,</span> <span class="mi">260</span><span class="p">,</span> <span class="mi">380</span><span class="p">,</span> <span class="mi">120</span><span class="p">]</span>
+<span class="n">customers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">210</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">260</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">240</span><span class="p">]</span>
+<span class="n">daily_sales</span> <span class="o">=</span> <span class="p">[</span><span class="mi">38</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">58</span><span class="p">]</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">make_subplots</span><span class="p">(</span><span class="n">rows</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">cols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                    <span class="n">subplot_titles</span><span class="o">=</span><span class="p">(</span><span class="s2">"Monthly Sales"</span><span class="p">,</span> <span class="s2">"Sales by City"</span><span class="p">,</span>
+                                    <span class="s2">"Sales by Category"</span><span class="p">,</span>
+                                    <span class="s2">"Customers and Daily Sales"</span><span class="p">),</span>
+                    <span class="n">specs</span><span class="o">=</span><span class="p">[[{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"xy"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"xy"</span><span class="p">}],</span>
+                           <span class="p">[{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"domain"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"xy"</span><span class="p">}]])</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">months</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">sales</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"lines+markers"</span><span class="p">,</span>
+                         <span class="n">name</span><span class="o">=</span><span class="s2">"Monthly sales"</span><span class="p">),</span> <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Bar</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">cities</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">city_sales</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"City sales"</span><span class="p">),</span>
+              <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Pie</span><span class="p">(</span><span class="n">labels</span><span class="o">=</span><span class="n">categories</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">category_sales</span><span class="p">,</span>
+                     <span class="n">textinfo</span><span class="o">=</span><span class="s2">"label+percent"</span><span class="p">),</span> <span class="n">row</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_trace</span><span class="p">(</span><span class="n">go</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">customers</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">daily_sales</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+                         <span class="n">name</span><span class="o">=</span><span class="s2">"Daily sales"</span><span class="p">),</span> <span class="n">row</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">650</span><span class="p">,</span> <span class="n">title_text</span><span class="o">=</span><span class="s2">"Sales Dashboard of a Store"</span><span class="p">,</span>
+                  <span class="n">showlegend</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">write_html</span><span class="p">(</span><span class="s2">"dashboard.html"</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+months = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;]
+sales = [420, 455, 510, 480, 560, 605]
+cities = [&quot;Vijayawada&quot;, &quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Tirupati&quot;]
+city_sales = [605, 470, 390, 430]
+categories = [&quot;Groceries&quot;, &quot;Clothing&quot;, &quot;Electronics&quot;, &quot;Stationery&quot;]
+category_sales = [540, 260, 380, 120]
+customers = [150, 210, 180, 260, 300, 240]
+daily_sales = [38, 52, 45, 66, 75, 58]
+
+fig = make_subplots(rows=2, cols=2,
+                    subplot_titles=(&quot;Monthly Sales&quot;, &quot;Sales by City&quot;,
+                                    &quot;Sales by Category&quot;,
+                                    &quot;Customers and Daily Sales&quot;),
+                    specs=[[{&quot;type&quot;: &quot;xy&quot;}, {&quot;type&quot;: &quot;xy&quot;}],
+                           [{&quot;type&quot;: &quot;domain&quot;}, {&quot;type&quot;: &quot;xy&quot;}]])
+fig.add_trace(go.Scatter(x=months, y=sales, mode=&quot;lines+markers&quot;,
+                         name=&quot;Monthly sales&quot;), row=1, col=1)
+fig.add_trace(go.Bar(x=cities, y=city_sales, name=&quot;City sales&quot;),
+              row=1, col=2)
+fig.add_trace(go.Pie(labels=categories, values=category_sales,
+                     textinfo=&quot;label+percent&quot;), row=2, col=1)
+fig.add_trace(go.Scatter(x=customers, y=daily_sales, mode=&quot;markers&quot;,
+                         name=&quot;Daily sales&quot;), row=2, col=2)
+fig.update_layout(height=650, title_text=&quot;Sales Dashboard of a Store&quot;,
+                  showlegend=False)
+fig.show()
+fig.write_html(&quot;dashboard.html&quot;)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c12p13_1.png" alt="Interactive chart drawn by the program" loading="lazy"></figure>
+<p><a class="btn ghost" href="charts/c12p13.html" target="_blank" rel="noopener">Open the interactive chart &#8599;</a> <span class="muted">Point at a mark to see its values; drag to zoom.</span></p></section>
+<section><h2>How the program works</h2><p>The specs list makes the first cell of the second row a &quot;domain&quot; cell for the pie chart, while the other three cells are &quot;xy&quot; cells. The four calls to fig.add_trace() place the line chart, the bar chart, the pie chart and the scatter chart in the cells shown in Fig. 12.16. Every chart of the dashboard keeps its hover box, zoom and pan, and the last statement saves the whole figure as a web page, which is explained next.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+months = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;]
+sales = [420, 455, 510, 480, 560, 605]
+cities = [&quot;Vijayawada&quot;, &quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Tirupati&quot;]
+city_sales = [605, 470, 390, 430]
+categories = [&quot;Groceries&quot;, &quot;Clothing&quot;, &quot;Electronics&quot;, &quot;Stationery&quot;]
+category_sales = [540, 260, 380, 120]
+customers = [150, 210, 180, 260, 300, 240]
+daily_sales = [38, 52, 45, 66, 75, 58]
+
+fig = make_subplots(rows=2, cols=2,
+                    subplot_titles=(&quot;Monthly Sales&quot;, &quot;Sales by City&quot;,
+                                    &quot;Sales by Category&quot;,
+                                    &quot;Customers and Daily Sales&quot;),
+                    specs=[[{&quot;type&quot;: &quot;xy&quot;}, {&quot;type&quot;: &quot;xy&quot;}],
+                           [{&quot;type&quot;: &quot;domain&quot;}, {&quot;type&quot;: &quot;xy&quot;}]])
+fig.add_trace(go.Scatter(x=months, y=sales, mode=&quot;lines+markers&quot;,
+                         name=&quot;Monthly sales&quot;), row=1, col=1)
+fig.add_trace(go.Bar(x=cities, y=city_sales, name=&quot;City sales&quot;),
+              row=1, col=2)
+fig.add_trace(go.Pie(labels=categories, values=category_sales,
+                     textinfo=&quot;label+percent&quot;), row=2, col=1)
+fig.add_trace(go.Scatter(x=customers, y=daily_sales, mode=&quot;markers&quot;,
+                         name=&quot;Daily sales&quot;), row=2, col=2)
+fig.update_layout(height=650, title_text=&quot;Sales Dashboard of a Store&quot;,
+                  showlegend=False)
+fig.show()
+fig.write_html(&quot;dashboard.html&quot;)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: plotly. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c12p12.html"><small>&larr; Previous</small>Program 12.12</a><span></span></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

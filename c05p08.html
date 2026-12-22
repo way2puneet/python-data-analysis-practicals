@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.8: Drop Rows and Columns from a DataFrame | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 5.8 of Python for Data Analysis and Visualization: Program to Drop Rows and Columns from a DataFrame">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch05.html">Chapter 5</a> &rsaquo; Program 5.8</p>
+<p class="kicker">Chapter 5 &middot; Pandas Data Operations &middot; Program 8 of 11</p>
+<h1><span class="num">Program 5.8</span> Drop Rows and Columns from a DataFrame</h1>
+<p class="sec">Section 5.4 Dropping Entries &middot; 3. Dropping Columns</p>
+<section><h2>About this program</h2><p>Columns are dropped by passing their names to the argument columns=, or by passing the names without a keyword together with axis=1, which means the columns. The arguments index= and columns= can also be given in the same call to drop rows and columns at once, as Program 5.8 shows.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c05p08.py">
+ <div class="codehead"><span class="fname">c05p08.py <small>14 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c05p08.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">rain</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"Jun"</span><span class="p">:</span> <span class="p">[</span><span class="mi">110</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">60</span><span class="p">],</span>
+                     <span class="s2">"Jul"</span><span class="p">:</span> <span class="p">[</span><span class="mi">140</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">105</span><span class="p">],</span>
+                     <span class="s2">"Aug"</span><span class="p">:</span> <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">155</span><span class="p">,</span> <span class="mi">120</span><span class="p">],</span>
+                     <span class="s2">"Sep"</span><span class="p">:</span> <span class="p">[</span><span class="mi">180</span><span class="p">,</span> <span class="mi">165</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">130</span><span class="p">]},</span>
+                    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Visakhapatnam"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">,</span>
+                           <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">rain</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"Guntur"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rain</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">"Aug"</span><span class="p">,</span> <span class="s2">"Sep"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rain</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"Tirupati"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Jun"</span><span class="p">,</span> <span class="s2">"Jul"</span><span class="p">]))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+rain = pd.DataFrame({&quot;Jun&quot;: [110, 95, 88, 60],
+                     &quot;Jul&quot;: [140, 160, 150, 105],
+                     &quot;Aug&quot;: [150, 170, 155, 120],
+                     &quot;Sep&quot;: [180, 165, 160, 130]},
+                    index=[&quot;Visakhapatnam&quot;, &quot;Vijayawada&quot;,
+                           &quot;Guntur&quot;, &quot;Tirupati&quot;])
+
+print(rain.drop(index=&quot;Guntur&quot;))
+print()
+print(rain.drop([&quot;Aug&quot;, &quot;Sep&quot;], axis=1))
+print()
+print(rain.drop(index=&quot;Tirupati&quot;, columns=[&quot;Jun&quot;, &quot;Jul&quot;]))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c05p08.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>               Jun  Jul  Aug  Sep
+Visakhapatnam  110  140  150  180
+Vijayawada      95  160  170  165
+Tirupati        60  105  120  130
+
+               Jun  Jul
+Visakhapatnam  110  140
+Vijayawada      95  160
+Guntur          88  150
+Tirupati        60  105
+
+               Aug  Sep
+Visakhapatnam  150  180
+Vijayawada     170  165
+Guntur         155  160</pre></details></section>
+<section><h2>How the program works</h2><p>The first result has no Guntur row, because index=&quot;Guntur&quot; dropped it. The second result drops Aug and Sep, given as a list with axis=1. The third call drops the Tirupati row and the Jun and Jul columns together, leaving three cities with the rainfall of Aug and Sep.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+rain = pd.DataFrame({&quot;Jun&quot;: [110, 95, 88, 60],
+                     &quot;Jul&quot;: [140, 160, 150, 105],
+                     &quot;Aug&quot;: [150, 170, 155, 120],
+                     &quot;Sep&quot;: [180, 165, 160, 130]},
+                    index=[&quot;Visakhapatnam&quot;, &quot;Vijayawada&quot;,
+                           &quot;Guntur&quot;, &quot;Tirupati&quot;])
+
+print(rain.drop(index=&quot;Guntur&quot;))
+print()
+print(rain.drop([&quot;Aug&quot;, &quot;Sep&quot;], axis=1))
+print()
+print(rain.drop(index=&quot;Tirupati&quot;, columns=[&quot;Jun&quot;, &quot;Jul&quot;]))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c05p07.html"><small>&larr; Previous</small>Program 5.7</a><a class="pn next" href="c05p09.html"><small>Next &rarr;</small>Program 5.9</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

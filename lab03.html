@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 3: Practice Indexing, Slicing, Boolean, and Fancy Indexing on ndarrays | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 3: Practice Indexing, Slicing, Boolean, and Fancy Indexing on ndarrays">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 3</p>
+<p class="kicker lab">Lab Practical 3 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 3</span> Practice Indexing, Slicing, Boolean, and Fancy Indexing on ndarrays</h1>
+<p class="sec">Chapter 2: Array Operations and Indexing &middot; Based on Programs <a href="c02p05.html">2.5</a>, <a href="c02p06.html">2.6</a>, <a href="c02p07.html">2.7</a>, <a href="c02p08.html">2.8</a>, <a href="c02p09.html">2.9</a>, <a href="c02p10.html">2.10</a>, <a href="c02p11.html">2.11</a>, <a href="c02p12.html">2.12</a>, <a href="c02p13.html">2.13</a>, <a href="c02p14.html">2.14</a>, <a href="c02p15.html">2.15</a></p>
+<section><h2>Aim</h2><p>To select elements of one- and two-dimensional arrays by position, by slices, by Boolean conditions and by lists of positions.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab03.py">
+ <div class="codehead"><span class="fname">lab03.py <small>60 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab03.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Daily rainfall (mm) at Tirupati for 8 days</span>
+<span class="n">rain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">41</span><span class="p">])</span>
+
+<span class="c1"># Step 1: Indexing with positive and negative positions</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rainfall        :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First day       :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Third day       :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last day        :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="c1"># Step 2: Slicing</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Days 2 to 4     :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First three     :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last three      :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Every other day :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Reversed        :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="c1"># Step 3: Indexing and slicing a two-dimensional array</span>
+<span class="c1"># Rows: students, columns: Maths, Physics, Chemistry</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">91</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">88</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">55</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">73</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">84</span><span class="p">,</span> <span class="mi">92</span><span class="p">,</span> <span class="mi">79</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Marks table:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Row 2, column 3 :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Third row       :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Physics column  :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First two students, last two subjects:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">[:</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">:])</span>
+
+<span class="c1"># Step 4: A slice is a view of the original array</span>
+<span class="n">part</span> <span class="o">=</span> <span class="n">rain</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+<span class="n">part</span><span class="p">[:]</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">After changing the slice:"</span><span class="p">,</span> <span class="n">rain</span><span class="p">)</span>
+<span class="n">rain</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">41</span><span class="p">])</span>   <span class="c1"># restore the data</span>
+<span class="n">safe</span> <span class="o">=</span> <span class="n">rain</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">safe</span><span class="p">[:]</span> <span class="o">=</span> <span class="mi">99</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After changing a copy    :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">)</span>
+
+<span class="c1"># Step 5: Boolean indexing</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Heavy rain (&gt; 30)        :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[</span><span class="n">rain</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Days without rain        :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">rain</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Between 10 and 40        :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[(</span><span class="n">rain</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">rain</span> <span class="o">&lt;=</span> <span class="mi">40</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Below 5 or above 45      :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[(</span><span class="n">rain</span> <span class="o">&lt;</span> <span class="mi">5</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">rain</span> <span class="o">&gt;</span> <span class="mi">45</span><span class="p">)])</span>
+<span class="n">names</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Students with Maths &gt;= 80:"</span><span class="p">,</span> <span class="n">names</span><span class="p">[</span><span class="n">marks</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">80</span><span class="p">])</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">marks</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">scores</span><span class="p">[</span><span class="n">scores</span> <span class="o">&lt;</span> <span class="mi">60</span><span class="p">]</span> <span class="o">=</span> <span class="mi">60</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks below 60 raised to 60:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+
+<span class="c1"># Step 6: Fancy indexing with lists of positions</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Days 1, 4 and 8          :"</span><span class="p">,</span> <span class="n">rain</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows 4 and 1             :"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">[[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pairs (0,2) and (3,1)    :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Block of rows 1,3 and columns 0,2:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]][:,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]])</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+# Daily rainfall (mm) at Tirupati for 8 days
+rain = np.array([12, 0, 35, 8, 50, 3, 22, 41])
+
+# Step 1: Indexing with positive and negative positions
+print(&quot;Rainfall        :&quot;, rain)
+print(&quot;First day       :&quot;, rain[0])
+print(&quot;Third day       :&quot;, rain[2])
+print(&quot;Last day        :&quot;, rain[-1])
+
+# Step 2: Slicing
+print(&quot;Days 2 to 4     :&quot;, rain[1:4])
+print(&quot;First three     :&quot;, rain[:3])
+print(&quot;Last three      :&quot;, rain[-3:])
+print(&quot;Every other day :&quot;, rain[::2])
+print(&quot;Reversed        :&quot;, rain[::-1])
+
+# Step 3: Indexing and slicing a two-dimensional array
+# Rows: students, columns: Maths, Physics, Chemistry
+marks = np.array([[78, 85, 62],
+                  [91, 70, 88],
+                  [55, 67, 73],
+                  [84, 92, 79]])
+print(&quot;\nMarks table:&quot;)
+print(marks)
+print(&quot;Row 2, column 3 :&quot;, marks[1, 2])
+print(&quot;Third row       :&quot;, marks[2])
+print(&quot;Physics column  :&quot;, marks[:, 1])
+print(&quot;First two students, last two subjects:&quot;)
+print(marks[:2, 1:])
+
+# Step 4: A slice is a view of the original array
+part = rain[0:3]
+part[:] = 0
+print(&quot;\nAfter changing the slice:&quot;, rain)
+rain = np.array([12, 0, 35, 8, 50, 3, 22, 41])   # restore the data
+safe = rain[0:3].copy()
+safe[:] = 99
+print(&quot;After changing a copy    :&quot;, rain)
+
+# Step 5: Boolean indexing
+print(&quot;\nHeavy rain (&gt; 30)        :&quot;, rain[rain &gt; 30])
+print(&quot;Days without rain        :&quot;, np.where(rain == 0)[0] + 1)
+print(&quot;Between 10 and 40        :&quot;, rain[(rain &gt;= 10) &amp; (rain &lt;= 40)])
+print(&quot;Below 5 or above 45      :&quot;, rain[(rain &lt; 5) | (rain &gt; 45)])
+names = np.array([&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;])
+print(&quot;Students with Maths &gt;= 80:&quot;, names[marks[:, 0] &gt;= 80])
+scores = marks.copy()
+scores[scores &lt; 60] = 60
+print(&quot;Marks below 60 raised to 60:&quot;)
+print(scores)
+
+# Step 6: Fancy indexing with lists of positions
+print(&quot;\nDays 1, 4 and 8          :&quot;, rain[[0, 3, 7]])
+print(&quot;Rows 4 and 1             :&quot;)
+print(marks[[3, 0]])
+print(&quot;Pairs (0,2) and (3,1)    :&quot;, marks[[0, 3], [2, 1]])
+print(&quot;Block of rows 1,3 and columns 0,2:&quot;)
+print(marks[[1, 3]][:, [0, 2]])</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab03.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Rainfall        : [12  0 35  8 50  3 22 41]
+First day       : 12
+Third day       : 35
+Last day        : 41
+Days 2 to 4     : [ 0 35  8]
+First three     : [12  0 35]
+Last three      : [ 3 22 41]
+Every other day : [12 35 50 22]
+Reversed        : [41 22  3 50  8 35  0 12]
+
+Marks table:
+[[78 85 62]
+ [91 70 88]
+ [55 67 73]
+ [84 92 79]]
+Row 2, column 3 : 88
+Third row       : [55 67 73]
+Physics column  : [85 70 67 92]
+First two students, last two subjects:
+[[85 62]
+ [70 88]]
+
+After changing the slice: [ 0  0  0  8 50  3 22 41]
+After changing a copy    : [12  0 35  8 50  3 22 41]
+
+Heavy rain (&gt; 30)        : [35 50 41]
+Days without rain        : [2]
+Between 10 and 40        : [12 35 22]
+Below 5 or above 45      : [ 0 50  3]
+Students with Maths &gt;= 80: [&#x27;Sita&#x27; &#x27;Meena&#x27;]
+Marks below 60 raised to 60:
+[[78 85 62]
+ [91 70 88]
+ [60 67 73]
+ [84 92 79]]
+
+Days 1, 4 and 8          : [12  8 41]
+Rows 4 and 1             :
+[[84 92 79]
+ [78 85 62]]
+Pairs (0,2) and (3,1)    : [62 92]
+Block of rows 1,3 and columns 0,2:
+[[91 88]
+ [84 79]]</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 counts positions from 0 at the left and from −1 at the right, so rain[0] is the first day and rain[-1] the last.</li><li>Step 2 slices with start:stop:step. The stop position is not included, so rain[1:4] gives days 2, 3 and 4. A step of −1 reverses the array.</li><li>Step 3 uses [row, column] for a 2-D array. A colon selects all rows or all columns, so marks[:, 1] is the whole Physics column.</li><li>Step 4 shows that a slice is a view: changing part changed the original rain array. A slice taken with copy() is independent, so the original stays the same.</li><li>Step 5 builds a Boolean mask with a condition and uses it inside the brackets. Conditions are joined with &amp; (and) and | (or), each inside its own brackets. The mask on the Maths column picks the names of the matching students, and a mask on the left of = changes only the selected elements.</li><li>Step 6 passes lists of positions (fancy indexing). marks[[0, 3], [2, 1]] takes the pairs (0, 2) and (3, 1). Fancy indexing always returns a copy.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+# Daily rainfall (mm) at Tirupati for 8 days
+rain = np.array([12, 0, 35, 8, 50, 3, 22, 41])
+
+# Step 1: Indexing with positive and negative positions
+print(&quot;Rainfall        :&quot;, rain)
+print(&quot;First day       :&quot;, rain[0])
+print(&quot;Third day       :&quot;, rain[2])
+print(&quot;Last day        :&quot;, rain[-1])
+
+# Step 2: Slicing
+print(&quot;Days 2 to 4     :&quot;, rain[1:4])
+print(&quot;First three     :&quot;, rain[:3])
+print(&quot;Last three      :&quot;, rain[-3:])
+print(&quot;Every other day :&quot;, rain[::2])
+print(&quot;Reversed        :&quot;, rain[::-1])
+
+# Step 3: Indexing and slicing a two-dimensional array
+# Rows: students, columns: Maths, Physics, Chemistry
+marks = np.array([[78, 85, 62],
+                  [91, 70, 88],
+                  [55, 67, 73],
+                  [84, 92, 79]])
+print(&quot;\nMarks table:&quot;)
+print(marks)
+print(&quot;Row 2, column 3 :&quot;, marks[1, 2])
+print(&quot;Third row       :&quot;, marks[2])
+print(&quot;Physics column  :&quot;, marks[:, 1])
+print(&quot;First two students, last two subjects:&quot;)
+print(marks[:2, 1:])
+
+# Step 4: A slice is a view of the original array
+part = rain[0:3]
+part[:] = 0
+print(&quot;\nAfter changing the slice:&quot;, rain)
+rain = np.array([12, 0, 35, 8, 50, 3, 22, 41])   # restore the data
+safe = rain[0:3].copy()
+safe[:] = 99
+print(&quot;After changing a copy    :&quot;, rain)
+
+# Step 5: Boolean indexing
+print(&quot;\nHeavy rain (&gt; 30)        :&quot;, rain[rain &gt; 30])
+print(&quot;Days without rain        :&quot;, np.where(rain == 0)[0] + 1)
+print(&quot;Between 10 and 40        :&quot;, rain[(rain &gt;= 10) &amp; (rain &lt;= 40)])
+print(&quot;Below 5 or above 45      :&quot;, rain[(rain &lt; 5) | (rain &gt; 45)])
+names = np.array([&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;])
+print(&quot;Students with Maths &gt;= 80:&quot;, names[marks[:, 0] &gt;= 80])
+scores = marks.copy()
+scores[scores &lt; 60] = 60
+print(&quot;Marks below 60 raised to 60:&quot;)
+print(scores)
+
+# Step 6: Fancy indexing with lists of positions
+print(&quot;\nDays 1, 4 and 8          :&quot;, rain[[0, 3, 7]])
+print(&quot;Rows 4 and 1             :&quot;)
+print(marks[[3, 0]])
+print(&quot;Pairs (0,2) and (3,1)    :&quot;, marks[[0, 3], [2, 1]])
+print(&quot;Block of rows 1,3 and columns 0,2:&quot;)
+print(marks[[1, 3]][:, [0, 2]])</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical03</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab03.py</code> with <b>Download</b> and run <code>py -3.15 lab03.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. Why does rain[1:4] return only three values?</summary><p>The stop position 4 is excluded, so the slice holds positions 1, 2 and 3.</p></details><details class="qa"><summary>Q2. What is a view?</summary><p>A view is a new array object that shares data with the original array; changing the view changes the original.</p></details><details class="qa"><summary>Q3. Why are and/or not used with arrays?</summary><p>They work on single True/False values; arrays need the element-wise operators &amp;, | and ~.</p></details><details class="qa"><summary>Q4. What is fancy indexing?</summary><p>Selection of elements with a list or array of integer positions, such as rain[[0, 3, 7]].</p></details><details class="qa"><summary>Q5. Does Boolean indexing return a view or a copy?</summary><p>A copy. Only basic slicing returns a view.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab02.html"><small>&larr; Previous</small>Practical 2</a><a class="pn next" href="lab04.html"><small>Next &rarr;</small>Practical 4</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

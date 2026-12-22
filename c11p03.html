@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 11.3: Draw a Bar Chart of Students in Each Branch | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 11.3 of Python for Data Analysis and Visualization: Program to Draw a Bar Chart of Students in Each Branch">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch11.html">Chapter 11</a> &rsaquo; Program 11.3</p>
+<p class="kicker">Chapter 11 &middot; Data Visualization with Matplotlib &middot; Program 3 of 12</p>
+<h1><span class="num">Program 11.3</span> Draw a Bar Chart of Students in Each Branch</h1>
+<p class="sec">Section 11.3.1 Line Plot and Bar Chart &middot; 2. Bar Chart</p>
+<section><h2>About this program</h2><p>A bar chart is a chart that represents each category by a rectangular bar whose length is proportional to the value of that category. Unlike a line plot, a bar chart does not join its values, because categories such as cities or products have no natural order in which one value leads to the next.</p><p>A vertical bar chart is drawn with plt.bar(x, height), where x holds the category names and height holds the value of each category. Program 11.3 compares the number of students enrolled at four branches of a coaching institute.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c11p03.py">
+ <div class="codehead"><span class="fname">c11p03.py <small>7 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c11p03.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">branches</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Visakhapatnam"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">]</span>
+<span class="n">students</span> <span class="o">=</span> <span class="p">[</span><span class="mi">320</span><span class="p">,</span> <span class="mi">410</span><span class="p">,</span> <span class="mi">260</span><span class="p">,</span> <span class="mi">180</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">branches</span><span class="p">,</span> <span class="n">students</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre>
+ <textarea class="src" hidden>import matplotlib.pyplot as plt
+
+branches = [&quot;Visakhapatnam&quot;, &quot;Vijayawada&quot;, &quot;Guntur&quot;, &quot;Tirupati&quot;]
+students = [320, 410, 260, 180]
+
+plt.bar(branches, students)
+plt.show()</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c11p03.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure></section>
+<section><h2>How the program works</h2><p>In Fig. 11.5, the bar of Vijayawada is the tallest at 410 and the bar of Tirupati is the shortest at 180. Unlike the line plot, the y-axis of the bar chart starts at 0, because the length of a bar measured from zero is what represents its value.</p><p>A vertical bar chart has its category names on the x-axis, and when the names are long or the categories are many, these names may overlap one another. A horizontal bar chart avoids this difficulty by drawing the bars from left to right and placing the category names on the y-axis, where long text fits easily. It is drawn with plt.barh(y, width), where y holds the category names and width holds the values.</p><p>The charts of this subsection draw one value for each month or category. Data that contains many values of one variable, or a pair of values for each item, needs two other charts: the histogram and the scatter plot.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import matplotlib.pyplot as plt
+
+branches = [&quot;Visakhapatnam&quot;, &quot;Vijayawada&quot;, &quot;Guntur&quot;, &quot;Tirupati&quot;]
+students = [320, 410, 260, 180]
+
+plt.bar(branches, students)
+plt.show()</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: matplotlib. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c11p02.html"><small>&larr; Previous</small>Program 11.2</a><a class="pn next" href="c11p04.html"><small>Next &rarr;</small>Program 11.4</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

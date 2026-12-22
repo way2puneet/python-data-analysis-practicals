@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 8.8: Use Alternation, Groups and Escaped Characters | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 8.8 of Python for Data Analysis and Visualization: Program to Use Alternation, Groups and Escaped Characters">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch08.html">Chapter 8</a> &rsaquo; Program 8.8</p>
+<p class="kicker">Chapter 8 &middot; String Operations and Feature Engineering &middot; Program 8 of 18</p>
+<h1><span class="num">Program 8.8</span> Use Alternation, Groups and Escaped Characters</h1>
+<p class="sec">Section 8.3.1 Common Pattern Symbols &middot; 3. Alternation, Groups and the Backslash</p>
+<section><h2>About this program</h2><p>The vertical bar, written as |, means &quot;or&quot;: the pattern Vizag|Visakhapatnam matches either name, and this choice between two patterns is called alternation. Round brackets form a group. A group treats its contents as one unit and also captures the text that it matches, so that the matched part can be taken out separately. When a pattern contains groups, re.findall() returns only the text of the groups; with two groups, it returns one tuple of two strings for each match.</p><p>The backslash \ is the escape character. Written before a special character, it removes the special meaning, so \. matches a real dot and \+ matches a real plus sign, whereas . alone matches any character. A raw string is a string written with the letter r before its opening quotation mark, such as r&quot;\d+&quot;, in which Python keeps every backslash as it is. Patterns are therefore always written as raw strings, so that the backslashes reach the re module unchanged. Program 8.8 shows alternation, groups, escaping and the effect of a raw string.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c08p08.py">
+ <div class="codehead"><span class="fname">c08p08.py <small>9 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c08p08.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Vizag|Visakhapatnam"</span><span class="p">,</span> <span class="s2">"Vizag is Visakhapatnam"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\w+)@(\w+)\.com"</span><span class="p">,</span> <span class="s2">"ravi@gmail.com, sita@yahoo.com"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+.\d+"</span><span class="p">,</span> <span class="s2">"Prices: 249.50, 12-34"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+\.\d+"</span><span class="p">,</span> <span class="s2">"Prices: 249.50, 12-34"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Line</span><span class="se">\n</span><span class="s2">Two"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Line\nTwo"</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import re
+
+print(re.findall(r&quot;Vizag|Visakhapatnam&quot;, &quot;Vizag is Visakhapatnam&quot;))
+print(re.findall(r&quot;(\w+)@(\w+)\.com&quot;, &quot;ravi@gmail.com, sita@yahoo.com&quot;))
+print(re.findall(r&quot;\d+.\d+&quot;, &quot;Prices: 249.50, 12-34&quot;))
+print(re.findall(r&quot;\d+\.\d+&quot;, &quot;Prices: 249.50, 12-34&quot;))
+print()
+print(&quot;Line\nTwo&quot;)
+print(r&quot;Line\nTwo&quot;)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c08p08.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>[&#x27;Vizag&#x27;, &#x27;Visakhapatnam&#x27;]
+[(&#x27;ravi&#x27;, &#x27;gmail&#x27;), (&#x27;sita&#x27;, &#x27;yahoo&#x27;)]
+[&#x27;249.50&#x27;, &#x27;12-34&#x27;]
+[&#x27;249.50&#x27;]
+
+Line
+Two
+Line\nTwo</pre></details></section>
+<section><h2>How the program works</h2><p>The second pattern has two groups, (\w+) before the @ sign and (\w+) before .com, so each match gives a tuple holding the user name and the mail provider, such as (&#x27;ravi&#x27;, &#x27;gmail&#x27;). In the third pattern, the unescaped dot matches any character, so \d+.\d+ wrongly accepts 12-34 as a price along with 249.50. The escaped pattern \d+\.\d+ requires a real dot and finds only 249.50.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import re
+
+print(re.findall(r&quot;Vizag|Visakhapatnam&quot;, &quot;Vizag is Visakhapatnam&quot;))
+print(re.findall(r&quot;(\w+)@(\w+)\.com&quot;, &quot;ravi@gmail.com, sita@yahoo.com&quot;))
+print(re.findall(r&quot;\d+.\d+&quot;, &quot;Prices: 249.50, 12-34&quot;))
+print(re.findall(r&quot;\d+\.\d+&quot;, &quot;Prices: 249.50, 12-34&quot;))
+print()
+print(&quot;Line\nTwo&quot;)
+print(r&quot;Line\nTwo&quot;)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol></section>
+<nav class="prevnext"><a class="pn prev" href="c08p07.html"><small>&larr; Previous</small>Program 8.7</a><a class="pn next" href="c08p09.html"><small>Next &rarr;</small>Program 8.9</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 8.9: Search a Text with re.search() and re.match() | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 8.9 of Python for Data Analysis and Visualization: Program to Search a Text with re.search() and re.match()">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch08.html">Chapter 8</a> &rsaquo; Program 8.9</p>
+<p class="kicker">Chapter 8 &middot; String Operations and Feature Engineering &middot; Program 9 of 18</p>
+<h1><span class="num">Program 8.9</span> Search a Text with re.search() and re.match()</h1>
+<p class="sec">Section 8.3.2 Searching and Replacing with Patterns &middot; 1. Searching with search() and match()</p>
+<section><h2>About this program</h2><p>The function re.search() scans the whole text and stops at the first match. It returns a Match object, which holds the matched text and its position, or None when no match exists. The method group() of a Match object returns the matched text, and the methods start() and end() return the position where the match begins and the position just after it ends. The function re.match() works in the same way, except that it looks for a match only at the very beginning of the text. Program 8.9 searches an office notice for a mobile number.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c08p09.py">
+ <div class="codehead"><span class="fname">c08p09.py <small>13 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c08p09.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"Contact the Guntur office at 9848012345 before 5 pm."</span>
+
+<span class="n">found</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[6-9]\d</span><span class="si">{9}</span><span class="s2">"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">found</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">start</span><span class="p">(),</span> <span class="n">found</span><span class="o">.</span><span class="n">end</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Nellore"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[6-9]\d</span><span class="si">{9}</span><span class="s2">"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Contact"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>
+</code></pre>
+ <textarea class="src" hidden>import re
+
+text = &quot;Contact the Guntur office at 9848012345 before 5 pm.&quot;
+
+found = re.search(r&quot;[6-9]\d{9}&quot;, text)
+print(found)
+print(found.group())
+print(found.start(), found.end())
+print()
+
+print(re.search(r&quot;Nellore&quot;, text))
+print(re.match(r&quot;[6-9]\d{9}&quot;, text))
+print(re.match(r&quot;Contact&quot;, text).group())</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c08p09.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>&lt;re.Match object; span=(29, 39), match=&#x27;9848012345&#x27;&gt;
+9848012345
+29 39
+
+None
+None
+Contact</pre></details></section>
+<section><h2>How the program works</h2><p>The first line prints the Match object, which shows that the match begins at position 29, ends just before position 39 and holds the text 9848012345. The function re.match() also returns None for the mobile number pattern, since the notice begins with the word Contact and not with the number, while re.match(r&quot;Contact&quot;, text) succeeds and prints Contact.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import re
+
+text = &quot;Contact the Guntur office at 9848012345 before 5 pm.&quot;
+
+found = re.search(r&quot;[6-9]\d{9}&quot;, text)
+print(found)
+print(found.group())
+print(found.start(), found.end())
+print()
+
+print(re.search(r&quot;Nellore&quot;, text))
+print(re.match(r&quot;[6-9]\d{9}&quot;, text))
+print(re.match(r&quot;Contact&quot;, text).group())</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol></section>
+<nav class="prevnext"><a class="pn prev" href="c08p08.html"><small>&larr; Previous</small>Program 8.8</a><a class="pn next" href="c08p10.html"><small>Next &rarr;</small>Program 8.10</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

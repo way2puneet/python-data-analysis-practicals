@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 12.2: Create the Student Records Used for Seaborn Charts | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 12.2 of Python for Data Analysis and Visualization: Program to Create the Student Records Used for Seaborn Charts">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch12.html">Chapter 12</a> &rsaquo; Program 12.2</p>
+<p class="kicker">Chapter 12 &middot; Data Visualization with Seaborn and Plotly &middot; Program 2 of 13</p>
+<h1><span class="num">Program 12.2</span> Create the Student Records Used for Seaborn Charts</h1>
+<p class="sec">Section 12.3 Seaborn for Statistical Data Visualization</p>
+<section><h2>About this program</h2><p>Seaborn draws on Matplotlib, so every program also uses three functions of matplotlib.pyplot, imported as plt: plt.figure(figsize=(6, 4)) creates a figure 6 inches wide and 4 inches high, plt.title() writes a title above the chart, and plt.show() displays it. The call sns.set_theme() applies the default Seaborn look, with a light grey background and white grid lines, to all the charts that follow it.</p><p>The programs of this section use the record of 40 students of a degree college in Vijayawada. For each student, the record holds the gender, the stream (BA, BCom or BSc), the study hours per week, the daily screen time in hours spent on a mobile phone for entertainment, and the marks out of 100. Program 12.2 creates this DataFrame and displays its first five rows. It is run once, and the other programs of this section use the same DataFrame df in the same notebook.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c12p02.py">
+ <div class="codehead"><span class="fname">c12p02.py <small>13 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c12p02.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">211</span><span class="p">)</span>
+<span class="n">hours</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+<span class="n">screen</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="mi">35</span> <span class="o">+</span> <span class="mf">2.5</span> <span class="o">*</span> <span class="n">hours</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">screen</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"gender"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s2">"Male"</span><span class="p">,</span> <span class="s2">"Female"</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">),</span>
+                   <span class="s2">"stream"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BCom"</span><span class="p">,</span> <span class="s2">"BA"</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">),</span>
+                   <span class="s2">"hours"</span><span class="p">:</span> <span class="n">hours</span><span class="p">,</span> <span class="s2">"screen"</span><span class="p">:</span> <span class="n">screen</span><span class="p">,</span>
+                   <span class="s2">"marks"</span><span class="p">:</span> <span class="n">marks</span><span class="o">.</span><span class="n">round</span><span class="p">()</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(211)
+hours = rng.integers(2, 21, size=40)
+screen = rng.integers(1, 9, size=40)
+marks = 35 + 2.5 * hours - 2 * screen + rng.normal(0, 6, size=40)
+df = pd.DataFrame({&quot;gender&quot;: rng.choice([&quot;Male&quot;, &quot;Female&quot;], size=40),
+                   &quot;stream&quot;: rng.choice([&quot;BSc&quot;, &quot;BCom&quot;, &quot;BA&quot;], size=40),
+                   &quot;hours&quot;: hours, &quot;screen&quot;: screen,
+                   &quot;marks&quot;: marks.round().clip(0, 100).astype(int)})
+print(df.head())
+print(df.shape)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c12p02.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>   gender stream  hours  screen  marks
+0    Male     BA      5       1     31
+1  Female   BCom     10       1     62
+2  Female     BA      3       4     31
+3    Male   BCom      9       2     52
+4  Female     BA     16       8     57
+(40, 5)</pre></details></section>
+<section><h2>How the program works</h2><p>The generator is created with the fixed seed 211, so the same random values are produced on every computer. The marks rise by 2.5 for every study hour and fall by 2 for every hour of screen time, and rng.normal(0, 6, size=40) adds a small random variation. The method clip(0, 100) keeps the marks between 0 and 100, while rng.choice() picks a gender and a stream at random.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(211)
+hours = rng.integers(2, 21, size=40)
+screen = rng.integers(1, 9, size=40)
+marks = 35 + 2.5 * hours - 2 * screen + rng.normal(0, 6, size=40)
+df = pd.DataFrame({&quot;gender&quot;: rng.choice([&quot;Male&quot;, &quot;Female&quot;], size=40),
+                   &quot;stream&quot;: rng.choice([&quot;BSc&quot;, &quot;BCom&quot;, &quot;BA&quot;], size=40),
+                   &quot;hours&quot;: hours, &quot;screen&quot;: screen,
+                   &quot;marks&quot;: marks.round().clip(0, 100).astype(int)})
+print(df.head())
+print(df.shape)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy, pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c12p01.html"><small>&larr; Previous</small>Program 12.1</a><a class="pn next" href="c12p03.html"><small>Next &rarr;</small>Program 12.3</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

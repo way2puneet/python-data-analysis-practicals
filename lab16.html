@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 16: Reshape Data Using Pivot, Stack, Unstack, and Perform Hierarchical Indexing | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 16: Reshape Data Using Pivot, Stack, Unstack, and Perform Hierarchical Indexing">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 16</p>
+<p class="kicker lab">Lab Practical 16 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 16</span> Reshape Data Using Pivot, Stack, Unstack, and Perform Hierarchical Indexing</h1>
+<p class="sec">Chapter 10: Reshaping and Summary Statistics &middot; Based on Programs <a href="c10p01.html">10.1</a>, <a href="c10p02.html">10.2</a>, <a href="c10p03.html">10.3</a>, <a href="c10p04.html">10.4</a>, <a href="c10p05.html">10.5</a>, <a href="c10p06.html">10.6</a>, <a href="c10p07.html">10.7</a></p>
+<section><h2>Aim</h2><p>To change a table between long and wide formats with pivot(), pivot_table(), stack() and unstack(), and to create and select data with a hierarchical (multi-level) index.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab16.py">
+ <div class="codehead"><span class="fname">lab16.py <small>56 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab16.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># Quarterly sales (Rs. thousand) of a retail chain in long format</span>
+<span class="n">long</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Tirupati"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">,</span>
+                              <span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">],</span>
+                     <span class="s2">"quarter"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Q1"</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">,</span> <span class="s2">"Q1"</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">],</span>
+                     <span class="s2">"sales"</span><span class="p">:</span> <span class="p">[</span><span class="mi">420</span><span class="p">,</span> <span class="mi">465</span><span class="p">,</span> <span class="mi">510</span><span class="p">,</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">455</span><span class="p">,</span> <span class="mi">530</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Long table:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">long</span><span class="p">)</span>
+
+<span class="c1"># Step 1: Pivot the long table into a wide table</span>
+<span class="n">wide</span> <span class="o">=</span> <span class="n">long</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"city"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"quarter"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"sales"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Wide table with pivot():"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">wide</span><span class="p">)</span>
+
+<span class="c1"># Step 2: pivot_table() combines duplicate entries</span>
+<span class="n">bills</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">],</span>
+                      <span class="s2">"section"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Grocery"</span><span class="p">,</span> <span class="s2">"Grocery"</span><span class="p">,</span> <span class="s2">"Grocery"</span><span class="p">,</span> <span class="s2">"Dairy"</span><span class="p">,</span> <span class="s2">"Dairy"</span><span class="p">],</span>
+                      <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mi">850</span><span class="p">,</span> <span class="mi">650</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">250</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Bills:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bills</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">pivot_table() with sum:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bills</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"city"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"section"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"amount"</span><span class="p">,</span>
+                        <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"sum"</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># Step 3: Stack - columns become an inner row level</span>
+<span class="n">stacked</span> <span class="o">=</span> <span class="n">wide</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">wide.stack() gives a Series with a hierarchical index:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stacked</span><span class="p">)</span>
+
+<span class="c1"># Step 4: Unstack - an index level becomes columns</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">stacked.unstack() (inner level to columns):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stacked</span><span class="o">.</span><span class="n">unstack</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">stacked.unstack(level=0) (outer level to columns):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stacked</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># Step 5: Hierarchical indexing</span>
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">420</span><span class="p">,</span> <span class="mi">465</span><span class="p">,</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">455</span><span class="p">],</span>
+                  <span class="n">index</span><span class="o">=</span><span class="p">[[</span><span class="s2">"Tirupati"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">],</span>
+                         <span class="p">[</span><span class="s2">"Q1"</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">,</span> <span class="s2">"Q1"</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Series with a two-level index:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Levels:"</span><span class="p">,</span> <span class="n">sales</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">levels</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">All quarters of Vijayawada:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="s2">"Vijayawada"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Q2 of every city (selection on the inner level):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s2">"Q2"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">One value (Tirupati, Q1):"</span><span class="p">,</span> <span class="n">sales</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="s2">"Tirupati"</span><span class="p">,</span> <span class="s2">"Q1"</span><span class="p">)])</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">long</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"city"</span><span class="p">,</span> <span class="s2">"quarter"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">DataFrame with a hierarchical index from two columns:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">store</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Swap the levels and sort:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">store</span><span class="o">.</span><span class="n">swaplevel</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Back to ordinary columns with reset_index():"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">store</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+# Quarterly sales (Rs. thousand) of a retail chain in long format
+long = pd.DataFrame({&quot;city&quot;: [&quot;Tirupati&quot;, &quot;Tirupati&quot;, &quot;Tirupati&quot;,
+                              &quot;Vijayawada&quot;, &quot;Vijayawada&quot;, &quot;Vijayawada&quot;],
+                     &quot;quarter&quot;: [&quot;Q1&quot;, &quot;Q2&quot;, &quot;Q3&quot;, &quot;Q1&quot;, &quot;Q2&quot;, &quot;Q3&quot;],
+                     &quot;sales&quot;: [420, 465, 510, 480, 455, 530]})
+print(&quot;Long table:&quot;)
+print(long)
+
+# Step 1: Pivot the long table into a wide table
+wide = long.pivot(index=&quot;city&quot;, columns=&quot;quarter&quot;, values=&quot;sales&quot;)
+print(&quot;\nWide table with pivot():&quot;)
+print(wide)
+
+# Step 2: pivot_table() combines duplicate entries
+bills = pd.DataFrame({&quot;city&quot;: [&quot;Guntur&quot;, &quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Nellore&quot;],
+                      &quot;section&quot;: [&quot;Grocery&quot;, &quot;Grocery&quot;, &quot;Grocery&quot;, &quot;Dairy&quot;, &quot;Dairy&quot;],
+                      &quot;amount&quot;: [850, 650, 400, 300, 250]})
+print(&quot;\nBills:&quot;)
+print(bills)
+print(&quot;\npivot_table() with sum:&quot;)
+print(bills.pivot_table(index=&quot;city&quot;, columns=&quot;section&quot;, values=&quot;amount&quot;,
+                        aggfunc=&quot;sum&quot;, fill_value=0))
+
+# Step 3: Stack - columns become an inner row level
+stacked = wide.stack()
+print(&quot;\nwide.stack() gives a Series with a hierarchical index:&quot;)
+print(stacked)
+
+# Step 4: Unstack - an index level becomes columns
+print(&quot;\nstacked.unstack() (inner level to columns):&quot;)
+print(stacked.unstack())
+print(&quot;\nstacked.unstack(level=0) (outer level to columns):&quot;)
+print(stacked.unstack(level=0))
+
+# Step 5: Hierarchical indexing
+sales = pd.Series([420, 465, 480, 455],
+                  index=[[&quot;Tirupati&quot;, &quot;Tirupati&quot;, &quot;Vijayawada&quot;, &quot;Vijayawada&quot;],
+                         [&quot;Q1&quot;, &quot;Q2&quot;, &quot;Q1&quot;, &quot;Q2&quot;]])
+print(&quot;\nSeries with a two-level index:&quot;)
+print(sales)
+print(&quot;Levels:&quot;, sales.index.levels)
+print(&quot;\nAll quarters of Vijayawada:&quot;)
+print(sales[&quot;Vijayawada&quot;])
+print(&quot;\nQ2 of every city (selection on the inner level):&quot;)
+print(sales.loc[:, &quot;Q2&quot;])
+print(&quot;\nOne value (Tirupati, Q1):&quot;, sales.loc[(&quot;Tirupati&quot;, &quot;Q1&quot;)])
+
+store = long.set_index([&quot;city&quot;, &quot;quarter&quot;])
+print(&quot;\nDataFrame with a hierarchical index from two columns:&quot;)
+print(store)
+print(&quot;\nSwap the levels and sort:&quot;)
+print(store.swaplevel().sort_index())
+print(&quot;\nBack to ordinary columns with reset_index():&quot;)
+print(store.reset_index().head(3))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab16.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Long table:
+         city quarter  sales
+0    Tirupati      Q1    420
+1    Tirupati      Q2    465
+2    Tirupati      Q3    510
+3  Vijayawada      Q1    480
+4  Vijayawada      Q2    455
+5  Vijayawada      Q3    530
+
+Wide table with pivot():
+quarter      Q1   Q2   Q3
+city                     
+Tirupati    420  465  510
+Vijayawada  480  455  530
+
+Bills:
+      city  section  amount
+0   Guntur  Grocery     850
+1   Guntur  Grocery     650
+2  Nellore  Grocery     400
+3   Guntur    Dairy     300
+4  Nellore    Dairy     250
+
+pivot_table() with sum:
+section  Dairy  Grocery
+city                   
+Guntur     300     1500
+Nellore    250      400
+
+wide.stack() gives a Series with a hierarchical index:
+city        quarter
+Tirupati    Q1         420
+            Q2         465
+            Q3         510
+Vijayawada  Q1         480
+            Q2         455
+            Q3         530
+dtype: int64
+
+stacked.unstack() (inner level to columns):
+quarter      Q1   Q2   Q3
+city                     
+Tirupati    420  465  510
+Vijayawada  480  455  530
+
+stacked.unstack(level=0) (outer level to columns):
+city     Tirupati  Vijayawada
+quarter                      
+Q1            420         480
+Q2            465         455
+Q3            510         530
+
+Series with a two-level index:
+Tirupati    Q1    420
+            Q2    465
+Vijayawada  Q1    480
+            Q2    455
+dtype: int64
+Levels: [[&#x27;Tirupati&#x27;, &#x27;Vijayawada&#x27;], [&#x27;Q1&#x27;, &#x27;Q2&#x27;]]
+
+All quarters of Vijayawada:
+Q1    480
+Q2    455
+dtype: int64
+
+Q2 of every city (selection on the inner level):
+Tirupati      465
+Vijayawada    455
+dtype: int64
+
+One value (Tirupati, Q1): 420
+
+DataFrame with a hierarchical index from two columns:
+                    sales
+city       quarter       
+Tirupati   Q1         420
+           Q2         465
+           Q3         510
+Vijayawada Q1         480
+           Q2         455
+           Q3         530
+
+Swap the levels and sort:
+                    sales
+quarter city             
+Q1      Tirupati      420
+        Vijayawada    480
+Q2      Tirupati      465
+        Vijayawada    455
+Q3      Tirupati      510
+        Vijayawada    530
+
+Back to ordinary columns with reset_index():
+       city quarter  sales
+0  Tirupati      Q1    420
+1  Tirupati      Q2    465
+2  Tirupati      Q3    510</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 turns the long table (one row per city and quarter) into a wide table with pivot(): the city values become rows, the quarter values become columns, and the sales fill the cells.</li><li>Step 2 uses pivot_table() because Guntur has two Grocery bills. pivot() cannot place two values in one cell, but pivot_table() combines them with aggfunc=&#x27;sum&#x27; (850 + 650 = 1500) and fill_value=0 fills empty cells.</li><li>Step 3 uses stack(), which moves the columns Q1, Q2 and Q3 into an inner row level, giving a Series with a two-level index.</li><li>Step 4 uses unstack(), which does the reverse. By default the inner level becomes the columns; with level=0 the cities become the columns instead.</li><li>Step 5 builds a Series with a two-level index from two lists. sales[&#x27;Vijayawada&#x27;] selects on the outer level, sales.loc[:, &#x27;Q2&#x27;] selects on the inner level, and a tuple selects one value. set_index() with two columns gives a DataFrame with a hierarchical index; swaplevel() exchanges the levels and reset_index() turns them back into columns.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+# Quarterly sales (Rs. thousand) of a retail chain in long format
+long = pd.DataFrame({&quot;city&quot;: [&quot;Tirupati&quot;, &quot;Tirupati&quot;, &quot;Tirupati&quot;,
+                              &quot;Vijayawada&quot;, &quot;Vijayawada&quot;, &quot;Vijayawada&quot;],
+                     &quot;quarter&quot;: [&quot;Q1&quot;, &quot;Q2&quot;, &quot;Q3&quot;, &quot;Q1&quot;, &quot;Q2&quot;, &quot;Q3&quot;],
+                     &quot;sales&quot;: [420, 465, 510, 480, 455, 530]})
+print(&quot;Long table:&quot;)
+print(long)
+
+# Step 1: Pivot the long table into a wide table
+wide = long.pivot(index=&quot;city&quot;, columns=&quot;quarter&quot;, values=&quot;sales&quot;)
+print(&quot;\nWide table with pivot():&quot;)
+print(wide)
+
+# Step 2: pivot_table() combines duplicate entries
+bills = pd.DataFrame({&quot;city&quot;: [&quot;Guntur&quot;, &quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Nellore&quot;],
+                      &quot;section&quot;: [&quot;Grocery&quot;, &quot;Grocery&quot;, &quot;Grocery&quot;, &quot;Dairy&quot;, &quot;Dairy&quot;],
+                      &quot;amount&quot;: [850, 650, 400, 300, 250]})
+print(&quot;\nBills:&quot;)
+print(bills)
+print(&quot;\npivot_table() with sum:&quot;)
+print(bills.pivot_table(index=&quot;city&quot;, columns=&quot;section&quot;, values=&quot;amount&quot;,
+                        aggfunc=&quot;sum&quot;, fill_value=0))
+
+# Step 3: Stack - columns become an inner row level
+stacked = wide.stack()
+print(&quot;\nwide.stack() gives a Series with a hierarchical index:&quot;)
+print(stacked)
+
+# Step 4: Unstack - an index level becomes columns
+print(&quot;\nstacked.unstack() (inner level to columns):&quot;)
+print(stacked.unstack())
+print(&quot;\nstacked.unstack(level=0) (outer level to columns):&quot;)
+print(stacked.unstack(level=0))
+
+# Step 5: Hierarchical indexing
+sales = pd.Series([420, 465, 480, 455],
+                  index=[[&quot;Tirupati&quot;, &quot;Tirupati&quot;, &quot;Vijayawada&quot;, &quot;Vijayawada&quot;],
+                         [&quot;Q1&quot;, &quot;Q2&quot;, &quot;Q1&quot;, &quot;Q2&quot;]])
+print(&quot;\nSeries with a two-level index:&quot;)
+print(sales)
+print(&quot;Levels:&quot;, sales.index.levels)
+print(&quot;\nAll quarters of Vijayawada:&quot;)
+print(sales[&quot;Vijayawada&quot;])
+print(&quot;\nQ2 of every city (selection on the inner level):&quot;)
+print(sales.loc[:, &quot;Q2&quot;])
+print(&quot;\nOne value (Tirupati, Q1):&quot;, sales.loc[(&quot;Tirupati&quot;, &quot;Q1&quot;)])
+
+store = long.set_index([&quot;city&quot;, &quot;quarter&quot;])
+print(&quot;\nDataFrame with a hierarchical index from two columns:&quot;)
+print(store)
+print(&quot;\nSwap the levels and sort:&quot;)
+print(store.swaplevel().sort_index())
+print(&quot;\nBack to ordinary columns with reset_index():&quot;)
+print(store.reset_index().head(3))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical16</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab16.py</code> with <b>Download</b> and run <code>py -3.15 lab16.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What is the difference between long and wide format?</summary><p>Long format has one row per observation; wide format has one row per entity with its observations spread across columns.</p></details><details class="qa"><summary>Q2. When must pivot_table() be used instead of pivot()?</summary><p>When an index-column pair occurs more than once, so the values must be combined with an aggregate function.</p></details><details class="qa"><summary>Q3. What does stack() do?</summary><p>It moves the column labels into an inner level of the row index.</p></details><details class="qa"><summary>Q4. What is a hierarchical index?</summary><p>An index with two or more levels, such as city and quarter, also called a MultiIndex.</p></details><details class="qa"><summary>Q5. How do you select one value from a two-level index?</summary><p>With a tuple of labels, such as sales.loc[(&#x27;Tirupati&#x27;, &#x27;Q1&#x27;)].</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab15.html"><small>&larr; Previous</small>Practical 15</a><a class="pn next" href="lab17.html"><small>Next &rarr;</small>Practical 17</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 3.10: Generate Random Decimal Numbers | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 3.10 of Python for Data Analysis and Visualization: Program to Generate Random Decimal Numbers">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch03.html">Chapter 3</a> &rsaquo; Program 3.10</p>
+<p class="kicker">Chapter 3 &middot; NumPy Functions and Random Numbers &middot; Program 10 of 12</p>
+<h1><span class="num">Program 3.10</span> Generate Random Decimal Numbers</h1>
+<p class="sec">Section 3.4 Random Number Generation &middot; 4. Generating Random Decimal Numbers</p>
+<section><h2>About this program</h2><p>rng.uniform(low, high, size): It returns decimal numbers from low up to high, and every value in this range is equally likely; such values are said to follow the uniform distribution.</p><p>rng.normal(loc, scale, size): It returns decimal numbers from the normal distribution, the bell-shaped pattern in which most values lie close to the mean and fewer values lie far from it. The argument loc is the mean and scale is the standard deviation.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c03p10.py">
+ <div class="codehead"><span class="fname">c03p10.py <small>7 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c03p10.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"random():"</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"uniform():"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"normal():"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">165</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+rng = np.random.default_rng(11)
+
+print(&quot;random():&quot;, rng.random(4))
+print(&quot;uniform():&quot;, np.round(rng.uniform(100, 500, size=4), 2))
+print(&quot;normal():&quot;, np.round(rng.normal(165, 8, size=5), 1))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c03p10.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>random(): [0.1285702  0.49927786 0.60149836 0.02868901]
+uniform(): [159.17 471.28 128.17 151.91]
+normal(): [171.  150.2 177.5 164.2 170.4]</pre></details></section>
+<section><h2>How the program works</h2><p>The four values from random() lie between 0 and 1, and those from uniform() lie between 100 and 500. The five values from normal() are heights in centimetres around the mean 165; about two out of every three such heights lie within 8 cm of the mean, that is, between 157 and 173.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+rng = np.random.default_rng(11)
+
+print(&quot;random():&quot;, rng.random(4))
+print(&quot;uniform():&quot;, np.round(rng.uniform(100, 500, size=4), 2))
+print(&quot;normal():&quot;, np.round(rng.normal(165, 8, size=5), 1))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c03p09.html"><small>&larr; Previous</small>Program 3.9</a><a class="pn next" href="c03p11.html"><small>Next &rarr;</small>Program 3.11</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

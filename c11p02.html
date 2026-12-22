@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 11.2: Draw a Line Plot of Monthly Sales | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 11.2 of Python for Data Analysis and Visualization: Program to Draw a Line Plot of Monthly Sales">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch11.html">Chapter 11</a> &rsaquo; Program 11.2</p>
+<p class="kicker">Chapter 11 &middot; Data Visualization with Matplotlib &middot; Program 2 of 12</p>
+<h1><span class="num">Program 11.2</span> Draw a Line Plot of Monthly Sales</h1>
+<p class="sec">Section 11.3.1 Line Plot and Bar Chart &middot; 1. Line Plot</p>
+<section><h2>About this program</h2><p>A line plot (also called a line chart or line graph) is a chart that marks each data value as a point and joins the points in order with straight line segments. Since the line leads from one value to the next, the rise and fall of the values is followed easily, which makes the line plot the natural choice for values recorded in time order, such as monthly sales.</p><p>A line plot is drawn with plt.plot(x, y), where x holds the positions along the x-axis and y holds the values plotted against them; both must contain the same number of elements. The values in x may be numbers or text labels such as month names. When they are text, Matplotlib places them at equal distances along the x-axis in the order given. Program 11.2 draws the monthly sales of a store in Vijayawada.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c11p02.py">
+ <div class="codehead"><span class="fname">c11p02.py <small>7 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c11p02.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">,</span> <span class="s2">"Apr"</span><span class="p">,</span> <span class="s2">"May"</span><span class="p">,</span> <span class="s2">"Jun"</span><span class="p">]</span>
+<span class="n">sales</span> <span class="o">=</span> <span class="p">[</span><span class="mi">42</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">68</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">months</span><span class="p">,</span> <span class="n">sales</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre>
+ <textarea class="src" hidden>import matplotlib.pyplot as plt
+
+months = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;]
+sales = [42, 48, 45, 60, 72, 68]
+
+plt.plot(months, sales)
+plt.show()</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c11p02.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure></section>
+<section><h2>How the program works</h2><p>The statement plt.show() displays the chart in Fig. 11.4. The line falls slightly in March and climbs to its highest point of 72 in May. Matplotlib chooses the range of the y-axis from the data, so the axis covers only the values from about 42 to 72 instead of starting at zero.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import matplotlib.pyplot as plt
+
+months = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;]
+sales = [42, 48, 45, 60, 72, 68]
+
+plt.plot(months, sales)
+plt.show()</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: matplotlib. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c11p01.html"><small>&larr; Previous</small>Program 11.1</a><a class="pn next" href="c11p03.html"><small>Next &rarr;</small>Program 11.3</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

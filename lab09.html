@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 9: Read and Write Data in CSV, TXT, JSON, and Excel Formats | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 9: Read and Write Data in CSV, TXT, JSON, and Excel Formats">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 9</p>
+<p class="kicker lab">Lab Practical 9 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 9</span> Read and Write Data in CSV, TXT, JSON, and Excel Formats</h1>
+<p class="sec">Chapter 6: Data Input and Output &middot; Based on Programs <a href="c06p01.html">6.1</a>, <a href="c06p02.html">6.2</a>, <a href="c06p03.html">6.3</a>, <a href="c06p05.html">6.5</a>, <a href="c06p06.html">6.6</a>, <a href="c06p07.html">6.7</a>, <a href="c06p09.html">6.9</a>, <a href="c06p10.html">6.10</a></p>
+<section><h2>Aim</h2><p>To write a DataFrame to CSV, TXT, JSON and Excel files and to read each file back into a DataFrame with pandas.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab09.py">
+ <div class="codehead"><span class="fname">lab09.py <small>60 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab09.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">products</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"code"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"P101"</span><span class="p">,</span> <span class="s2">"P102"</span><span class="p">,</span> <span class="s2">"P103"</span><span class="p">,</span> <span class="s2">"P104"</span><span class="p">],</span>
+                         <span class="s2">"item"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Rice 5 kg"</span><span class="p">,</span> <span class="s2">"Sugar 1 kg"</span><span class="p">,</span> <span class="s2">"Tea, 250 g"</span><span class="p">,</span> <span class="s2">"Soap"</span><span class="p">],</span>
+                         <span class="s2">"price"</span><span class="p">:</span> <span class="p">[</span><span class="mi">325</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">35</span><span class="p">],</span>
+                         <span class="s2">"qty"</span><span class="p">:</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">120</span><span class="p">]})</span>
+
+<span class="c1"># Step 1: CSV format - write and read</span>
+<span class="n">products</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"products.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Contents of products.csv:"</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"products.csv"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+<span class="n">csv_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"products.csv"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Read from CSV:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">csv_data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Only code and price, with code as the index:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"products.csv"</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="s2">"code"</span><span class="p">,</span> <span class="n">usecols</span><span class="o">=</span><span class="p">[</span><span class="s2">"code"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">]))</span>
+
+<span class="c1"># Step 2: TXT format - tab-separated and space-separated text</span>
+<span class="n">products</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"products.txt"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Read from tab-separated products.txt:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"products.txt"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">))</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"rainfall.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"station    year   rainfall</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"Tirupati   2024     934.6</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"Guntur     2024     812.0</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Read from space-separated rainfall.txt:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"rainfall.txt"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">))</span>
+
+<span class="c1"># Step 3: JSON format - write and read</span>
+<span class="n">products</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="s2">"products.json"</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s2">"records"</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">First lines of products.json:"</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"products.json"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()[:</span><span class="mi">7</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Read from JSON:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="s2">"products.json"</span><span class="p">))</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Sri Sai Stores"</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Rajahmundry"</span><span class="p">,</span>
+         <span class="s2">"items"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"rice"</span><span class="p">,</span> <span class="s2">"dal"</span><span class="p">,</span> <span class="s2">"oil"</span><span class="p">]}</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"store.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"store.json"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">With the json module:"</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+
+<span class="c1"># Step 4: Excel format - write one and several worksheets, then read them</span>
+<span class="n">products</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="s2">"products.xlsx"</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Products"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">vja</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"month"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">],</span> <span class="s2">"sales"</span><span class="p">:</span> <span class="p">[</span><span class="mi">52000</span><span class="p">,</span> <span class="mi">48500</span><span class="p">]})</span>
+<span class="n">gnt</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"month"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">],</span> <span class="s2">"sales"</span><span class="p">:</span> <span class="p">[</span><span class="mi">39500</span><span class="p">,</span> <span class="mi">42000</span><span class="p">]})</span>
+<span class="k">with</span> <span class="n">pd</span><span class="o">.</span><span class="n">ExcelWriter</span><span class="p">(</span><span class="s2">"branches.xlsx"</span><span class="p">)</span> <span class="k">as</span> <span class="n">writer</span><span class="p">:</span>
+    <span class="n">vja</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="n">writer</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">gnt</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="n">writer</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Read from products.xlsx:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="s2">"products.xlsx"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Worksheet Guntur of branches.xlsx:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="s2">"branches.xlsx"</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Guntur"</span><span class="p">))</span>
+<span class="n">all_sheets</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="s2">"branches.xlsx"</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">All worksheet names:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">all_sheets</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import json
+import pandas as pd
+
+products = pd.DataFrame({&quot;code&quot;: [&quot;P101&quot;, &quot;P102&quot;, &quot;P103&quot;, &quot;P104&quot;],
+                         &quot;item&quot;: [&quot;Rice 5 kg&quot;, &quot;Sugar 1 kg&quot;, &quot;Tea, 250 g&quot;, &quot;Soap&quot;],
+                         &quot;price&quot;: [325, 48, 140, 35],
+                         &quot;qty&quot;: [40, 75, 30, 120]})
+
+# Step 1: CSV format - write and read
+products.to_csv(&quot;products.csv&quot;, index=False)
+print(&quot;Contents of products.csv:&quot;)
+with open(&quot;products.csv&quot;) as f:
+    print(f.read())
+csv_data = pd.read_csv(&quot;products.csv&quot;)
+print(&quot;Read from CSV:&quot;)
+print(csv_data)
+print(&quot;\nOnly code and price, with code as the index:&quot;)
+print(pd.read_csv(&quot;products.csv&quot;, index_col=&quot;code&quot;, usecols=[&quot;code&quot;, &quot;price&quot;]))
+
+# Step 2: TXT format - tab-separated and space-separated text
+products.to_csv(&quot;products.txt&quot;, sep=&quot;\t&quot;, index=False)
+print(&quot;\nRead from tab-separated products.txt:&quot;)
+print(pd.read_csv(&quot;products.txt&quot;, sep=&quot;\t&quot;))
+
+with open(&quot;rainfall.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;station    year   rainfall\n&quot;
+            &quot;Tirupati   2024     934.6\n&quot;
+            &quot;Guntur     2024     812.0\n&quot;)
+print(&quot;\nRead from space-separated rainfall.txt:&quot;)
+print(pd.read_csv(&quot;rainfall.txt&quot;, sep=r&quot;\s+&quot;))
+
+# Step 3: JSON format - write and read
+products.to_json(&quot;products.json&quot;, orient=&quot;records&quot;, indent=2)
+print(&quot;\nFirst lines of products.json:&quot;)
+with open(&quot;products.json&quot;) as f:
+    print(&quot;&quot;.join(f.readlines()[:7]))
+print(&quot;Read from JSON:&quot;)
+print(pd.read_json(&quot;products.json&quot;))
+
+store = {&quot;name&quot;: &quot;Sri Sai Stores&quot;, &quot;city&quot;: &quot;Rajahmundry&quot;,
+         &quot;items&quot;: [&quot;rice&quot;, &quot;dal&quot;, &quot;oil&quot;]}
+with open(&quot;store.json&quot;, &quot;w&quot;) as f:
+    json.dump(store, f)
+with open(&quot;store.json&quot;) as f:
+    print(&quot;\nWith the json module:&quot;, json.load(f))
+
+# Step 4: Excel format - write one and several worksheets, then read them
+products.to_excel(&quot;products.xlsx&quot;, sheet_name=&quot;Products&quot;, index=False)
+vja = pd.DataFrame({&quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;], &quot;sales&quot;: [52000, 48500]})
+gnt = pd.DataFrame({&quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;], &quot;sales&quot;: [39500, 42000]})
+with pd.ExcelWriter(&quot;branches.xlsx&quot;) as writer:
+    vja.to_excel(writer, sheet_name=&quot;Vijayawada&quot;, index=False)
+    gnt.to_excel(writer, sheet_name=&quot;Guntur&quot;, index=False)
+
+print(&quot;\nRead from products.xlsx:&quot;)
+print(pd.read_excel(&quot;products.xlsx&quot;))
+print(&quot;\nWorksheet Guntur of branches.xlsx:&quot;)
+print(pd.read_excel(&quot;branches.xlsx&quot;, sheet_name=&quot;Guntur&quot;))
+all_sheets = pd.read_excel(&quot;branches.xlsx&quot;, sheet_name=None)
+print(&quot;\nAll worksheet names:&quot;, list(all_sheets))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab09.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Contents of products.csv:
+code,item,price,qty
+P101,Rice 5 kg,325,40
+P102,Sugar 1 kg,48,75
+P103,&quot;Tea, 250 g&quot;,140,30
+P104,Soap,35,120
+
+Read from CSV:
+   code        item  price  qty
+0  P101   Rice 5 kg    325   40
+1  P102  Sugar 1 kg     48   75
+2  P103  Tea, 250 g    140   30
+3  P104        Soap     35  120
+
+Only code and price, with code as the index:
+      price
+code       
+P101    325
+P102     48
+P103    140
+P104     35
+
+Read from tab-separated products.txt:
+   code        item  price  qty
+0  P101   Rice 5 kg    325   40
+1  P102  Sugar 1 kg     48   75
+2  P103  Tea, 250 g    140   30
+3  P104        Soap     35  120
+
+Read from space-separated rainfall.txt:
+    station  year  rainfall
+0  Tirupati  2024     934.6
+1    Guntur  2024     812.0
+
+First lines of products.json:
+[
+  {
+    &quot;code&quot;:&quot;P101&quot;,
+    &quot;item&quot;:&quot;Rice 5 kg&quot;,
+    &quot;price&quot;:325,
+    &quot;qty&quot;:40
+  },
+
+Read from JSON:
+   code        item  price  qty
+0  P101   Rice 5 kg    325   40
+1  P102  Sugar 1 kg     48   75
+2  P103  Tea, 250 g    140   30
+3  P104        Soap     35  120
+
+With the json module: {&#x27;name&#x27;: &#x27;Sri Sai Stores&#x27;, &#x27;city&#x27;: &#x27;Rajahmundry&#x27;, &#x27;items&#x27;: [&#x27;rice&#x27;, &#x27;dal&#x27;, &#x27;oil&#x27;]}
+
+Read from products.xlsx:
+   code        item  price  qty
+0  P101   Rice 5 kg    325   40
+1  P102  Sugar 1 kg     48   75
+2  P103  Tea, 250 g    140   30
+3  P104        Soap     35  120
+
+Worksheet Guntur of branches.xlsx:
+  month  sales
+0   Jan  39500
+1   Feb  42000
+
+All worksheet names: [&#x27;Vijayawada&#x27;, &#x27;Guntur&#x27;]</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 writes products.csv with to_csv(index=False) and prints the file itself. The item Tea, 250 g contains a comma, so pandas writes it within quotation marks. read_csv() reads it back; index_col and usecols read only the code and price, with code as the index.</li><li>Step 2 writes a tab-separated .txt file with sep=&#x27;\t&#x27; and reads it with the same separator. A file whose columns are lined up with spaces is read with sep=r&#x27;\s+&#x27;, which treats any run of spaces as one separator.</li><li>Step 3 writes the table as a JSON array of records (one object per row) with orient=&#x27;records&#x27; and reads it with read_json(). The json module writes and reads a dictionary that is not a table.</li><li>Step 4 writes one worksheet with to_excel() and two worksheets into one workbook with pd.ExcelWriter. read_excel() reads the first sheet by default, a named sheet with sheet_name=&#x27;Guntur&#x27;, and all sheets as a dictionary with sheet_name=None.</li><li>All files are created in the current working folder, so the program needs no data files from outside.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import json
+import pandas as pd
+
+products = pd.DataFrame({&quot;code&quot;: [&quot;P101&quot;, &quot;P102&quot;, &quot;P103&quot;, &quot;P104&quot;],
+                         &quot;item&quot;: [&quot;Rice 5 kg&quot;, &quot;Sugar 1 kg&quot;, &quot;Tea, 250 g&quot;, &quot;Soap&quot;],
+                         &quot;price&quot;: [325, 48, 140, 35],
+                         &quot;qty&quot;: [40, 75, 30, 120]})
+
+# Step 1: CSV format - write and read
+products.to_csv(&quot;products.csv&quot;, index=False)
+print(&quot;Contents of products.csv:&quot;)
+with open(&quot;products.csv&quot;) as f:
+    print(f.read())
+csv_data = pd.read_csv(&quot;products.csv&quot;)
+print(&quot;Read from CSV:&quot;)
+print(csv_data)
+print(&quot;\nOnly code and price, with code as the index:&quot;)
+print(pd.read_csv(&quot;products.csv&quot;, index_col=&quot;code&quot;, usecols=[&quot;code&quot;, &quot;price&quot;]))
+
+# Step 2: TXT format - tab-separated and space-separated text
+products.to_csv(&quot;products.txt&quot;, sep=&quot;\t&quot;, index=False)
+print(&quot;\nRead from tab-separated products.txt:&quot;)
+print(pd.read_csv(&quot;products.txt&quot;, sep=&quot;\t&quot;))
+
+with open(&quot;rainfall.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;station    year   rainfall\n&quot;
+            &quot;Tirupati   2024     934.6\n&quot;
+            &quot;Guntur     2024     812.0\n&quot;)
+print(&quot;\nRead from space-separated rainfall.txt:&quot;)
+print(pd.read_csv(&quot;rainfall.txt&quot;, sep=r&quot;\s+&quot;))
+
+# Step 3: JSON format - write and read
+products.to_json(&quot;products.json&quot;, orient=&quot;records&quot;, indent=2)
+print(&quot;\nFirst lines of products.json:&quot;)
+with open(&quot;products.json&quot;) as f:
+    print(&quot;&quot;.join(f.readlines()[:7]))
+print(&quot;Read from JSON:&quot;)
+print(pd.read_json(&quot;products.json&quot;))
+
+store = {&quot;name&quot;: &quot;Sri Sai Stores&quot;, &quot;city&quot;: &quot;Rajahmundry&quot;,
+         &quot;items&quot;: [&quot;rice&quot;, &quot;dal&quot;, &quot;oil&quot;]}
+with open(&quot;store.json&quot;, &quot;w&quot;) as f:
+    json.dump(store, f)
+with open(&quot;store.json&quot;) as f:
+    print(&quot;\nWith the json module:&quot;, json.load(f))
+
+# Step 4: Excel format - write one and several worksheets, then read them
+products.to_excel(&quot;products.xlsx&quot;, sheet_name=&quot;Products&quot;, index=False)
+vja = pd.DataFrame({&quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;], &quot;sales&quot;: [52000, 48500]})
+gnt = pd.DataFrame({&quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;], &quot;sales&quot;: [39500, 42000]})
+with pd.ExcelWriter(&quot;branches.xlsx&quot;) as writer:
+    vja.to_excel(writer, sheet_name=&quot;Vijayawada&quot;, index=False)
+    gnt.to_excel(writer, sheet_name=&quot;Guntur&quot;, index=False)
+
+print(&quot;\nRead from products.xlsx:&quot;)
+print(pd.read_excel(&quot;products.xlsx&quot;))
+print(&quot;\nWorksheet Guntur of branches.xlsx:&quot;)
+print(pd.read_excel(&quot;branches.xlsx&quot;, sheet_name=&quot;Guntur&quot;))
+all_sheets = pd.read_excel(&quot;branches.xlsx&quot;, sheet_name=None)
+print(&quot;\nAll worksheet names:&quot;, list(all_sheets))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical09</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab09.py</code> with <b>Download</b> and run <code>py -3.15 lab09.py</code> in Command Prompt.</li><li>The program creates products.csv, products.txt, rainfall.txt, products.json, store.json, products.xlsx and branches.xlsx in the notebook folder; open them in Notepad or Excel to see their contents.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. Why is index=False used with to_csv()?</summary><p>To leave out the default index 0, 1, 2 … so that it is not saved as an extra column.</p></details><details class="qa"><summary>Q2. Why is &#x27;Tea, 250 g&#x27; quoted in the CSV file?</summary><p>The value contains the delimiter (a comma), so it is enclosed in quotation marks to keep it as one value.</p></details><details class="qa"><summary>Q3. How is a tab-separated text file read?</summary><p>With pd.read_csv(&#x27;file.txt&#x27;, sep=&#x27;\t&#x27;).</p></details><details class="qa"><summary>Q4. What does orient=&#x27;records&#x27; produce?</summary><p>A JSON array in which each row is one object with column names as keys.</p></details><details class="qa"><summary>Q5. Which library must be installed for Excel files?</summary><p>openpyxl, which pandas uses to read and write .xlsx workbooks.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab08.html"><small>&larr; Previous</small>Practical 8</a><a class="pn next" href="lab10.html"><small>Next &rarr;</small>Practical 10</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

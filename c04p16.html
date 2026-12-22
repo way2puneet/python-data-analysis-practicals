@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.16: Filter Rows with Several Conditions | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 4.16 of Python for Data Analysis and Visualization: Program to Filter Rows with Several Conditions">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch04.html">Chapter 4</a> &rsaquo; Program 4.16</p>
+<p class="kicker">Chapter 4 &middot; Pandas Data Structures and Selection &middot; Program 16 of 17</p>
+<h1><span class="num">Program 4.16</span> Filter Rows with Several Conditions</h1>
+<p class="sec">Section 4.7 Filtering and Boolean Indexing &middot; 2. Filtering with Several Conditions</p>
+<section><h2>About this program</h2><p>Each condition must be enclosed in its own parentheses, as in (students[&quot;marks&quot;] &gt; 80) &amp; (students[&quot;fee&quot;] &lt; 40000). The parentheses are necessary because Python applies &amp; and | before comparison operators such as &gt; and &lt;. Program 4.16 combines conditions with all three operators.</p></section>
+<div class="note"><b>Run order:</b> this program uses the data created by <a href="c04p11.html">Program 4.11</a>. In Jupyter Notebook, run Program 4.11 first in the same notebook. The Run button on this page does that for you automatically.</div>
+<section><h2>Program</h2><div class="code" data-file="c04p16.py">
+ <div class="codehead"><span class="fname">c04p16.py <small>4 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c04p16.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="c1"># students is the DataFrame created in Program 4.11</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[(</span><span class="n">students</span><span class="p">[</span><span class="s2">"degree"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"BSc"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[(</span><span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">85</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"fee"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">35000</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="o">~</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Visakhapatnam"</span><span class="p">)])</span>
+</code></pre>
+ <textarea class="src" hidden># students is the DataFrame created in Program 4.11
+print(students[(students[&quot;degree&quot;] == &quot;BSc&quot;) &amp; (students[&quot;marks&quot;] &gt;= 60)])
+print(students[(students[&quot;marks&quot;] &gt; 85) | (students[&quot;fee&quot;] &lt; 35000)])
+print(students[~(students[&quot;city&quot;] == &quot;Visakhapatnam&quot;)])</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c04p16.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>      name           city degree  marks    fee
+R01   Ravi  Visakhapatnam    BSc     78  42000
+R03  Arjun  Visakhapatnam    BSc     62  42000
+      name           city degree  marks    fee
+R04  Meena         Guntur     BA     91  30000
+R06  Divya  Visakhapatnam   BCom     88  38000
+      name        city degree  marks    fee
+R02   Sita  Vijayawada   BCom     85  38000
+R04  Meena      Guntur     BA     91  30000
+R05  Kiran    Kakinada    BSc     55  42000</pre></details></section>
+<section><h2>How the program works</h2><p>The first filter keeps the BSc students who scored at least 60 marks; Kiran is also a BSc student but is left out because 55 is below 60, so only R01 and R03 remain. The second filter keeps a row when the marks are above 85 or the fee is below ₹35,000: Meena satisfies both conditions and Divya satisfies only the first, so R04 and R06 are returned.</p><p>The keywords and, or and not of Python cannot be used in place of &amp;, | and ~. Using one of them stops the program with a ValueError stating that the truth value of a Series is ambiguous.</p></section>
+<section class="runner" id="run" data-deps="[&quot;import pandas as pd\n\ndata = {\&quot;name\&quot;: [\&quot;Ravi\&quot;, \&quot;Sita\&quot;, \&quot;Arjun\&quot;, \&quot;Meena\&quot;, \&quot;Kiran\&quot;, \&quot;Divya\&quot;],\n        \&quot;city\&quot;: [\&quot;Visakhapatnam\&quot;, \&quot;Vijayawada\&quot;, \&quot;Visakhapatnam\&quot;,\n                 \&quot;Guntur\&quot;, \&quot;Kakinada\&quot;, \&quot;Visakhapatnam\&quot;],\n        \&quot;degree\&quot;: [\&quot;BSc\&quot;, \&quot;BCom\&quot;, \&quot;BSc\&quot;, \&quot;BA\&quot;, \&quot;BSc\&quot;, \&quot;BCom\&quot;],\n        \&quot;marks\&quot;: [78, 85, 62, 91, 55, 88],\n        \&quot;fee\&quot;: [42000, 38000, 42000, 30000, 42000, 38000]}\nrolls = [\&quot;R01\&quot;, \&quot;R02\&quot;, \&quot;R03\&quot;, \&quot;R04\&quot;, \&quot;R05\&quot;, \&quot;R06\&quot;]\nstudents = pd.DataFrame(data, index=rolls)\nprint(students)&quot;]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code"># students is the DataFrame created in Program 4.11
+print(students[(students[&quot;degree&quot;] == &quot;BSc&quot;) &amp; (students[&quot;marks&quot;] &gt;= 60)])
+print(students[(students[&quot;marks&quot;] &gt; 85) | (students[&quot;fee&quot;] &lt; 35000)])
+print(students[~(students[&quot;city&quot;] == &quot;Visakhapatnam&quot;)])</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Run <a href="c04p11.html">Program 4.11</a> in an earlier cell of the same notebook first.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol></section>
+<nav class="prevnext"><a class="pn prev" href="c04p15.html"><small>&larr; Previous</small>Program 4.15</a><a class="pn next" href="c04p17.html"><small>Next &rarr;</small>Program 4.17</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

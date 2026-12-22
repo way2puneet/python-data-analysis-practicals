@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 6.3: Select the Index, Columns and Rows of a CSV File | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 6.3 of Python for Data Analysis and Visualization: Program to Select the Index, Columns and Rows of a CSV File">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch06.html">Chapter 6</a> &rsaquo; Program 6.3</p>
+<p class="kicker">Chapter 6 &middot; Data Input and Output &middot; Program 3 of 11</p>
+<h1><span class="num">Program 6.3</span> Select the Index, Columns and Rows of a CSV File</h1>
+<p class="sec">Section 6.2.1 Reading and Writing CSV Files &middot; 4. Choosing the Index and the Columns</p>
+<section><h2>About this program</h2><p>The parameter index_col names the column of the file that is to become the index of the DataFrame. The column may be given by its position, such as index_col=0 for the first column, or by its name, such as index_col=&quot;code&quot;. This parameter is needed in particular when a file has been written together with its index, as products_index.csv was in <a href="c06p01.html">Program 6.1</a>.</p><p>A large file often contains more columns and rows than an analysis needs. The parameter usecols takes a list of column names, or of column positions, and reads only those columns. The parameter nrows gives the number of data rows to be read, not counting the header row, and is useful for a quick look at the beginning of a very large file. Program 6.3 uses all these parameters.</p></section>
+<div class="note"><b>Run order:</b> this program uses the files written by <a href="c06p01.html">Program 6.1</a>. In Jupyter Notebook, run Program 6.1 first in the same notebook. The Run button on this page does that for you automatically.</div>
+<section><h2>Program</h2><div class="code" data-file="c06p03.py">
+ <div class="codehead"><span class="fname">c06p03.py <small>11 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c06p03.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">df1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"products_index.csv"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">df2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"products_index.csv"</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">df3</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"products.csv"</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="s2">"code"</span><span class="p">,</span>
+                  <span class="n">usecols</span><span class="o">=</span><span class="p">[</span><span class="s2">"code"</span><span class="p">,</span> <span class="s2">"item"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">],</span> <span class="n">nrows</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df3</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+df1 = pd.read_csv(&quot;products_index.csv&quot;)
+print(df1)
+print()
+df2 = pd.read_csv(&quot;products_index.csv&quot;, index_col=0)
+print(df2)
+print()
+df3 = pd.read_csv(&quot;products.csv&quot;, index_col=&quot;code&quot;,
+                  usecols=[&quot;code&quot;, &quot;item&quot;, &quot;price&quot;], nrows=2)
+print(df3)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c06p03.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>   Unnamed: 0  code        item  price  qty
+0           0  P101   Rice 5 kg    325   40
+1           1  P102  Sugar 1 kg     48   75
+2           2  P103  Tea, 250 g    140   30
+3           3  P104        Soap     35  120
+
+   code        item  price  qty
+0  P101   Rice 5 kg    325   40
+1  P102  Sugar 1 kg     48   75
+2  P103  Tea, 250 g    140   30
+3  P104        Soap     35  120
+
+            item  price
+code                   
+P101   Rice 5 kg    325
+P102  Sugar 1 kg     48</pre></details></section>
+<section><h2>How the program works</h2><p>The first DataFrame has an extra column named Unnamed: 0, because the first heading in products_index.csv is empty; it holds the old row labels as ordinary data. With index_col=0, this column becomes the index again. In the last call, the product codes become the row labels, usecols reads only three columns, and nrows=2 stops the reading after two records.</p></section>
+<section class="runner" id="run" data-deps="[&quot;import pandas as pd\n\nproducts = pd.DataFrame({\&quot;code\&quot;: [\&quot;P101\&quot;, \&quot;P102\&quot;, \&quot;P103\&quot;, \&quot;P104\&quot;],\n                         \&quot;item\&quot;: [\&quot;Rice 5 kg\&quot;, \&quot;Sugar 1 kg\&quot;, \&quot;Tea, 250 g\&quot;,\n                                  \&quot;Soap\&quot;],\n                         \&quot;price\&quot;: [325, 48, 140, 35],\n                         \&quot;qty\&quot;: [40, 75, 30, 120]})\nproducts.to_csv(\&quot;products_index.csv\&quot;)\nproducts.to_csv(\&quot;products.csv\&quot;, index=False)\n\nwith open(\&quot;products_index.csv\&quot;) as f:\n    print(f.read())\nwith open(\&quot;products.csv\&quot;) as f:\n    print(f.read())&quot;]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+df1 = pd.read_csv(&quot;products_index.csv&quot;)
+print(df1)
+print()
+df2 = pd.read_csv(&quot;products_index.csv&quot;, index_col=0)
+print(df2)
+print()
+df3 = pd.read_csv(&quot;products.csv&quot;, index_col=&quot;code&quot;,
+                  usecols=[&quot;code&quot;, &quot;item&quot;, &quot;price&quot;], nrows=2)
+print(df3)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Run <a href="c06p01.html">Program 6.1</a> in an earlier cell of the same notebook first.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li><li>The files are created in, and read from, the folder of the notebook. Run the programs of this chapter in order in one notebook.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c06p02.html"><small>&larr; Previous</small>Program 6.2</a><a class="pn next" href="c06p04.html"><small>Next &rarr;</small>Program 6.4</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

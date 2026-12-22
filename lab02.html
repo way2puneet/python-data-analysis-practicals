@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 2: Perform Arithmetic Operations and Element-wise Calculations on Arrays | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 2: Perform Arithmetic Operations and Element-wise Calculations on Arrays">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 2</p>
+<p class="kicker lab">Lab Practical 2 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 2</span> Perform Arithmetic Operations and Element-wise Calculations on Arrays</h1>
+<p class="sec">Chapter 2: Array Operations and Indexing &middot; Based on Programs <a href="c02p01.html">2.1</a>, <a href="c02p02.html">2.2</a>, <a href="c02p03.html">2.3</a>, <a href="c02p04.html">2.4</a></p>
+<section><h2>Aim</h2><p>To apply the arithmetic and comparison operators to NumPy arrays element by element, between two arrays and between an array and a scalar.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab02.py">
+ <div class="codehead"><span class="fname">lab02.py <small>47 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab02.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Units sold by a shop in Vijayawada on four days and the price per unit (Rs.)</span>
+<span class="n">units</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">20</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">40</span><span class="p">])</span>
+<span class="n">price</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">25</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">20</span><span class="p">])</span>
+
+<span class="c1"># Step 1: Arithmetic operators between two arrays (element-wise)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Units           :"</span><span class="p">,</span> <span class="n">units</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Price           :"</span><span class="p">,</span> <span class="n">price</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"units + price   :"</span><span class="p">,</span> <span class="n">units</span> <span class="o">+</span> <span class="n">price</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"units - price   :"</span><span class="p">,</span> <span class="n">units</span> <span class="o">-</span> <span class="n">price</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Amount (u * p)  :"</span><span class="p">,</span> <span class="n">units</span> <span class="o">*</span> <span class="n">price</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"price / units   :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">price</span> <span class="o">/</span> <span class="n">units</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"units // 7      :"</span><span class="p">,</span> <span class="n">units</span> <span class="o">//</span> <span class="mi">7</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"units % 7       :"</span><span class="p">,</span> <span class="n">units</span> <span class="o">%</span> <span class="mi">7</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"price ** 2      :"</span><span class="p">,</span> <span class="n">price</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># Step 2: Operations between an array and a single number (scalar)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">45</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">66</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Marks           :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After 5 grace   :"</span><span class="p">,</span> <span class="n">marks</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Out of 50       :"</span><span class="p">,</span> <span class="n">marks</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">mrp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">250.0</span><span class="p">,</span> <span class="mf">1200.0</span><span class="p">,</span> <span class="mf">80.0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Prices with 18</span><span class="si">% G</span><span class="s2">ST:"</span><span class="p">,</span> <span class="n">mrp</span> <span class="o">*</span> <span class="mf">1.18</span><span class="p">)</span>
+
+<span class="c1"># Step 3: Element-wise calculations on two-dimensional arrays</span>
+<span class="n">test1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">18</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">15</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">24</span><span class="p">]])</span>
+<span class="n">test2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">21</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">23</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">16</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">20</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Total of two tests:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">test1</span> <span class="o">+</span> <span class="n">test2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average of two tests:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">test1</span> <span class="o">+</span> <span class="n">test2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># Step 4: Comparison operators give Boolean arrays</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Passed (&gt;= 40)  :"</span><span class="p">,</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Test 2 &gt; Test 1 :"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">test2</span> <span class="o">&gt;</span> <span class="n">test1</span><span class="p">)</span>
+
+<span class="c1"># Step 5: Vectorization versus a loop</span>
+<span class="n">km</span> <span class="o">=</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="n">metres_loop</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">km</span><span class="p">:</span>
+    <span class="n">metres_loop</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">With a loop     :"</span><span class="p">,</span> <span class="n">metres_loop</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Vectorized      :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">km</span><span class="p">)</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+# Units sold by a shop in Vijayawada on four days and the price per unit (Rs.)
+units = np.array([20, 35, 15, 40])
+price = np.array([25, 30, 45, 20])
+
+# Step 1: Arithmetic operators between two arrays (element-wise)
+print(&quot;Units           :&quot;, units)
+print(&quot;Price           :&quot;, price)
+print(&quot;units + price   :&quot;, units + price)
+print(&quot;units - price   :&quot;, units - price)
+print(&quot;Amount (u * p)  :&quot;, units * price)
+print(&quot;price / units   :&quot;, np.round(price / units, 2))
+print(&quot;units // 7      :&quot;, units // 7)
+print(&quot;units % 7       :&quot;, units % 7)
+print(&quot;price ** 2      :&quot;, price ** 2)
+
+# Step 2: Operations between an array and a single number (scalar)
+marks = np.array([45, 72, 38, 90, 66])
+print(&quot;\nMarks           :&quot;, marks)
+print(&quot;After 5 grace   :&quot;, marks + 5)
+print(&quot;Out of 50       :&quot;, marks / 2)
+mrp = np.array([250.0, 1200.0, 80.0])
+print(&quot;Prices with 18% GST:&quot;, mrp * 1.18)
+
+# Step 3: Element-wise calculations on two-dimensional arrays
+test1 = np.array([[18, 22, 15],
+                  [20, 17, 24]])
+test2 = np.array([[21, 19, 23],
+                  [16, 25, 20]])
+print(&quot;\nTotal of two tests:&quot;)
+print(test1 + test2)
+print(&quot;Average of two tests:&quot;)
+print((test1 + test2) / 2)
+
+# Step 4: Comparison operators give Boolean arrays
+print(&quot;\nPassed (&gt;= 40)  :&quot;, marks &gt;= 40)
+print(&quot;Test 2 &gt; Test 1 :&quot;)
+print(test2 &gt; test1)
+
+# Step 5: Vectorization versus a loop
+km = [12, 45, 7, 30]
+metres_loop = []
+for d in km:
+    metres_loop.append(d * 1000)
+print(&quot;\nWith a loop     :&quot;, metres_loop)
+print(&quot;Vectorized      :&quot;, np.array(km) * 1000)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab02.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Units           : [20 35 15 40]
+Price           : [25 30 45 20]
+units + price   : [45 65 60 60]
+units - price   : [ -5   5 -30  20]
+Amount (u * p)  : [ 500 1050  675  800]
+price / units   : [1.25 0.86 3.   0.5 ]
+units // 7      : [2 5 2 5]
+units % 7       : [6 0 1 5]
+price ** 2      : [ 625  900 2025  400]
+
+Marks           : [45 72 38 90 66]
+After 5 grace   : [50 77 43 95 71]
+Out of 50       : [22.5 36.  19.  45.  33. ]
+Prices with 18% GST: [ 295.  1416.    94.4]
+
+Total of two tests:
+[[39 41 38]
+ [36 42 44]]
+Average of two tests:
+[[19.5 20.5 19. ]
+ [18.  21.  22. ]]
+
+Passed (&gt;= 40)  : [ True  True False  True  True]
+Test 2 &gt; Test 1 :
+[[ True False  True]
+ [False  True False]]
+
+With a loop     : [12000, 45000, 7000, 30000]
+Vectorized      : [12000 45000  7000 30000]</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 combines units and price position by position: the first unit count with the first price, the second with the second, and so on. units * price therefore gives the sales amount of each day.</li><li>// is floor division and % gives the remainder, so 35 // 7 is 5 and 35 % 7 is 0. The result of / is always a float, rounded here to 2 decimals.</li><li>Step 2 applies one number to every element (broadcasting a scalar): 5 grace marks are added to every mark, and every price is multiplied by 1.18 to include 18% GST.</li><li>Step 3 shows that the same rules work for 2-D arrays of the same shape: the two test tables are added cell by cell.</li><li>Step 4 shows that a comparison operator also works element-wise and returns a Boolean array of True and False values.</li><li>Step 5 compares a loop with vectorization: both give the same distances in metres, but the array version needs only one expression.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+# Units sold by a shop in Vijayawada on four days and the price per unit (Rs.)
+units = np.array([20, 35, 15, 40])
+price = np.array([25, 30, 45, 20])
+
+# Step 1: Arithmetic operators between two arrays (element-wise)
+print(&quot;Units           :&quot;, units)
+print(&quot;Price           :&quot;, price)
+print(&quot;units + price   :&quot;, units + price)
+print(&quot;units - price   :&quot;, units - price)
+print(&quot;Amount (u * p)  :&quot;, units * price)
+print(&quot;price / units   :&quot;, np.round(price / units, 2))
+print(&quot;units // 7      :&quot;, units // 7)
+print(&quot;units % 7       :&quot;, units % 7)
+print(&quot;price ** 2      :&quot;, price ** 2)
+
+# Step 2: Operations between an array and a single number (scalar)
+marks = np.array([45, 72, 38, 90, 66])
+print(&quot;\nMarks           :&quot;, marks)
+print(&quot;After 5 grace   :&quot;, marks + 5)
+print(&quot;Out of 50       :&quot;, marks / 2)
+mrp = np.array([250.0, 1200.0, 80.0])
+print(&quot;Prices with 18% GST:&quot;, mrp * 1.18)
+
+# Step 3: Element-wise calculations on two-dimensional arrays
+test1 = np.array([[18, 22, 15],
+                  [20, 17, 24]])
+test2 = np.array([[21, 19, 23],
+                  [16, 25, 20]])
+print(&quot;\nTotal of two tests:&quot;)
+print(test1 + test2)
+print(&quot;Average of two tests:&quot;)
+print((test1 + test2) / 2)
+
+# Step 4: Comparison operators give Boolean arrays
+print(&quot;\nPassed (&gt;= 40)  :&quot;, marks &gt;= 40)
+print(&quot;Test 2 &gt; Test 1 :&quot;)
+print(test2 &gt; test1)
+
+# Step 5: Vectorization versus a loop
+km = [12, 45, 7, 30]
+metres_loop = []
+for d in km:
+    metres_loop.append(d * 1000)
+print(&quot;\nWith a loop     :&quot;, metres_loop)
+print(&quot;Vectorized      :&quot;, np.array(km) * 1000)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical02</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab02.py</code> with <b>Download</b> and run <code>py -3.15 lab02.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What is an element-wise operation?</summary><p>An operation that is applied separately to each pair of corresponding elements, such as the first with the first and the second with the second.</p></details><details class="qa"><summary>Q2. What is vectorization?</summary><p>The application of an operation to all elements of an array at once without writing a loop.</p></details><details class="qa"><summary>Q3. What happens if two arrays of shapes (4,) and (3,) are added?</summary><p>NumPy raises a ValueError, because the shapes cannot be broadcast together.</p></details><details class="qa"><summary>Q4. What is the type of the result of a comparison such as marks &gt;= 40?</summary><p>A Boolean array of the same shape, containing True and False.</p></details><details class="qa"><summary>Q5. What is the difference between / and //?</summary><p>/ gives true division with a decimal result; // gives floor division, the whole-number part of the quotient.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab01.html"><small>&larr; Previous</small>Practical 1</a><a class="pn next" href="lab03.html"><small>Next &rarr;</small>Practical 3</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

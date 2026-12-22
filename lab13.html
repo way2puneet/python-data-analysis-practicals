@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 13: Perform String Operations and Use Regular Expressions on DataFrames | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 13: Perform String Operations and Use Regular Expressions on DataFrames">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 13</p>
+<p class="kicker lab">Lab Practical 13 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 13</span> Perform String Operations and Use Regular Expressions on DataFrames</h1>
+<p class="sec">Chapter 8: String Operations and Feature Engineering &middot; Based on Programs <a href="c08p06.html">8.6</a>, <a href="c08p07.html">8.7</a>, <a href="c08p08.html">8.8</a>, <a href="c08p09.html">8.9</a>, <a href="c08p10.html">8.10</a>, <a href="c08p11.html">8.11</a>, <a href="c08p12.html">8.12</a>, <a href="c08p13.html">8.13</a></p>
+<section><h2>Aim</h2><p>To clean text columns of a DataFrame and to search, validate, extract and replace text with regular expressions through the re module and the vectorized string methods of pandas.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab13.py">
+ <div class="codehead"><span class="fname">lab13.py <small>49 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab13.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">customers</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi Kumar"</span><span class="p">,</span> <span class="s2">"sita devi"</span><span class="p">,</span> <span class="s2">"ARUN rao"</span><span class="p">,</span> <span class="s2">"Priya  Reddy"</span><span class="p">],</span>
+    <span class="s2">"mobile"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"9848012345"</span><span class="p">,</span> <span class="s2">"98480-12345"</span><span class="p">,</span> <span class="s2">"7702345678"</span><span class="p">,</span> <span class="s2">"123456"</span><span class="p">],</span>
+    <span class="s2">"email"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ravi@gmail.com"</span><span class="p">,</span> <span class="s2">"sita.devi@yahoo.co.in"</span><span class="p">,</span> <span class="s2">"arun@"</span><span class="p">,</span> <span class="s2">"priya@apsrtc.gov.in"</span><span class="p">],</span>
+    <span class="s2">"vehicle"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"AP 31 BK 4521"</span><span class="p">,</span> <span class="s2">"AP 16 CX 908"</span><span class="p">,</span> <span class="s2">"TS 09 EA 1234"</span><span class="p">,</span> <span class="s2">"AP 39 Z 77"</span><span class="p">],</span>
+    <span class="s2">"price"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Rs. 1,250"</span><span class="p">,</span> <span class="s2">"Rs 980"</span><span class="p">,</span> <span class="s2">"1,05,000"</span><span class="p">,</span> <span class="s2">"Rs.75"</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">customers</span><span class="p">)</span>
+
+<span class="c1"># Step 1: String operations on a DataFrame column</span>
+<span class="n">customers</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">customers</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                                      <span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">title</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Names with extra spaces removed and title case:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">customers</span><span class="p">[</span><span class="s2">"name"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">First names:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">customers</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+<span class="c1"># Step 2: Regular expressions with the re module</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"Order 1043 of 12-03-2025 from Guntur, PIN 522001, amount 2450."</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">re.findall digits :"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"re.search PIN     :"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"PIN (\d</span><span class="si">{6}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"re.match 'Order'  :"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Order"</span><span class="p">,</span> <span class="n">text</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"re.sub date       :"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d</span><span class="si">{2}</span><span class="s2">-\d</span><span class="si">{2}</span><span class="s2">-\d</span><span class="si">{4}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"&lt;date&gt;"</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"re.split          :"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[,.]\s*"</span><span class="p">,</span> <span class="s2">"rice, dal.oil,  sugar"</span><span class="p">))</span>
+
+<span class="c1"># Step 3: Validate columns with patterns</span>
+<span class="n">customers</span><span class="p">[</span><span class="s2">"mobile_ok"</span><span class="p">]</span> <span class="o">=</span> <span class="n">customers</span><span class="p">[</span><span class="s2">"mobile"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[6-9]\d</span><span class="si">{9}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">customers</span><span class="p">[</span><span class="s2">"email_ok"</span><span class="p">]</span> <span class="o">=</span> <span class="n">customers</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^[\w.]+@[\w]+(\.[\w]+)+$"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Valid mobile numbers and email addresses:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">customers</span><span class="p">[[</span><span class="s2">"mobile"</span><span class="p">,</span> <span class="s2">"mobile_ok"</span><span class="p">,</span> <span class="s2">"email"</span><span class="p">,</span> <span class="s2">"email_ok"</span><span class="p">]])</span>
+
+<span class="c1"># Step 4: Extract parts of text into new columns</span>
+<span class="n">parts</span> <span class="o">=</span> <span class="n">customers</span><span class="p">[</span><span class="s2">"vehicle"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="sa">r</span><span class="s2">"([A-Z]</span><span class="si">{2}</span><span class="s2">) (\d</span><span class="si">{2}</span><span class="s2">) ([A-Z]{1,2}) (\d{1,4})"</span><span class="p">)</span>
+<span class="n">parts</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"state"</span><span class="p">,</span> <span class="s2">"district"</span><span class="p">,</span> <span class="s2">"series"</span><span class="p">,</span> <span class="s2">"number"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Parts of vehicle numbers with str.extract():"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+<span class="n">customers</span><span class="p">[</span><span class="s2">"domain"</span><span class="p">]</span> <span class="o">=</span> <span class="n">customers</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="sa">r</span><span class="s2">"@(.+)$"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Email domains:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">customers</span><span class="p">[[</span><span class="s2">"email"</span><span class="p">,</span> <span class="s2">"domain"</span><span class="p">]])</span>
+
+<span class="c1"># Step 5: Clean text with a pattern and convert to numbers</span>
+<span class="n">customers</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">customers</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^\d]"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                                         <span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Prices cleaned with a pattern:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">customers</span><span class="p">[[</span><span class="s2">"price"</span><span class="p">,</span> <span class="s2">"amount"</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Customers from Andhra Pradesh (vehicle starts with AP):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">customers</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">customers</span><span class="p">[</span><span class="s2">"vehicle"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^AP"</span><span class="p">),</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"vehicle"</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Count of digits in each mobile:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">customers</span><span class="p">[</span><span class="s2">"mobile"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d"</span><span class="p">)))</span>
+</code></pre>
+ <textarea class="src" hidden>import re
+import pandas as pd
+
+customers = pd.DataFrame({
+    &quot;name&quot;: [&quot;Ravi Kumar&quot;, &quot;sita devi&quot;, &quot;ARUN rao&quot;, &quot;Priya  Reddy&quot;],
+    &quot;mobile&quot;: [&quot;9848012345&quot;, &quot;98480-12345&quot;, &quot;7702345678&quot;, &quot;123456&quot;],
+    &quot;email&quot;: [&quot;ravi@gmail.com&quot;, &quot;sita.devi@yahoo.co.in&quot;, &quot;arun@&quot;, &quot;priya@apsrtc.gov.in&quot;],
+    &quot;vehicle&quot;: [&quot;AP 31 BK 4521&quot;, &quot;AP 16 CX 908&quot;, &quot;TS 09 EA 1234&quot;, &quot;AP 39 Z 77&quot;],
+    &quot;price&quot;: [&quot;Rs. 1,250&quot;, &quot;Rs 980&quot;, &quot;1,05,000&quot;, &quot;Rs.75&quot;]})
+print(customers)
+
+# Step 1: String operations on a DataFrame column
+customers[&quot;name&quot;] = (customers[&quot;name&quot;].str.replace(r&quot;\s+&quot;, &quot; &quot;, regex=True)
+                                      .str.title())
+print(&quot;\nNames with extra spaces removed and title case:&quot;)
+print(customers[&quot;name&quot;])
+print(&quot;\nFirst names:&quot;, list(customers[&quot;name&quot;].str.split().str[0]))
+
+# Step 2: Regular expressions with the re module
+text = &quot;Order 1043 of 12-03-2025 from Guntur, PIN 522001, amount 2450.&quot;
+print(&quot;\nre.findall digits :&quot;, re.findall(r&quot;\d+&quot;, text))
+print(&quot;re.search PIN     :&quot;, re.search(r&quot;PIN (\d{6})&quot;, text).group(1))
+print(&quot;re.match &#x27;Order&#x27;  :&quot;, bool(re.match(r&quot;Order&quot;, text)))
+print(&quot;re.sub date       :&quot;, re.sub(r&quot;\d{2}-\d{2}-\d{4}&quot;, &quot;&lt;date&gt;&quot;, text))
+print(&quot;re.split          :&quot;, re.split(r&quot;[,.]\s*&quot;, &quot;rice, dal.oil,  sugar&quot;))
+
+# Step 3: Validate columns with patterns
+customers[&quot;mobile_ok&quot;] = customers[&quot;mobile&quot;].str.fullmatch(r&quot;[6-9]\d{9}&quot;)
+customers[&quot;email_ok&quot;] = customers[&quot;email&quot;].str.match(r&quot;^[\w.]+@[\w]+(\.[\w]+)+$&quot;)
+print(&quot;\nValid mobile numbers and email addresses:&quot;)
+print(customers[[&quot;mobile&quot;, &quot;mobile_ok&quot;, &quot;email&quot;, &quot;email_ok&quot;]])
+
+# Step 4: Extract parts of text into new columns
+parts = customers[&quot;vehicle&quot;].str.extract(r&quot;([A-Z]{2}) (\d{2}) ([A-Z]{1,2}) (\d{1,4})&quot;)
+parts.columns = [&quot;state&quot;, &quot;district&quot;, &quot;series&quot;, &quot;number&quot;]
+print(&quot;\nParts of vehicle numbers with str.extract():&quot;)
+print(parts)
+customers[&quot;domain&quot;] = customers[&quot;email&quot;].str.extract(r&quot;@(.+)$&quot;)[0]
+print(&quot;\nEmail domains:&quot;)
+print(customers[[&quot;email&quot;, &quot;domain&quot;]])
+
+# Step 5: Clean text with a pattern and convert to numbers
+customers[&quot;amount&quot;] = (customers[&quot;price&quot;].str.replace(r&quot;[^\d]&quot;, &quot;&quot;, regex=True)
+                                         .astype(int))
+print(&quot;\nPrices cleaned with a pattern:&quot;)
+print(customers[[&quot;price&quot;, &quot;amount&quot;]])
+print(&quot;\nCustomers from Andhra Pradesh (vehicle starts with AP):&quot;)
+print(customers.loc[customers[&quot;vehicle&quot;].str.contains(r&quot;^AP&quot;), [&quot;name&quot;, &quot;vehicle&quot;]])
+print(&quot;\nCount of digits in each mobile:&quot;, list(customers[&quot;mobile&quot;].str.count(r&quot;\d&quot;)))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab13.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>           name       mobile                  email        vehicle      price
+0    Ravi Kumar   9848012345         ravi@gmail.com  AP 31 BK 4521  Rs. 1,250
+1     sita devi  98480-12345  sita.devi@yahoo.co.in   AP 16 CX 908     Rs 980
+2      ARUN rao   7702345678                  arun@  TS 09 EA 1234   1,05,000
+3  Priya  Reddy       123456    priya@apsrtc.gov.in     AP 39 Z 77      Rs.75
+
+Names with extra spaces removed and title case:
+0     Ravi Kumar
+1      Sita Devi
+2       Arun Rao
+3    Priya Reddy
+Name: name, dtype: str
+
+First names: [&#x27;Ravi&#x27;, &#x27;Sita&#x27;, &#x27;Arun&#x27;, &#x27;Priya&#x27;]
+
+re.findall digits : [&#x27;1043&#x27;, &#x27;12&#x27;, &#x27;03&#x27;, &#x27;2025&#x27;, &#x27;522001&#x27;, &#x27;2450&#x27;]
+re.search PIN     : 522001
+re.match &#x27;Order&#x27;  : True
+re.sub date       : Order 1043 of &lt;date&gt; from Guntur, PIN 522001, amount 2450.
+re.split          : [&#x27;rice&#x27;, &#x27;dal&#x27;, &#x27;oil&#x27;, &#x27;sugar&#x27;]
+
+Valid mobile numbers and email addresses:
+        mobile  mobile_ok                  email  email_ok
+0   9848012345       True         ravi@gmail.com      True
+1  98480-12345      False  sita.devi@yahoo.co.in      True
+2   7702345678       True                  arun@     False
+3       123456      False    priya@apsrtc.gov.in      True
+
+Parts of vehicle numbers with str.extract():
+  state district series number
+0    AP       31     BK   4521
+1    AP       16     CX    908
+2    TS       09     EA   1234
+3    AP       39      Z     77
+
+Email domains:
+                   email         domain
+0         ravi@gmail.com      gmail.com
+1  sita.devi@yahoo.co.in    yahoo.co.in
+2                  arun@            NaN
+3    priya@apsrtc.gov.in  apsrtc.gov.in
+
+Prices cleaned with a pattern:
+       price  amount
+0  Rs. 1,250    1250
+1     Rs 980     980
+2   1,05,000  105000
+3      Rs.75      75
+
+Customers from Andhra Pradesh (vehicle starts with AP):
+          name        vehicle
+0   Ravi Kumar  AP 31 BK 4521
+1    Sita Devi   AP 16 CX 908
+3  Priya Reddy     AP 39 Z 77
+
+Count of digits in each mobile: [10, 10, 10, 6]</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 replaces any run of spaces (\s+) with one space and changes the names to title case; str.split().str[0] takes the first name.</li><li>Step 2 uses the re module on a single string. \d+ finds every run of digits, re.search() finds the PIN with a group, re.match() checks only the beginning of the text, re.sub() replaces the date pattern dd-mm-yyyy, and re.split() splits at commas or dots.</li><li>Step 3 validates a whole column at once. [6-9]\d{9} means a first digit from 6 to 9 followed by exactly nine digits, and fullmatch() requires the whole value to fit, so 98480-12345 and 123456 are invalid. The email pattern needs characters, @ and at least one dot in the domain, so arun@ fails.</li><li>Step 4 uses str.extract() with four groups in round brackets; each group becomes one column (state, district, series and number). A second pattern extracts the domain after @.</li><li>Step 5 removes every character that is not a digit ([^\d]) and converts the result to int. ^AP selects vehicles that start with AP, and str.count(r&#x27;\d&#x27;) counts the digits.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import re
+import pandas as pd
+
+customers = pd.DataFrame({
+    &quot;name&quot;: [&quot;Ravi Kumar&quot;, &quot;sita devi&quot;, &quot;ARUN rao&quot;, &quot;Priya  Reddy&quot;],
+    &quot;mobile&quot;: [&quot;9848012345&quot;, &quot;98480-12345&quot;, &quot;7702345678&quot;, &quot;123456&quot;],
+    &quot;email&quot;: [&quot;ravi@gmail.com&quot;, &quot;sita.devi@yahoo.co.in&quot;, &quot;arun@&quot;, &quot;priya@apsrtc.gov.in&quot;],
+    &quot;vehicle&quot;: [&quot;AP 31 BK 4521&quot;, &quot;AP 16 CX 908&quot;, &quot;TS 09 EA 1234&quot;, &quot;AP 39 Z 77&quot;],
+    &quot;price&quot;: [&quot;Rs. 1,250&quot;, &quot;Rs 980&quot;, &quot;1,05,000&quot;, &quot;Rs.75&quot;]})
+print(customers)
+
+# Step 1: String operations on a DataFrame column
+customers[&quot;name&quot;] = (customers[&quot;name&quot;].str.replace(r&quot;\s+&quot;, &quot; &quot;, regex=True)
+                                      .str.title())
+print(&quot;\nNames with extra spaces removed and title case:&quot;)
+print(customers[&quot;name&quot;])
+print(&quot;\nFirst names:&quot;, list(customers[&quot;name&quot;].str.split().str[0]))
+
+# Step 2: Regular expressions with the re module
+text = &quot;Order 1043 of 12-03-2025 from Guntur, PIN 522001, amount 2450.&quot;
+print(&quot;\nre.findall digits :&quot;, re.findall(r&quot;\d+&quot;, text))
+print(&quot;re.search PIN     :&quot;, re.search(r&quot;PIN (\d{6})&quot;, text).group(1))
+print(&quot;re.match &#x27;Order&#x27;  :&quot;, bool(re.match(r&quot;Order&quot;, text)))
+print(&quot;re.sub date       :&quot;, re.sub(r&quot;\d{2}-\d{2}-\d{4}&quot;, &quot;&lt;date&gt;&quot;, text))
+print(&quot;re.split          :&quot;, re.split(r&quot;[,.]\s*&quot;, &quot;rice, dal.oil,  sugar&quot;))
+
+# Step 3: Validate columns with patterns
+customers[&quot;mobile_ok&quot;] = customers[&quot;mobile&quot;].str.fullmatch(r&quot;[6-9]\d{9}&quot;)
+customers[&quot;email_ok&quot;] = customers[&quot;email&quot;].str.match(r&quot;^[\w.]+@[\w]+(\.[\w]+)+$&quot;)
+print(&quot;\nValid mobile numbers and email addresses:&quot;)
+print(customers[[&quot;mobile&quot;, &quot;mobile_ok&quot;, &quot;email&quot;, &quot;email_ok&quot;]])
+
+# Step 4: Extract parts of text into new columns
+parts = customers[&quot;vehicle&quot;].str.extract(r&quot;([A-Z]{2}) (\d{2}) ([A-Z]{1,2}) (\d{1,4})&quot;)
+parts.columns = [&quot;state&quot;, &quot;district&quot;, &quot;series&quot;, &quot;number&quot;]
+print(&quot;\nParts of vehicle numbers with str.extract():&quot;)
+print(parts)
+customers[&quot;domain&quot;] = customers[&quot;email&quot;].str.extract(r&quot;@(.+)$&quot;)[0]
+print(&quot;\nEmail domains:&quot;)
+print(customers[[&quot;email&quot;, &quot;domain&quot;]])
+
+# Step 5: Clean text with a pattern and convert to numbers
+customers[&quot;amount&quot;] = (customers[&quot;price&quot;].str.replace(r&quot;[^\d]&quot;, &quot;&quot;, regex=True)
+                                         .astype(int))
+print(&quot;\nPrices cleaned with a pattern:&quot;)
+print(customers[[&quot;price&quot;, &quot;amount&quot;]])
+print(&quot;\nCustomers from Andhra Pradesh (vehicle starts with AP):&quot;)
+print(customers.loc[customers[&quot;vehicle&quot;].str.contains(r&quot;^AP&quot;), [&quot;name&quot;, &quot;vehicle&quot;]])
+print(&quot;\nCount of digits in each mobile:&quot;, list(customers[&quot;mobile&quot;].str.count(r&quot;\d&quot;)))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical13</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab13.py</code> with <b>Download</b> and run <code>py -3.15 lab13.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What is a regular expression?</summary><p>A pattern of characters that describes the shape of text to be searched, matched or replaced.</p></details><details class="qa"><summary>Q2. What do \d, \s and \w mean?</summary><p>\d a digit, \s a whitespace character, \w a letter, digit or underscore.</p></details><details class="qa"><summary>Q3. What is the difference between re.match() and re.search()?</summary><p>re.match() checks only at the beginning of the string; re.search() looks anywhere in it.</p></details><details class="qa"><summary>Q4. What does {9} mean in \d{9}?</summary><p>Exactly nine repetitions of the previous item.</p></details><details class="qa"><summary>Q5. What does str.extract() return?</summary><p>A DataFrame with one column for each group of the pattern.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab12.html"><small>&larr; Previous</small>Practical 12</a><a class="pn next" href="lab14.html"><small>Next &rarr;</small>Practical 14</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

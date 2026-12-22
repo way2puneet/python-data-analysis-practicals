@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.6: Sort Students by Marks and by Course | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 5.6 of Python for Data Analysis and Visualization: Program to Sort Students by Marks and by Course">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch05.html">Chapter 5</a> &rsaquo; Program 5.6</p>
+<p class="kicker">Chapter 5 &middot; Pandas Data Operations &middot; Program 6 of 11</p>
+<h1><span class="num">Program 5.6</span> Sort Students by Marks and by Course</h1>
+<p class="sec">Section 5.3.1 Sorting by Index and Values &middot; 3. Sorting by Several Columns</p>
+<section><h2>About this program</h2><p>When by= receives a list of column names, pandas sorts the rows by the first column and uses the second column only to arrange the rows that have the same value in the first column. A list of True and False values given to ascending= sets the direction separately for each column of the list. Program 5.6 sorts the students first by marks alone and then by course and marks.</p></section>
+<div class="note"><b>Run order:</b> this program uses the data created by <a href="c05p05.html">Program 5.5</a>. In Jupyter Notebook, run Program 5.5 first in the same notebook. The Run button on this page does that for you automatically.</div>
+<section><h2>Program</h2><div class="code" data-file="c05p06.py">
+ <div class="codehead"><span class="fname">c05p06.py <small>5 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c05p06.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="c1"># students is the DataFrame created in Program 5.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">"marks"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="p">[</span><span class="s2">"course"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">],</span>
+                           <span class="n">ascending</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">]))</span>
+</code></pre>
+ <textarea class="src" hidden># students is the DataFrame created in Program 5.5
+print(students.sort_values(by=&quot;marks&quot;, ascending=False))
+print()
+print(students.sort_values(by=[&quot;course&quot;, &quot;marks&quot;],
+                           ascending=[True, False]))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c05p06.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>      course  marks    fee
+Priya     BA     91  15000
+Sita    BCom     85  18000
+Ravi     BSc     78  24000
+Kiran   BCom     70  18000
+Arun     BSc     62  24000
+
+      course  marks    fee
+Priya     BA     91  15000
+Sita    BCom     85  18000
+Kiran   BCom     70  18000
+Ravi     BSc     78  24000
+Arun     BSc     62  24000</pre></details></section>
+<section><h2>How the program works</h2><p>The first table forms a merit list, with Priya, who has 91 marks, at the top. In the second table, the courses appear in the order BA, BCom and BSc, because text values are compared letter by letter. Within each course, the marks are arranged in descending order, so Sita comes before Kiran and Ravi before Arun.</p></section>
+<section class="runner" id="run" data-deps="[&quot;import pandas as pd\n\nstudents = pd.DataFrame({\&quot;course\&quot;: [\&quot;BSc\&quot;, \&quot;BCom\&quot;, \&quot;BSc\&quot;, \&quot;BA\&quot;, \&quot;BCom\&quot;],\n                         \&quot;marks\&quot;: [78, 85, 62, 91, 70],\n                         \&quot;fee\&quot;: [24000, 18000, 24000, 15000, 18000]},\n                        index=[\&quot;Ravi\&quot;, \&quot;Sita\&quot;, \&quot;Arun\&quot;, \&quot;Priya\&quot;, \&quot;Kiran\&quot;])\n\nprint(students.sort_index())\nprint()\nprint(students.sort_index(ascending=False))\nprint()\nprint(students.sort_index(axis=1))&quot;]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code"># students is the DataFrame created in Program 5.5
+print(students.sort_values(by=&quot;marks&quot;, ascending=False))
+print()
+print(students.sort_values(by=[&quot;course&quot;, &quot;marks&quot;],
+                           ascending=[True, False]))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Run <a href="c05p05.html">Program 5.5</a> in an earlier cell of the same notebook first.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol></section>
+<nav class="prevnext"><a class="pn prev" href="c05p05.html"><small>&larr; Previous</small>Program 5.5</a><a class="pn next" href="c05p07.html"><small>Next &rarr;</small>Program 5.7</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

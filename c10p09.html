@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 10.9: Find Total Sales by City and Section | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 10.9 of Python for Data Analysis and Visualization: Program to Find Total Sales by City and Section">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch10.html">Chapter 10</a> &rsaquo; Program 10.9</p>
+<p class="kicker">Chapter 10 &middot; Reshaping and Summary Statistics &middot; Program 9 of 11</p>
+<h1><span class="num">Program 10.9</span> Find Total Sales by City and Section</h1>
+<p class="sec">Section 10.4.1 Summary Statistics by Group &middot; 2. Grouping by Several Keys</p>
+<section><h2>About this program</h2><p>When a list of column names is given, as in groupby([&quot;city&quot;, &quot;section&quot;]), a group is formed for every combination of values that occurs in the data, such as Guntur and Grocery. The result then has a hierarchical index with one level for each key, and it can be turned into a wide table with unstack(). Program 10.9 finds the total sales of each section in each city.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c10p09.py">
+ <div class="codehead"><span class="fname">c10p09.py <small>15 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c10p09.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">bills</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span>
+                               <span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">,</span>
+                               <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">],</span>
+                      <span class="s2">"section"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Grocery"</span><span class="p">,</span> <span class="s2">"Clothing"</span><span class="p">,</span> <span class="s2">"Clothing"</span><span class="p">,</span>
+                                  <span class="s2">"Grocery"</span><span class="p">,</span> <span class="s2">"Grocery"</span><span class="p">,</span> <span class="s2">"Clothing"</span><span class="p">,</span>
+                                  <span class="s2">"Grocery"</span><span class="p">,</span> <span class="s2">"Grocery"</span><span class="p">],</span>
+                      <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1800</span><span class="p">,</span> <span class="mi">2400</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="mi">2100</span><span class="p">,</span>
+                                 <span class="mi">1200</span><span class="p">,</span> <span class="mi">3200</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">1600</span><span class="p">]})</span>
+
+<span class="n">total</span> <span class="o">=</span> <span class="n">bills</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"city"</span><span class="p">,</span> <span class="s2">"section"</span><span class="p">])[</span><span class="s2">"amount"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">total</span><span class="o">.</span><span class="n">unstack</span><span class="p">())</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+bills = pd.DataFrame({&quot;city&quot;: [&quot;Guntur&quot;, &quot;Tirupati&quot;, &quot;Guntur&quot;,
+                               &quot;Vijayawada&quot;, &quot;Tirupati&quot;, &quot;Vijayawada&quot;,
+                               &quot;Guntur&quot;, &quot;Vijayawada&quot;],
+                      &quot;section&quot;: [&quot;Grocery&quot;, &quot;Clothing&quot;, &quot;Clothing&quot;,
+                                  &quot;Grocery&quot;, &quot;Grocery&quot;, &quot;Clothing&quot;,
+                                  &quot;Grocery&quot;, &quot;Grocery&quot;],
+                      &quot;amount&quot;: [1800, 2400, 1500, 2100,
+                                 1200, 3200, 900, 1600]})
+
+total = bills.groupby([&quot;city&quot;, &quot;section&quot;])[&quot;amount&quot;].sum()
+print(total)
+print()
+print(total.unstack())</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c10p09.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>city        section 
+Guntur      Clothing    1500
+            Grocery     2700
+Tirupati    Clothing    2400
+            Grocery     1200
+Vijayawada  Clothing    3200
+            Grocery     3700
+Name: amount, dtype: int64
+
+section     Clothing  Grocery
+city                         
+Guntur          1500     2700
+Tirupati        2400     1200
+Vijayawada      3200     3700</pre></details></section>
+<section><h2>How the program works</h2><p>The Grocery bills of Guntur, 1800 and 900, give 2700, and the two Grocery bills of Vijayawada, 2100 and 1600, give 3700, while every other group holds a single bill. The second result applies unstack() to the first result, which moves the inner level section into the columns and gives a compact wide table of the same six totals.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+bills = pd.DataFrame({&quot;city&quot;: [&quot;Guntur&quot;, &quot;Tirupati&quot;, &quot;Guntur&quot;,
+                               &quot;Vijayawada&quot;, &quot;Tirupati&quot;, &quot;Vijayawada&quot;,
+                               &quot;Guntur&quot;, &quot;Vijayawada&quot;],
+                      &quot;section&quot;: [&quot;Grocery&quot;, &quot;Clothing&quot;, &quot;Clothing&quot;,
+                                  &quot;Grocery&quot;, &quot;Grocery&quot;, &quot;Clothing&quot;,
+                                  &quot;Grocery&quot;, &quot;Grocery&quot;],
+                      &quot;amount&quot;: [1800, 2400, 1500, 2100,
+                                 1200, 3200, 900, 1600]})
+
+total = bills.groupby([&quot;city&quot;, &quot;section&quot;])[&quot;amount&quot;].sum()
+print(total)
+print()
+print(total.unstack())</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c10p08.html"><small>&larr; Previous</small>Program 10.8</a><a class="pn next" href="c10p10.html"><small>Next &rarr;</small>Program 10.10</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

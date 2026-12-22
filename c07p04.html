@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 7.4: Fill Missing Values with Constants, the Mean, Median and Mode | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 7.4 of Python for Data Analysis and Visualization: Program to Fill Missing Values with Constants, the Mean, Median and Mode">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch07.html">Chapter 7</a> &rsaquo; Program 7.4</p>
+<p class="kicker">Chapter 7 &middot; Data Cleaning &middot; Program 4 of 13</p>
+<h1><span class="num">Program 7.4</span> Fill Missing Values with Constants, the Mean, Median and Mode</h1>
+<p class="sec">Section 7.3.2 Filling Missing Values</p>
+<section><h2>About this program</h2><p>Mode: The most frequent value, suitable for a text or category column, such as the city or the gender.</p><p>The method mode() returns a Series, since two or more values may be equally frequent, so mode()[0] is used to take its first value. Program 7.4 calculates the three values from the available data and fills each column with the suitable one.</p></section>
+<div class="note"><b>Run order:</b> this program uses the data created by <a href="c07p01.html">Program 7.1</a>. In Jupyter Notebook, run Program 7.1 first in the same notebook. The Run button on this page does that for you automatically.</div>
+<section><h2>Program</h2><div class="code" data-file="c07p04.py">
+ <div class="codehead"><span class="fname">c07p04.py <small>15 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c07p04.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="c1"># patients is the DataFrame created in Program 7.1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="o">.</span><span class="n">fillna</span><span class="p">({</span><span class="s2">"age"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Unknown"</span><span class="p">,</span> <span class="s2">"sugar"</span><span class="p">:</span> <span class="mi">100</span><span class="p">}))</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">age_mean</span> <span class="o">=</span> <span class="n">patients</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">sugar_median</span> <span class="o">=</span> <span class="n">patients</span><span class="p">[</span><span class="s2">"sugar"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+<span class="n">city_mode</span> <span class="o">=</span> <span class="n">patients</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">mode</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mean age:"</span><span class="p">,</span> <span class="n">age_mean</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Median sugar:"</span><span class="p">,</span> <span class="n">sugar_median</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Most common city:"</span><span class="p">,</span> <span class="n">city_mode</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">filled</span> <span class="o">=</span> <span class="n">patients</span><span class="o">.</span><span class="n">fillna</span><span class="p">({</span><span class="s2">"age"</span><span class="p">:</span> <span class="n">age_mean</span><span class="p">,</span> <span class="s2">"sugar"</span><span class="p">:</span> <span class="n">sugar_median</span><span class="p">,</span>
+                          <span class="s2">"city"</span><span class="p">:</span> <span class="n">city_mode</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">filled</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden># patients is the DataFrame created in Program 7.1
+print(patients.fillna({&quot;age&quot;: 0, &quot;city&quot;: &quot;Unknown&quot;, &quot;sugar&quot;: 100}))
+print()
+
+age_mean = patients[&quot;age&quot;].mean()
+sugar_median = patients[&quot;sugar&quot;].median()
+city_mode = patients[&quot;city&quot;].mode()[0]
+print(&quot;Mean age:&quot;, age_mean)
+print(&quot;Median sugar:&quot;, sugar_median)
+print(&quot;Most common city:&quot;, city_mode)
+print()
+
+filled = patients.fillna({&quot;age&quot;: age_mean, &quot;sugar&quot;: sugar_median,
+                          &quot;city&quot;: city_mode})
+print(filled)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c07p04.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>      gender   age     city  sugar
+Ravi       M  45.0   Guntur  110.0
+Sita       F  32.0  Unknown  145.0
+Arun       M   0.0   Tenali  100.0
+Divya      F  28.0   Guntur   98.0
+Kiran      M  50.0  Bapatla  100.0
+Mohan      M  60.0   Guntur  130.0
+
+Mean age: 43.0
+Median sugar: 120.0
+Most common city: Guntur
+
+      gender   age     city  sugar
+Ravi       M  45.0   Guntur  110.0
+Sita       F  32.0   Guntur  145.0
+Arun       M  43.0   Tenali  120.0
+Divya      F  28.0   Guntur   98.0
+Kiran      M  50.0  Bapatla  120.0
+Mohan      M  60.0   Guntur  130.0</pre></details></section>
+<section><h2>How the program works</h2><p>The first table fills the gaps with the constants given for each column; the age 0 of Arun shows why a constant is often unsuitable. The mean of the five available ages is 43.0, the median of the four available sugar levels is (110 + 130) / 2 = 120.0, and Guntur is the most frequent city. In the last table, these three values fill the gaps of their columns.</p><p>Data recorded in time order needs a different approach, because a missing reading is usually close to the readings just before and after it. The method ffill() (forward fill) replaces each missing value with the last available value before it, and the method bfill() (backward fill) replaces it with the next available value after it. Fig. 7.2 shows the direction in which each method copies values.</p><p><a href="c07p05.html">Program 7.5</a> applies both methods to the maximum temperatures, in degrees Celsius, recorded in Vijayawada during one week, in which the readings of four days were not recorded.</p></section>
+<section class="runner" id="run" data-deps="[&quot;import numpy as np\nimport pandas as pd\n\npatients = pd.DataFrame({\&quot;gender\&quot;: [\&quot;M\&quot;, \&quot;F\&quot;, \&quot;M\&quot;, \&quot;F\&quot;, \&quot;M\&quot;, \&quot;M\&quot;],\n                         \&quot;age\&quot;: [45, 32, np.nan, 28, 50, 60],\n                         \&quot;city\&quot;: [\&quot;Guntur\&quot;, None, \&quot;Tenali\&quot;, \&quot;Guntur\&quot;,\n                                  \&quot;Bapatla\&quot;, \&quot;Guntur\&quot;],\n                         \&quot;sugar\&quot;: [110, 145, np.nan, 98, np.nan, 130]},\n                        index=[\&quot;Ravi\&quot;, \&quot;Sita\&quot;, \&quot;Arun\&quot;, \&quot;Divya\&quot;,\n                               \&quot;Kiran\&quot;, \&quot;Mohan\&quot;])\n\nprint(patients)\nprint()\nprint(patients[\&quot;sugar\&quot;].isna())\nprint()\nprint(patients.isna().sum())\nprint(\&quot;Total missing values:\&quot;, patients.isna().sum().sum())\nprint()\nprint((patients.isna().mean() * 100).round(2))&quot;]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code"># patients is the DataFrame created in Program 7.1
+print(patients.fillna({&quot;age&quot;: 0, &quot;city&quot;: &quot;Unknown&quot;, &quot;sugar&quot;: 100}))
+print()
+
+age_mean = patients[&quot;age&quot;].mean()
+sugar_median = patients[&quot;sugar&quot;].median()
+city_mode = patients[&quot;city&quot;].mode()[0]
+print(&quot;Mean age:&quot;, age_mean)
+print(&quot;Median sugar:&quot;, sugar_median)
+print(&quot;Most common city:&quot;, city_mode)
+print()
+
+filled = patients.fillna({&quot;age&quot;: age_mean, &quot;sugar&quot;: sugar_median,
+                          &quot;city&quot;: city_mode})
+print(filled)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Run <a href="c07p01.html">Program 7.1</a> in an earlier cell of the same notebook first.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol></section>
+<nav class="prevnext"><a class="pn prev" href="c07p03.html"><small>&larr; Previous</small>Program 7.3</a><a class="pn next" href="c07p05.html"><small>Next &rarr;</small>Program 7.5</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

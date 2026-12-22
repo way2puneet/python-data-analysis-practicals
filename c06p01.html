@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 6.1: Write a DataFrame to CSV Files with and without the Index | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 6.1 of Python for Data Analysis and Visualization: Program to Write a DataFrame to CSV Files with and without the Index">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch06.html">Chapter 6</a> &rsaquo; Program 6.1</p>
+<p class="kicker">Chapter 6 &middot; Data Input and Output &middot; Program 1 of 11</p>
+<h1><span class="num">Program 6.1</span> Write a DataFrame to CSV Files with and without the Index</h1>
+<p class="sec">Section 6.2.1 Reading and Writing CSV Files &middot; 2. Writing a CSV File with to_csv()</p>
+<section><h2>About this program</h2><p>The method to_csv() writes a DataFrame to a CSV file whose name is given as its first argument. By default, it also writes the index of the DataFrame as the first column of the file. The argument index=False leaves the index out, which is the usual choice when the index holds only the default numbers 0, 1, 2 and so on.</p><p>The contents of a file are displayed in a program with the built-in function open(), which opens a file and returns a file object. The method read() of the file object returns the whole contents of the file as one string. When open() is written in a with statement, as in with open(&quot;products.csv&quot;) as f:, the file is closed automatically at the end of the indented block. Program 6.1 writes the product data to two files, once with the index and once without it, and then prints the contents of both files.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c06p01.py">
+ <div class="codehead"><span class="fname">c06p01.py <small>14 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c06p01.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">products</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"code"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"P101"</span><span class="p">,</span> <span class="s2">"P102"</span><span class="p">,</span> <span class="s2">"P103"</span><span class="p">,</span> <span class="s2">"P104"</span><span class="p">],</span>
+                         <span class="s2">"item"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Rice 5 kg"</span><span class="p">,</span> <span class="s2">"Sugar 1 kg"</span><span class="p">,</span> <span class="s2">"Tea, 250 g"</span><span class="p">,</span>
+                                  <span class="s2">"Soap"</span><span class="p">],</span>
+                         <span class="s2">"price"</span><span class="p">:</span> <span class="p">[</span><span class="mi">325</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">35</span><span class="p">],</span>
+                         <span class="s2">"qty"</span><span class="p">:</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">120</span><span class="p">]})</span>
+<span class="n">products</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"products_index.csv"</span><span class="p">)</span>
+<span class="n">products</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"products.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"products_index.csv"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"products.csv"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+products = pd.DataFrame({&quot;code&quot;: [&quot;P101&quot;, &quot;P102&quot;, &quot;P103&quot;, &quot;P104&quot;],
+                         &quot;item&quot;: [&quot;Rice 5 kg&quot;, &quot;Sugar 1 kg&quot;, &quot;Tea, 250 g&quot;,
+                                  &quot;Soap&quot;],
+                         &quot;price&quot;: [325, 48, 140, 35],
+                         &quot;qty&quot;: [40, 75, 30, 120]})
+products.to_csv(&quot;products_index.csv&quot;)
+products.to_csv(&quot;products.csv&quot;, index=False)
+
+with open(&quot;products_index.csv&quot;) as f:
+    print(f.read())
+with open(&quot;products.csv&quot;) as f:
+    print(f.read())</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c06p01.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>,code,item,price,qty
+0,P101,Rice 5 kg,325,40
+1,P102,Sugar 1 kg,48,75
+2,P103,&quot;Tea, 250 g&quot;,140,30
+3,P104,Soap,35,120
+
+code,item,price,qty
+P101,Rice 5 kg,325,40
+P102,Sugar 1 kg,48,75
+P103,&quot;Tea, 250 g&quot;,140,30
+P104,Soap,35,120</pre></details></section>
+<section><h2>How the program works</h2><p>The first file, products_index.csv, begins with a comma, because the index of the DataFrame has no name and so its heading in the header row is empty; each record then starts with its row label 0, 1, 2 or 3. In both files, the value Tea, 250 g has been placed inside double quotation marks because it contains a comma, while all the other values are written without quotation marks.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+products = pd.DataFrame({&quot;code&quot;: [&quot;P101&quot;, &quot;P102&quot;, &quot;P103&quot;, &quot;P104&quot;],
+                         &quot;item&quot;: [&quot;Rice 5 kg&quot;, &quot;Sugar 1 kg&quot;, &quot;Tea, 250 g&quot;,
+                                  &quot;Soap&quot;],
+                         &quot;price&quot;: [325, 48, 140, 35],
+                         &quot;qty&quot;: [40, 75, 30, 120]})
+products.to_csv(&quot;products_index.csv&quot;)
+products.to_csv(&quot;products.csv&quot;, index=False)
+
+with open(&quot;products_index.csv&quot;) as f:
+    print(f.read())
+with open(&quot;products.csv&quot;) as f:
+    print(f.read())</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li><li>The files are created in, and read from, the folder of the notebook. Run the programs of this chapter in order in one notebook.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c05p11.html"><small>&larr; Previous</small>Program 5.11</a><a class="pn next" href="c06p02.html"><small>Next &rarr;</small>Program 6.2</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 4: Use Universal Functions and Compute Basic Mathematical/Statistical Functions with NumPy | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 4: Use Universal Functions and Compute Basic Mathematical/Statistical Functions with NumPy">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 4</p>
+<p class="kicker lab">Lab Practical 4 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 4</span> Use Universal Functions and Compute Basic Mathematical/Statistical Functions with NumPy</h1>
+<p class="sec">Chapter 3: NumPy Functions and Random Numbers &middot; Based on Programs <a href="c03p01.html">3.1</a>, <a href="c03p02.html">3.2</a>, <a href="c03p03.html">3.3</a>, <a href="c03p04.html">3.4</a>, <a href="c03p05.html">3.5</a>, <a href="c03p06.html">3.6</a>, <a href="c03p07.html">3.7</a>, <a href="c03p08.html">3.8</a>, <a href="c03p09.html">3.9</a>, <a href="c03p10.html">3.10</a>, <a href="c03p11.html">3.11</a></p>
+<section><h2>Aim</h2><p>To use unary and binary universal functions and to compute totals, averages, medians, variance, standard deviation and other statistics of arrays, also along rows and columns.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab04.py">
+ <div class="codehead"><span class="fname">lab04.py <small>53 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab04.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Step 1: Unary universal functions (one array)</span>
+<span class="n">areas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">16</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">100</span><span class="p">])</span>
+<span class="n">change</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">4.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.75</span><span class="p">,</span> <span class="mf">3.25</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Areas           :"</span><span class="p">,</span> <span class="n">areas</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sides (sqrt)    :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">areas</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Squares         :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">])))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Absolute change :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">change</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"exp(1), exp(2)  :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"log10           :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]))</span>
+<span class="n">prices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">48.36</span><span class="p">,</span> <span class="mf">99.52</span><span class="p">,</span> <span class="mf">120.75</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ceil            :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">prices</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"floor           :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">prices</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"round           :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">prices</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="c1"># Step 2: Binary universal functions (two arrays)</span>
+<span class="n">test1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">62</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">90</span><span class="p">])</span>
+<span class="n">test2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">70</span><span class="p">,</span> <span class="mi">74</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">88</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">add             :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">test1</span><span class="p">,</span> <span class="n">test2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"subtract        :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">subtract</span><span class="p">(</span><span class="n">test2</span><span class="p">,</span> <span class="n">test1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"maximum (better):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">test1</span><span class="p">,</span> <span class="n">test2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"minimum (lower) :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">test1</span><span class="p">,</span> <span class="n">test2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"power           :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+
+<span class="c1"># Step 3: Basic mathematical and statistical functions</span>
+<span class="n">sales</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">42</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">47</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>   <span class="c1"># in Rs. thousand, one week</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Daily sales     :"</span><span class="p">,</span> <span class="n">sales</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total           :"</span><span class="p">,</span> <span class="n">sales</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mean            :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Median          :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">sales</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Minimum         :"</span><span class="p">,</span> <span class="n">sales</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">"on day"</span><span class="p">,</span> <span class="n">sales</span><span class="o">.</span><span class="n">argmin</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Maximum         :"</span><span class="p">,</span> <span class="n">sales</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="s2">"on day"</span><span class="p">,</span> <span class="n">sales</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Range           :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">sales</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Variance        :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">var</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Std deviation   :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Running total   :"</span><span class="p">,</span> <span class="n">sales</span><span class="o">.</span><span class="n">cumsum</span><span class="p">())</span>
+
+<span class="c1"># Step 4: Statistics along rows (axis=1) and columns (axis=0)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">91</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">88</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">55</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">73</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Marks:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total of each student (axis=1):"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average of each subject (axis=0):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">marks</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Highest in each subject:"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># Step 5: Random numbers with a seed</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Random integers 1-6:"</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Random decimals   :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Random choice     :"</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Kurnool"</span><span class="p">,</span> <span class="s2">"Ongole"</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+# Step 1: Unary universal functions (one array)
+areas = np.array([16, 25, 49, 100])
+change = np.array([-4.5, 2.0, -0.75, 3.25])
+print(&quot;Areas           :&quot;, areas)
+print(&quot;Sides (sqrt)    :&quot;, np.sqrt(areas))
+print(&quot;Squares         :&quot;, np.square(np.array([3, 5, 9])))
+print(&quot;Absolute change :&quot;, np.abs(change))
+print(&quot;exp(1), exp(2)  :&quot;, np.round(np.exp([1, 2]), 4))
+print(&quot;log10           :&quot;, np.log10([10, 100, 1000]))
+prices = np.array([48.36, 99.52, 120.75])
+print(&quot;ceil            :&quot;, np.ceil(prices))
+print(&quot;floor           :&quot;, np.floor(prices))
+print(&quot;round           :&quot;, np.round(prices, 1))
+
+# Step 2: Binary universal functions (two arrays)
+test1 = np.array([62, 78, 45, 90])
+test2 = np.array([70, 74, 52, 88])
+print(&quot;\nadd             :&quot;, np.add(test1, test2))
+print(&quot;subtract        :&quot;, np.subtract(test2, test1))
+print(&quot;maximum (better):&quot;, np.maximum(test1, test2))
+print(&quot;minimum (lower) :&quot;, np.minimum(test1, test2))
+print(&quot;power           :&quot;, np.power([2, 3, 4], 2))
+
+# Step 3: Basic mathematical and statistical functions
+sales = np.array([42, 55, 38, 61, 47, 55, 50])   # in Rs. thousand, one week
+print(&quot;\nDaily sales     :&quot;, sales)
+print(&quot;Total           :&quot;, sales.sum())
+print(&quot;Mean            :&quot;, round(sales.mean(), 2))
+print(&quot;Median          :&quot;, np.median(sales))
+print(&quot;Minimum         :&quot;, sales.min(), &quot;on day&quot;, sales.argmin() + 1)
+print(&quot;Maximum         :&quot;, sales.max(), &quot;on day&quot;, sales.argmax() + 1)
+print(&quot;Range           :&quot;, np.ptp(sales))
+print(&quot;Variance        :&quot;, round(sales.var(), 2))
+print(&quot;Std deviation   :&quot;, round(sales.std(), 2))
+print(&quot;Running total   :&quot;, sales.cumsum())
+
+# Step 4: Statistics along rows (axis=1) and columns (axis=0)
+marks = np.array([[78, 85, 62],
+                  [91, 70, 88],
+                  [55, 67, 73]])
+print(&quot;\nMarks:&quot;)
+print(marks)
+print(&quot;Total of each student (axis=1):&quot;, marks.sum(axis=1))
+print(&quot;Average of each subject (axis=0):&quot;, np.round(marks.mean(axis=0), 2))
+print(&quot;Highest in each subject:&quot;, marks.max(axis=0))
+
+# Step 5: Random numbers with a seed
+rng = np.random.default_rng(seed=42)
+print(&quot;\nRandom integers 1-6:&quot;, rng.integers(1, 7, size=5))
+print(&quot;Random decimals   :&quot;, np.round(rng.random(3), 3))
+print(&quot;Random choice     :&quot;, rng.choice([&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Kurnool&quot;, &quot;Ongole&quot;], size=4))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab04.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Areas           : [ 16  25  49 100]
+Sides (sqrt)    : [ 4.  5.  7. 10.]
+Squares         : [ 9 25 81]
+Absolute change : [4.5  2.   0.75 3.25]
+exp(1), exp(2)  : [2.7183 7.3891]
+log10           : [1. 2. 3.]
+ceil            : [ 49. 100. 121.]
+floor           : [ 48.  99. 120.]
+round           : [ 48.4  99.5 120.8]
+
+add             : [132 152  97 178]
+subtract        : [ 8 -4  7 -2]
+maximum (better): [70 78 52 90]
+minimum (lower) : [62 74 45 88]
+power           : [ 4  9 16]
+
+Daily sales     : [42 55 38 61 47 55 50]
+Total           : 348
+Mean            : 49.71
+Median          : 50.0
+Minimum         : 38 on day 3
+Maximum         : 61 on day 4
+Range           : 23
+Variance        : 55.35
+Std deviation   : 7.44
+Running total   : [ 42  97 135 196 243 298 348]
+
+Marks:
+[[78 85 62]
+ [91 70 88]
+ [55 67 73]]
+Total of each student (axis=1): [225 249 195]
+Average of each subject (axis=0): [74.67 74.   74.33]
+Highest in each subject: [91 85 88]
+
+Random integers 1-6: [1 5 4 3 3]
+Random decimals   : [0.697 0.094 0.976]
+Random choice     : [&#x27;Ongole&#x27; &#x27;Kurnool&#x27; &#x27;Ongole&#x27; &#x27;Kurnool&#x27;]</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 uses unary ufuncs, which work on one array: sqrt() gives the side of each square plot, abs() removes the sign, exp() and log10() give exponentials and logarithms, and ceil(), floor() and round() round the prices up, down and to the nearest value.</li><li>Step 2 uses binary ufuncs, which take two arrays. maximum() picks the better of the two test marks of each student and minimum() the lower one.</li><li>Step 3 reduces the week&#x27;s sales to single values: sum(), mean(), median(), min(), max(), ptp() (range = max − min), var() and std(). argmin() and argmax() give the position of the lowest and highest values, so 1 is added to get the day number. cumsum() gives the running total.</li><li>Step 4 uses the axis argument: axis=1 works across each row (the total of each student) and axis=0 works down each column (the average of each subject).</li><li>Step 5 creates a random number generator with a fixed seed, so the same random numbers appear every time the program is run.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+# Step 1: Unary universal functions (one array)
+areas = np.array([16, 25, 49, 100])
+change = np.array([-4.5, 2.0, -0.75, 3.25])
+print(&quot;Areas           :&quot;, areas)
+print(&quot;Sides (sqrt)    :&quot;, np.sqrt(areas))
+print(&quot;Squares         :&quot;, np.square(np.array([3, 5, 9])))
+print(&quot;Absolute change :&quot;, np.abs(change))
+print(&quot;exp(1), exp(2)  :&quot;, np.round(np.exp([1, 2]), 4))
+print(&quot;log10           :&quot;, np.log10([10, 100, 1000]))
+prices = np.array([48.36, 99.52, 120.75])
+print(&quot;ceil            :&quot;, np.ceil(prices))
+print(&quot;floor           :&quot;, np.floor(prices))
+print(&quot;round           :&quot;, np.round(prices, 1))
+
+# Step 2: Binary universal functions (two arrays)
+test1 = np.array([62, 78, 45, 90])
+test2 = np.array([70, 74, 52, 88])
+print(&quot;\nadd             :&quot;, np.add(test1, test2))
+print(&quot;subtract        :&quot;, np.subtract(test2, test1))
+print(&quot;maximum (better):&quot;, np.maximum(test1, test2))
+print(&quot;minimum (lower) :&quot;, np.minimum(test1, test2))
+print(&quot;power           :&quot;, np.power([2, 3, 4], 2))
+
+# Step 3: Basic mathematical and statistical functions
+sales = np.array([42, 55, 38, 61, 47, 55, 50])   # in Rs. thousand, one week
+print(&quot;\nDaily sales     :&quot;, sales)
+print(&quot;Total           :&quot;, sales.sum())
+print(&quot;Mean            :&quot;, round(sales.mean(), 2))
+print(&quot;Median          :&quot;, np.median(sales))
+print(&quot;Minimum         :&quot;, sales.min(), &quot;on day&quot;, sales.argmin() + 1)
+print(&quot;Maximum         :&quot;, sales.max(), &quot;on day&quot;, sales.argmax() + 1)
+print(&quot;Range           :&quot;, np.ptp(sales))
+print(&quot;Variance        :&quot;, round(sales.var(), 2))
+print(&quot;Std deviation   :&quot;, round(sales.std(), 2))
+print(&quot;Running total   :&quot;, sales.cumsum())
+
+# Step 4: Statistics along rows (axis=1) and columns (axis=0)
+marks = np.array([[78, 85, 62],
+                  [91, 70, 88],
+                  [55, 67, 73]])
+print(&quot;\nMarks:&quot;)
+print(marks)
+print(&quot;Total of each student (axis=1):&quot;, marks.sum(axis=1))
+print(&quot;Average of each subject (axis=0):&quot;, np.round(marks.mean(axis=0), 2))
+print(&quot;Highest in each subject:&quot;, marks.max(axis=0))
+
+# Step 5: Random numbers with a seed
+rng = np.random.default_rng(seed=42)
+print(&quot;\nRandom integers 1-6:&quot;, rng.integers(1, 7, size=5))
+print(&quot;Random decimals   :&quot;, np.round(rng.random(3), 3))
+print(&quot;Random choice     :&quot;, rng.choice([&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Kurnool&quot;, &quot;Ongole&quot;], size=4))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical04</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab04.py</code> with <b>Download</b> and run <code>py -3.15 lab04.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What is a universal function?</summary><p>A NumPy function that works element by element on arrays and returns a new array of results, such as np.sqrt().</p></details><details class="qa"><summary>Q2. What is the difference between a unary and a binary ufunc?</summary><p>A unary ufunc takes one array (np.sqrt); a binary ufunc takes two arrays (np.add, np.maximum).</p></details><details class="qa"><summary>Q3. What does axis=0 mean in marks.mean(axis=0)?</summary><p>The mean is calculated down each column, giving one value per column.</p></details><details class="qa"><summary>Q4. Why is np.median(sales) 50.0 and not the mean 49.71?</summary><p>The median is the middle value of the sorted data, while the mean is the total divided by the count.</p></details><details class="qa"><summary>Q5. Why is a seed used?</summary><p>A seed makes the random numbers reproducible, so the program gives the same output each time.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab03.html"><small>&larr; Previous</small>Practical 3</a><a class="pn next" href="lab05.html"><small>Next &rarr;</small>Practical 5</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

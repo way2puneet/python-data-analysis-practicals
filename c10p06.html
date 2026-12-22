@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 10.6: Stack a Wide Table into a Long Series | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 10.6 of Python for Data Analysis and Visualization: Program to Stack a Wide Table into a Long Series">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch10.html">Chapter 10</a> &rsaquo; Program 10.6</p>
+<p class="kicker">Chapter 10 &middot; Reshaping and Summary Statistics &middot; Program 6 of 11</p>
+<h1><span class="num">Program 10.6</span> Stack a Wide Table into a Long Series</h1>
+<p class="sec">Section 10.3.2 Stack</p>
+<section><h2>Program</h2><div class="code" data-file="c10p06.py">
+ <div class="codehead"><span class="fname">c10p06.py <small>15 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c10p06.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">wide</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"Q1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">380</span><span class="p">,</span> <span class="mi">450</span><span class="p">],</span> <span class="s2">"Q2"</span><span class="p">:</span> <span class="p">[</span><span class="mi">410</span><span class="p">,</span> <span class="mi">520</span><span class="p">],</span>
+                     <span class="s2">"Q3"</span><span class="p">:</span> <span class="p">[</span><span class="mi">470</span><span class="p">,</span> <span class="mi">610</span><span class="p">]},</span>
+                    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Tirupati"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">])</span>
+<span class="n">wide</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"city"</span>
+<span class="n">wide</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"quarter"</span>
+
+<span class="n">stacked</span> <span class="o">=</span> <span class="n">wide</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stacked</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">stacked</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stacked</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stacked</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"sales"</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+wide = pd.DataFrame({&quot;Q1&quot;: [380, 450], &quot;Q2&quot;: [410, 520],
+                     &quot;Q3&quot;: [470, 610]},
+                    index=[&quot;Tirupati&quot;, &quot;Vijayawada&quot;])
+wide.index.name = &quot;city&quot;
+wide.columns.name = &quot;quarter&quot;
+
+stacked = wide.stack()
+print(stacked)
+print()
+print(type(stacked))
+print(stacked.index.names)
+print()
+print(stacked.reset_index(name=&quot;sales&quot;))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c10p06.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>city        quarter
+Tirupati    Q1         380
+            Q2         410
+            Q3         470
+Vijayawada  Q1         450
+            Q2         520
+            Q3         610
+dtype: int64
+
+&lt;class &#x27;pandas.Series&#x27;&gt;
+[&#x27;city&#x27;, &#x27;quarter&#x27;]
+
+         city quarter  sales
+0    Tirupati      Q1    380
+1    Tirupati      Q2    410
+2    Tirupati      Q3    470
+3  Vijayawada      Q1    450
+4  Vijayawada      Q2    520
+5  Vijayawada      Q3    610</pre></details></section>
+<section><h2>How the program works</h2><p>The three column labels Q1, Q2 and Q3 now form the inner level of the index under each city, and the six values follow one another in a single column. The method reset_index() moves the levels of the index back into ordinary columns, and its argument name=&quot;sales&quot; gives a name to the column of values, so the last output is an ordinary long table.</p><p>In pandas 3, stack() keeps every cell of the wide table, so a missing value in the wide table also appears in the stacked result as NaN, short for Not a Number, which is the marker that pandas commonly uses for a missing value. The opposite movement, from the row index back into the columns, is performed by unstacking.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+wide = pd.DataFrame({&quot;Q1&quot;: [380, 450], &quot;Q2&quot;: [410, 520],
+                     &quot;Q3&quot;: [470, 610]},
+                    index=[&quot;Tirupati&quot;, &quot;Vijayawada&quot;])
+wide.index.name = &quot;city&quot;
+wide.columns.name = &quot;quarter&quot;
+
+stacked = wide.stack()
+print(stacked)
+print()
+print(type(stacked))
+print(stacked.index.names)
+print()
+print(stacked.reset_index(name=&quot;sales&quot;))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c10p05.html"><small>&larr; Previous</small>Program 10.5</a><a class="pn next" href="c10p07.html"><small>Next &rarr;</small>Program 10.7</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

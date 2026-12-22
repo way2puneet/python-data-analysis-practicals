@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 15: Merge, Join, and Concatenate Datasets Using Pandas | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 15: Merge, Join, and Concatenate Datasets Using Pandas">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 15</p>
+<p class="kicker lab">Lab Practical 15 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 15</span> Merge, Join, and Concatenate Datasets Using Pandas</h1>
+<p class="sec">Chapter 9: Combining Datasets &middot; Based on Programs <a href="c09p01.html">9.1</a>, <a href="c09p02.html">9.2</a>, <a href="c09p05.html">9.5</a>, <a href="c09p06.html">9.6</a>, <a href="c09p07.html">9.7</a>, <a href="c09p08.html">9.8</a></p>
+<section><h2>Aim</h2><p>To combine two DataFrames by matching key values with merge() and join(), to compare the inner, left, right and outer joins, and to stack DataFrames along rows and columns with concat().</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab15.py">
+ <div class="codehead"><span class="fname">lab15.py <small>48 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab15.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"roll"</span><span class="p">:</span> <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">103</span><span class="p">,</span> <span class="mi">104</span><span class="p">],</span>
+                         <span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">],</span>
+                         <span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Kurnool"</span><span class="p">,</span> <span class="s2">"Ongole"</span><span class="p">]})</span>
+<span class="n">fees</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"roll"</span><span class="p">:</span> <span class="p">[</span><span class="mi">102</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">105</span><span class="p">],</span>
+                     <span class="s2">"fee"</span><span class="p">:</span> <span class="p">[</span><span class="mi">38000</span><span class="p">,</span> <span class="mi">42000</span><span class="p">,</span> <span class="mi">40000</span><span class="p">,</span> <span class="mi">35000</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Students:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Fees:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fees</span><span class="p">)</span>
+
+<span class="c1"># Step 1: Merge on a common column</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Merge on roll (inner join, the default):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">fees</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"roll"</span><span class="p">))</span>
+
+<span class="c1"># Step 2: Inner, left, right and outer joins</span>
+<span class="k">for</span> <span class="n">how</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"inner"</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">,</span> <span class="s2">"outer"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">how</span><span class="o">.</span><span class="n">title</span><span class="p">()</span><span class="si">}</span><span class="s2"> join:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">fees</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"roll"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="n">how</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Outer join with an indicator column:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">fees</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"roll"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"outer"</span><span class="p">,</span> <span class="n">indicator</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="c1"># Step 3: Merge on key columns with different names</span>
+<span class="n">payments</span> <span class="o">=</span> <span class="n">fees</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"roll"</span><span class="p">:</span> <span class="s2">"roll_no"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Merge with left_on='roll' and right_on='roll_no':"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">payments</span><span class="p">,</span> <span class="n">left_on</span><span class="o">=</span><span class="s2">"roll"</span><span class="p">,</span> <span class="n">right_on</span><span class="o">=</span><span class="s2">"roll_no"</span><span class="p">))</span>
+
+<span class="c1"># Step 4: Join on the index</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">]},</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">103</span><span class="p">])</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">students</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"roll"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Join on the index with join():"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Merge on both indexes:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">marks</span><span class="p">,</span> <span class="n">left_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">right_index</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="c1"># Step 5: Concatenate DataFrames along the rows (axis=0)</span>
+<span class="n">jan</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"branch"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">],</span> <span class="s2">"sales"</span><span class="p">:</span> <span class="p">[</span><span class="mi">52000</span><span class="p">,</span> <span class="mi">39500</span><span class="p">]})</span>
+<span class="n">feb</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"branch"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">],</span> <span class="s2">"sales"</span><span class="p">:</span> <span class="p">[</span><span class="mi">48500</span><span class="p">,</span> <span class="mi">42000</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Rows concatenated with ignore_index=True:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">jan</span><span class="p">,</span> <span class="n">feb</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Rows concatenated with keys:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">jan</span><span class="p">,</span> <span class="n">feb</span><span class="p">],</span> <span class="n">keys</span><span class="o">=</span><span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">]))</span>
+
+<span class="c1"># Step 6: Concatenate along the columns (axis=1)</span>
+<span class="n">attendance</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"attendance"</span><span class="p">:</span> <span class="p">[</span><span class="mi">92</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">88</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Columns concatenated (axis=1):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">students</span><span class="p">,</span> <span class="n">attendance</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+students = pd.DataFrame({&quot;roll&quot;: [101, 102, 103, 104],
+                         &quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;],
+                         &quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Kurnool&quot;, &quot;Ongole&quot;]})
+fees = pd.DataFrame({&quot;roll&quot;: [102, 101, 104, 105],
+                     &quot;fee&quot;: [38000, 42000, 40000, 35000]})
+print(&quot;Students:&quot;)
+print(students)
+print(&quot;\nFees:&quot;)
+print(fees)
+
+# Step 1: Merge on a common column
+print(&quot;\nMerge on roll (inner join, the default):&quot;)
+print(pd.merge(students, fees, on=&quot;roll&quot;))
+
+# Step 2: Inner, left, right and outer joins
+for how in [&quot;inner&quot;, &quot;left&quot;, &quot;right&quot;, &quot;outer&quot;]:
+    print(f&quot;\n{how.title()} join:&quot;)
+    print(pd.merge(students, fees, on=&quot;roll&quot;, how=how))
+print(&quot;\nOuter join with an indicator column:&quot;)
+print(pd.merge(students, fees, on=&quot;roll&quot;, how=&quot;outer&quot;, indicator=True))
+
+# Step 3: Merge on key columns with different names
+payments = fees.rename(columns={&quot;roll&quot;: &quot;roll_no&quot;})
+print(&quot;\nMerge with left_on=&#x27;roll&#x27; and right_on=&#x27;roll_no&#x27;:&quot;)
+print(pd.merge(students, payments, left_on=&quot;roll&quot;, right_on=&quot;roll_no&quot;))
+
+# Step 4: Join on the index
+marks = pd.DataFrame({&quot;marks&quot;: [78, 85, 62]}, index=[101, 102, 103])
+info = students.set_index(&quot;roll&quot;)
+print(&quot;\nJoin on the index with join():&quot;)
+print(info.join(marks))
+print(&quot;\nMerge on both indexes:&quot;)
+print(pd.merge(info, marks, left_index=True, right_index=True))
+
+# Step 5: Concatenate DataFrames along the rows (axis=0)
+jan = pd.DataFrame({&quot;branch&quot;: [&quot;Vijayawada&quot;, &quot;Guntur&quot;], &quot;sales&quot;: [52000, 39500]})
+feb = pd.DataFrame({&quot;branch&quot;: [&quot;Vijayawada&quot;, &quot;Guntur&quot;], &quot;sales&quot;: [48500, 42000]})
+print(&quot;\nRows concatenated with ignore_index=True:&quot;)
+print(pd.concat([jan, feb], ignore_index=True))
+print(&quot;\nRows concatenated with keys:&quot;)
+print(pd.concat([jan, feb], keys=[&quot;Jan&quot;, &quot;Feb&quot;]))
+
+# Step 6: Concatenate along the columns (axis=1)
+attendance = pd.DataFrame({&quot;attendance&quot;: [92, 85, 78, 88]})
+print(&quot;\nColumns concatenated (axis=1):&quot;)
+print(pd.concat([students, attendance], axis=1))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab15.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Students:
+   roll   name     city
+0   101   Ravi   Guntur
+1   102   Sita  Nellore
+2   103  Arjun  Kurnool
+3   104  Meena   Ongole
+
+Fees:
+   roll    fee
+0   102  38000
+1   101  42000
+2   104  40000
+3   105  35000
+
+Merge on roll (inner join, the default):
+   roll   name     city    fee
+0   101   Ravi   Guntur  42000
+1   102   Sita  Nellore  38000
+2   104  Meena   Ongole  40000
+
+Inner join:
+   roll   name     city    fee
+0   101   Ravi   Guntur  42000
+1   102   Sita  Nellore  38000
+2   104  Meena   Ongole  40000
+
+Left join:
+   roll   name     city      fee
+0   101   Ravi   Guntur  42000.0
+1   102   Sita  Nellore  38000.0
+2   103  Arjun  Kurnool      NaN
+3   104  Meena   Ongole  40000.0
+
+Right join:
+   roll   name     city    fee
+0   102   Sita  Nellore  38000
+1   101   Ravi   Guntur  42000
+2   104  Meena   Ongole  40000
+3   105    NaN      NaN  35000
+
+Outer join:
+   roll   name     city      fee
+0   101   Ravi   Guntur  42000.0
+1   102   Sita  Nellore  38000.0
+2   103  Arjun  Kurnool      NaN
+3   104  Meena   Ongole  40000.0
+4   105    NaN      NaN  35000.0
+
+Outer join with an indicator column:
+   roll   name     city      fee      _merge
+0   101   Ravi   Guntur  42000.0        both
+1   102   Sita  Nellore  38000.0        both
+2   103  Arjun  Kurnool      NaN   left_only
+3   104  Meena   Ongole  40000.0        both
+4   105    NaN      NaN  35000.0  right_only
+
+Merge with left_on=&#x27;roll&#x27; and right_on=&#x27;roll_no&#x27;:
+   roll   name     city  roll_no    fee
+0   101   Ravi   Guntur      101  42000
+1   102   Sita  Nellore      102  38000
+2   104  Meena   Ongole      104  40000
+
+Join on the index with join():
+       name     city  marks
+roll                       
+101    Ravi   Guntur   78.0
+102    Sita  Nellore   85.0
+103   Arjun  Kurnool   62.0
+104   Meena   Ongole    NaN
+
+Merge on both indexes:
+      name     city  marks
+101   Ravi   Guntur     78
+102   Sita  Nellore     85
+103  Arjun  Kurnool     62
+
+Rows concatenated with ignore_index=True:
+       branch  sales
+0  Vijayawada  52000
+1      Guntur  39500
+2  Vijayawada  48500
+3      Guntur  42000
+
+Rows concatenated with keys:
+           branch  sales
+Jan 0  Vijayawada  52000
+    1      Guntur  39500
+Feb 0  Vijayawada  48500
+    1      Guntur  42000
+
+Columns concatenated (axis=1):
+   roll   name     city  attendance
+0   101   Ravi   Guntur          92
+1   102   Sita  Nellore          85
+2   103  Arjun  Kurnool          78
+3   104  Meena   Ongole          88</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 merges the students and fees on the common column roll. The default inner join keeps only the roll numbers present in both tables (101, 102 and 104).</li><li>Step 2 compares the joins: left keeps every student (Arjun gets NaN fee), right keeps every fee (roll 105 gets NaN name), and outer keeps all roll numbers. indicator=True adds the column _merge, which shows where each row came from.</li><li>Step 3 merges on keys with different names using left_on and right_on; both key columns are kept in the result.</li><li>Step 4 joins on the index. info.join(marks) is a left join on the index, so Meena, who has no marks, gets NaN. merge() with left_index and right_index joins on both indexes (an inner join).</li><li>Step 5 stacks the January and February tables one below the other. ignore_index=True numbers the rows again, and keys adds an outer index level that shows the month.</li><li>Step 6 places the attendance column beside the student table with axis=1; rows are matched by their index.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+students = pd.DataFrame({&quot;roll&quot;: [101, 102, 103, 104],
+                         &quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;],
+                         &quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Kurnool&quot;, &quot;Ongole&quot;]})
+fees = pd.DataFrame({&quot;roll&quot;: [102, 101, 104, 105],
+                     &quot;fee&quot;: [38000, 42000, 40000, 35000]})
+print(&quot;Students:&quot;)
+print(students)
+print(&quot;\nFees:&quot;)
+print(fees)
+
+# Step 1: Merge on a common column
+print(&quot;\nMerge on roll (inner join, the default):&quot;)
+print(pd.merge(students, fees, on=&quot;roll&quot;))
+
+# Step 2: Inner, left, right and outer joins
+for how in [&quot;inner&quot;, &quot;left&quot;, &quot;right&quot;, &quot;outer&quot;]:
+    print(f&quot;\n{how.title()} join:&quot;)
+    print(pd.merge(students, fees, on=&quot;roll&quot;, how=how))
+print(&quot;\nOuter join with an indicator column:&quot;)
+print(pd.merge(students, fees, on=&quot;roll&quot;, how=&quot;outer&quot;, indicator=True))
+
+# Step 3: Merge on key columns with different names
+payments = fees.rename(columns={&quot;roll&quot;: &quot;roll_no&quot;})
+print(&quot;\nMerge with left_on=&#x27;roll&#x27; and right_on=&#x27;roll_no&#x27;:&quot;)
+print(pd.merge(students, payments, left_on=&quot;roll&quot;, right_on=&quot;roll_no&quot;))
+
+# Step 4: Join on the index
+marks = pd.DataFrame({&quot;marks&quot;: [78, 85, 62]}, index=[101, 102, 103])
+info = students.set_index(&quot;roll&quot;)
+print(&quot;\nJoin on the index with join():&quot;)
+print(info.join(marks))
+print(&quot;\nMerge on both indexes:&quot;)
+print(pd.merge(info, marks, left_index=True, right_index=True))
+
+# Step 5: Concatenate DataFrames along the rows (axis=0)
+jan = pd.DataFrame({&quot;branch&quot;: [&quot;Vijayawada&quot;, &quot;Guntur&quot;], &quot;sales&quot;: [52000, 39500]})
+feb = pd.DataFrame({&quot;branch&quot;: [&quot;Vijayawada&quot;, &quot;Guntur&quot;], &quot;sales&quot;: [48500, 42000]})
+print(&quot;\nRows concatenated with ignore_index=True:&quot;)
+print(pd.concat([jan, feb], ignore_index=True))
+print(&quot;\nRows concatenated with keys:&quot;)
+print(pd.concat([jan, feb], keys=[&quot;Jan&quot;, &quot;Feb&quot;]))
+
+# Step 6: Concatenate along the columns (axis=1)
+attendance = pd.DataFrame({&quot;attendance&quot;: [92, 85, 78, 88]})
+print(&quot;\nColumns concatenated (axis=1):&quot;)
+print(pd.concat([students, attendance], axis=1))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical15</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab15.py</code> with <b>Download</b> and run <code>py -3.15 lab15.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What is the default join type of pd.merge()?</summary><p>The inner join.</p></details><details class="qa"><summary>Q2. Which rows does a left join keep?</summary><p>All rows of the left table, with NaN where the right table has no match.</p></details><details class="qa"><summary>Q3. When are left_on and right_on needed?</summary><p>When the key columns have different names in the two tables.</p></details><details class="qa"><summary>Q4. What is the difference between merge() and concat()?</summary><p>merge() matches rows by key values; concat() stacks tables along an axis without matching keys.</p></details><details class="qa"><summary>Q5. What does ignore_index=True do in concat()?</summary><p>It discards the old index and numbers the rows 0, 1, 2 … again.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab14.html"><small>&larr; Previous</small>Practical 14</a><a class="pn next" href="lab16.html"><small>Next &rarr;</small>Practical 16</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

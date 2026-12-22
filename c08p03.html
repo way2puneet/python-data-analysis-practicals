@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 8.3: Check and Measure Email Addresses | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 8.3 of Python for Data Analysis and Visualization: Program to Check and Measure Email Addresses">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch08.html">Chapter 8</a> &rsaquo; Program 8.3</p>
+<p class="kicker">Chapter 8 &middot; String Operations and Feature Engineering &middot; Program 3 of 18</p>
+<h1><span class="num">Program 8.3</span> Check and Measure Email Addresses</h1>
+<p class="sec">Section 8.2 String Methods in pandas &middot; 3. Finding, Replacing and Splitting Text</p>
+<section><h2>About this program</h2><p>All three methods are case-sensitive, so &quot;gmail&quot; and &quot;GMAIL&quot; are different for them. The method str.contains() accepts the argument case=False, which ignores the difference between capital and small letters. Since a Boolean Series can be used inside square brackets to select rows, these methods are commonly used to filter data.</p><p>The position of a piece of text inside each value is found with str.find(text). It returns the position at which the text first appears, counting from 0, and returns -1 when the text is not found. The method str.len() returns the number of characters in each value, spaces included. Program 8.3 checks the email addresses of four customers of an electronics store in Vijayawada.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c08p03.py">
+ <div class="codehead"><span class="fname">c08p03.py <small>13 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c08p03.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">email</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"ravi.k@gmail.com"</span><span class="p">,</span> <span class="s2">"sita@yahoo.co.in"</span><span class="p">,</span>
+                   <span class="s2">"arun.rao@gmail.com"</span><span class="p">,</span> <span class="s2">"priya@apsrtc.in"</span><span class="p">])</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"email"</span><span class="p">:</span> <span class="n">email</span><span class="p">,</span>
+                       <span class="s2">"gmail"</span><span class="p">:</span> <span class="n">email</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">"gmail"</span><span class="p">),</span>
+                       <span class="s2">"starts_s"</span><span class="p">:</span> <span class="n">email</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"s"</span><span class="p">),</span>
+                       <span class="s2">"ends_in"</span><span class="p">:</span> <span class="n">email</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".in"</span><span class="p">),</span>
+                       <span class="s2">"at_position"</span><span class="p">:</span> <span class="n">email</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"@"</span><span class="p">),</span>
+                       <span class="s2">"length"</span><span class="p">:</span> <span class="n">email</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">email</span><span class="p">[</span><span class="n">email</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">"GMAIL"</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">)])</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+email = pd.Series([&quot;ravi.k@gmail.com&quot;, &quot;sita@yahoo.co.in&quot;,
+                   &quot;arun.rao@gmail.com&quot;, &quot;priya@apsrtc.in&quot;])
+result = pd.DataFrame({&quot;email&quot;: email,
+                       &quot;gmail&quot;: email.str.contains(&quot;gmail&quot;),
+                       &quot;starts_s&quot;: email.str.startswith(&quot;s&quot;),
+                       &quot;ends_in&quot;: email.str.endswith(&quot;.in&quot;),
+                       &quot;at_position&quot;: email.str.find(&quot;@&quot;),
+                       &quot;length&quot;: email.str.len()})
+print(result)
+print()
+print(email[email.str.contains(&quot;GMAIL&quot;, case=False)])</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c08p03.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>                email  gmail  starts_s  ends_in  at_position  length
+0    ravi.k@gmail.com   True     False    False            6      16
+1    sita@yahoo.co.in  False      True     True            4      16
+2  arun.rao@gmail.com   True     False    False            8      18
+3     priya@apsrtc.in  False     False     True            5      15
+
+0      ravi.k@gmail.com
+2    arun.rao@gmail.com
+dtype: str</pre></details></section>
+<section><h2>How the program works</h2><p>The columns gmail, starts_s and ends_in hold True only for the addresses that contain gmail, begin with the letter s and end with .in. In ravi.k@gmail.com, the @ sign is at position 6, because positions are counted from 0. The argument case=False makes &quot;GMAIL&quot; match gmail, so the Boolean Series selects the two Gmail addresses.</p><p>The method str.replace(old, new) replaces every occurrence of the text old in each value with the text new. The argument regex=False states that old is plain text and must be matched exactly as written. It matters when the text contains a character such as a dot, which has a special meaning in the patterns explained in Section 8.3. <a href="c08p04.html">Program 8.4</a> replaces a short city name, the dots in product codes and the commas in prices.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+email = pd.Series([&quot;ravi.k@gmail.com&quot;, &quot;sita@yahoo.co.in&quot;,
+                   &quot;arun.rao@gmail.com&quot;, &quot;priya@apsrtc.in&quot;])
+result = pd.DataFrame({&quot;email&quot;: email,
+                       &quot;gmail&quot;: email.str.contains(&quot;gmail&quot;),
+                       &quot;starts_s&quot;: email.str.startswith(&quot;s&quot;),
+                       &quot;ends_in&quot;: email.str.endswith(&quot;.in&quot;),
+                       &quot;at_position&quot;: email.str.find(&quot;@&quot;),
+                       &quot;length&quot;: email.str.len()})
+print(result)
+print()
+print(email[email.str.contains(&quot;GMAIL&quot;, case=False)])</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c08p02.html"><small>&larr; Previous</small>Program 8.2</a><a class="pn next" href="c08p04.html"><small>Next &rarr;</small>Program 8.4</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

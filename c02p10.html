@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 2.10: Select Marks and Names with One Condition | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 2.10 of Python for Data Analysis and Visualization: Program to Select Marks and Names with One Condition">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch02.html">Chapter 2</a> &rsaquo; Program 2.10</p>
+<p class="kicker">Chapter 2 &middot; Array Operations and Indexing &middot; Program 10 of 17</p>
+<h1><span class="num">Program 2.10</span> Select Marks and Names with One Condition</h1>
+<p class="sec">Section 2.4 Boolean Indexing &middot; 1. Selecting Values with One Condition</p>
+<section><h2>About this program</h2><p>A single comparison gives a mask, and the mask placed in square brackets selects the values for which the comparison is True. The mask can also be applied to another array of the same length. Since True counts as 1 and False as 0, the method sum() of a mask gives the number of elements that satisfy the condition. Program 2.10 selects the students of a class who have scored 60 or more marks.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c02p10.py">
+ <div class="codehead"><span class="fname">c02p10.py <small>11 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c02p10.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Kiran"</span><span class="p">,</span> <span class="s2">"Anu"</span><span class="p">,</span> <span class="s2">"Hari"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">])</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">78</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">29</span><span class="p">,</span> <span class="mi">55</span><span class="p">])</span>
+
+<span class="n">mask</span> <span class="o">=</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">60</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">[</span><span class="n">mask</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">mask</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">[</span><span class="n">marks</span> <span class="o">&lt;</span> <span class="mi">40</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Students with 60 or more:"</span><span class="p">,</span> <span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+names = np.array([&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Kiran&quot;, &quot;Anu&quot;, &quot;Hari&quot;, &quot;Meena&quot;])
+marks = np.array([78, 35, 62, 91, 29, 55])
+
+mask = marks &gt;= 60
+print(mask)
+print(marks[mask])
+print(names[mask])
+print(marks[marks &lt; 40])
+print(&quot;Students with 60 or more:&quot;, mask.sum())</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c02p10.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>[ True False  True  True False False]
+[78 62 91]
+[&#x27;Ravi&#x27; &#x27;Kiran&#x27; &#x27;Anu&#x27;]
+[35 29]
+Students with 60 or more: 3</pre></details></section>
+<section><h2>How the program works</h2><p>The same mask applied to names selects the names at those positions, Ravi, Kiran and Anu, which are printed in quotation marks because they are strings. Finally, mask.sum() adds three True values and three False values as 1 + 0 + 1 + 1 + 0 + 0 = 3.</p><p>When the array is two-dimensional, a one-dimensional mask whose length equals the number of rows selects whole rows. A two-dimensional mask of the same shape as the array, on the other hand, selects individual elements and returns them as a one-dimensional array. <a href="c02p11.html">Program 2.11</a> shows both cases with the sales of four stores, in thousands of rupees, over three months.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+names = np.array([&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Kiran&quot;, &quot;Anu&quot;, &quot;Hari&quot;, &quot;Meena&quot;])
+marks = np.array([78, 35, 62, 91, 29, 55])
+
+mask = marks &gt;= 60
+print(mask)
+print(marks[mask])
+print(names[mask])
+print(marks[marks &lt; 40])
+print(&quot;Students with 60 or more:&quot;, mask.sum())</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c02p09.html"><small>&larr; Previous</small>Program 2.9</a><a class="pn next" href="c02p11.html"><small>Next &rarr;</small>Program 2.11</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

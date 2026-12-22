@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 11.5: Draw a Scatter Plot of Study Hours and Marks | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 11.5 of Python for Data Analysis and Visualization: Program to Draw a Scatter Plot of Study Hours and Marks">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch11.html">Chapter 11</a> &rsaquo; Program 11.5</p>
+<p class="kicker">Chapter 11 &middot; Data Visualization with Matplotlib &middot; Program 5 of 12</p>
+<h1><span class="num">Program 11.5</span> Draw a Scatter Plot of Study Hours and Marks</h1>
+<p class="sec">Section 11.3.2 Histogram and Scatter Plot &middot; 2. Scatter Plot</p>
+<section><h2>About this program</h2><p>No relationship: The points are spread without any upward or downward direction, as with the roll numbers and the marks of students.</p><p>A point that lies far away from the general arrangement of the other points is an outlier, and a scatter plot makes such a point easy to spot. A scatter plot is drawn with plt.scatter(x, y), where x and y hold the two values of each item in the same order. Program 11.5 marks the daily study hours and the marks of ten students.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c11p05.py">
+ <div class="codehead"><span class="fname">c11p05.py <small>7 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c11p05.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">hours</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">35</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">86</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre>
+ <textarea class="src" hidden>import matplotlib.pyplot as plt
+
+hours = [1, 2, 2, 3, 4, 4, 5, 6, 7, 8]
+marks = [35, 42, 48, 50, 58, 62, 65, 72, 80, 86]
+
+plt.scatter(hours, marks)
+plt.show()</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c11p05.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure></section>
+<section><h2>How the program works</h2><p>Each pair of values marks one point in Fig. 11.7; for example, the last student, with 8 hours and 86 marks, appears at the upper right. The points rise steadily from left to right, which shows a positive relationship between study hours and marks.</p><p>The line plot, bar chart, histogram and scatter plot all compare values with one another along two axes. A chart that shows how one total is divided into its parts has no axes at all, and that chart is the pie chart.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import matplotlib.pyplot as plt
+
+hours = [1, 2, 2, 3, 4, 4, 5, 6, 7, 8]
+marks = [35, 42, 48, 50, 58, 62, 65, 72, 80, 86]
+
+plt.scatter(hours, marks)
+plt.show()</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: matplotlib. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c11p04.html"><small>&larr; Previous</small>Program 11.4</a><a class="pn next" href="c11p06.html"><small>Next &rarr;</small>Program 11.6</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

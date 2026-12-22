@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 8.11: Check Mobile Numbers and Email Addresses with Patterns | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 8.11 of Python for Data Analysis and Visualization: Program to Check Mobile Numbers and Email Addresses with Patterns">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch08.html">Chapter 8</a> &rsaquo; Program 8.11</p>
+<p class="kicker">Chapter 8 &middot; String Operations and Feature Engineering &middot; Program 11 of 18</p>
+<h1><span class="num">Program 8.11</span> Check Mobile Numbers and Email Addresses with Patterns</h1>
+<p class="sec">Section 8.4 Vectorized String Functions &middot; 1. Searching Text with Patterns</p>
+<section><h2>About this program</h2><p>The method str.contains(pattern) returns True for each value in which the pattern matches anywhere, and str.match(pattern) returns True only when the pattern matches at the beginning of the value, in the same way as re.match(). Both methods treat their argument as a regular expression by default. Since str.match() checks only the beginning, the anchor $ is added at the end of the pattern when the whole value must have the given form. Program 8.11 checks the mobile numbers and email addresses of four customers and stores the results as two new columns.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c08p11.py">
+ <div class="codehead"><span class="fname">c08p11.py <small>13 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c08p11.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">customers</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arun"</span><span class="p">,</span> <span class="s2">"Priya"</span><span class="p">],</span>
+                          <span class="s2">"mobile"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"9848012345"</span><span class="p">,</span> <span class="s2">"5848012345"</span><span class="p">,</span>
+                                     <span class="s2">"7702345678"</span><span class="p">,</span> <span class="s2">"98480123"</span><span class="p">],</span>
+                          <span class="s2">"email"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ravi.k@gmail.com"</span><span class="p">,</span> <span class="s2">"sita@ap.gov.in"</span><span class="p">,</span>
+                                    <span class="s2">"arun@yahoo.com"</span><span class="p">,</span> <span class="s2">"priya@apsrtc.in"</span><span class="p">]})</span>
+
+<span class="n">customers</span><span class="p">[</span><span class="s2">"valid_mobile"</span><span class="p">]</span> <span class="o">=</span> <span class="n">customers</span><span class="p">[</span><span class="s2">"mobile"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[6-9]\d</span><span class="si">{9}</span><span class="s2">$"</span><span class="p">)</span>
+<span class="n">customers</span><span class="p">[</span><span class="s2">"govt_email"</span><span class="p">]</span> <span class="o">=</span> <span class="n">customers</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\.gov\.in$"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">customers</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">customers</span><span class="p">[</span><span class="n">customers</span><span class="p">[</span><span class="s2">"valid_mobile"</span><span class="p">]])</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+customers = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arun&quot;, &quot;Priya&quot;],
+                          &quot;mobile&quot;: [&quot;9848012345&quot;, &quot;5848012345&quot;,
+                                     &quot;7702345678&quot;, &quot;98480123&quot;],
+                          &quot;email&quot;: [&quot;ravi.k@gmail.com&quot;, &quot;sita@ap.gov.in&quot;,
+                                    &quot;arun@yahoo.com&quot;, &quot;priya@apsrtc.in&quot;]})
+
+customers[&quot;valid_mobile&quot;] = customers[&quot;mobile&quot;].str.match(r&quot;[6-9]\d{9}$&quot;)
+customers[&quot;govt_email&quot;] = customers[&quot;email&quot;].str.contains(r&quot;\.gov\.in$&quot;)
+print(customers)
+print()
+print(customers[customers[&quot;valid_mobile&quot;]])</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c08p11.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>    name      mobile             email  valid_mobile  govt_email
+0   Ravi  9848012345  ravi.k@gmail.com          True       False
+1   Sita  5848012345    sita@ap.gov.in         False        True
+2   Arun  7702345678    arun@yahoo.com          True       False
+3  Priya    98480123   priya@apsrtc.in         False       False
+
+   name      mobile             email  valid_mobile  govt_email
+0  Ravi  9848012345  ravi.k@gmail.com          True       False
+2  Arun  7702345678    arun@yahoo.com          True       False</pre></details></section>
+<section><h2>How the program works</h2><p>The new column valid_mobile is True for Ravi and Arun, whose numbers have ten digits and begin with 9 and 7. The column govt_email is True only for sita@ap.gov.in, because the pattern \.gov\.in$ requires the address to end with .gov.in, the escaped dots matching real dots.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+customers = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arun&quot;, &quot;Priya&quot;],
+                          &quot;mobile&quot;: [&quot;9848012345&quot;, &quot;5848012345&quot;,
+                                     &quot;7702345678&quot;, &quot;98480123&quot;],
+                          &quot;email&quot;: [&quot;ravi.k@gmail.com&quot;, &quot;sita@ap.gov.in&quot;,
+                                    &quot;arun@yahoo.com&quot;, &quot;priya@apsrtc.in&quot;]})
+
+customers[&quot;valid_mobile&quot;] = customers[&quot;mobile&quot;].str.match(r&quot;[6-9]\d{9}$&quot;)
+customers[&quot;govt_email&quot;] = customers[&quot;email&quot;].str.contains(r&quot;\.gov\.in$&quot;)
+print(customers)
+print()
+print(customers[customers[&quot;valid_mobile&quot;]])</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c08p10.html"><small>&larr; Previous</small>Program 8.10</a><a class="pn next" href="c08p12.html"><small>Next &rarr;</small>Program 8.12</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

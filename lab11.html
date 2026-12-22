@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 11: Rename Axis Indexes, Remove Duplicates, and Filter Outliers | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 11: Rename Axis Indexes, Remove Duplicates, and Filter Outliers">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 11</p>
+<p class="kicker lab">Lab Practical 11 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 11</span> Rename Axis Indexes, Remove Duplicates, and Filter Outliers</h1>
+<p class="sec">Chapter 7: Data Cleaning &middot; Based on Programs <a href="c07p07.html">7.7</a>, <a href="c07p08.html">7.8</a>, <a href="c07p09.html">7.9</a>, <a href="c07p10.html">7.10</a></p>
+<section><h2>Aim</h2><p>To rename the row and column labels of a DataFrame, find and remove duplicate rows, and detect, filter and cap outliers with the IQR rule.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab11.py">
+ <div class="codehead"><span class="fname">lab11.py <small>54 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab11.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"nm"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">,</span> <span class="s2">"Ravi"</span><span class="p">],</span>
+                     <span class="s2">"cty"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"guntur"</span><span class="p">,</span> <span class="s2">"nellore"</span><span class="p">,</span> <span class="s2">"kurnool"</span><span class="p">,</span> <span class="s2">"nellore"</span><span class="p">,</span>
+                             <span class="s2">"ongole"</span><span class="p">,</span> <span class="s2">"guntur"</span><span class="p">],</span>
+                     <span class="s2">"amt"</span><span class="p">:</span> <span class="p">[</span><span class="mi">520</span><span class="p">,</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">610</span><span class="p">,</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">9500</span><span class="p">,</span> <span class="mi">455</span><span class="p">]},</span>
+                    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"b1"</span><span class="p">,</span> <span class="s2">"b2"</span><span class="p">,</span> <span class="s2">"b3"</span><span class="p">,</span> <span class="s2">"b4"</span><span class="p">,</span> <span class="s2">"b5"</span><span class="p">,</span> <span class="s2">"b6"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original data:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="c1"># Step 1: Rename axis indexes (row labels and column labels)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"nm"</span><span class="p">:</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"cty"</span><span class="p">:</span> <span class="s2">"city"</span><span class="p">,</span> <span class="s2">"amt"</span><span class="p">:</span> <span class="s2">"amount"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Columns renamed with a dictionary:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="nb">str</span><span class="o">.</span><span class="n">upper</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Row labels changed to upper case with a function:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">data</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">label</span><span class="p">:</span> <span class="s2">"Bill-"</span> <span class="o">+</span> <span class="n">label</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+<span class="n">data</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Index mapped and columns changed to title case:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"bill_no"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"field"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Names given to the two axes:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+
+<span class="c1"># Step 2: Remove duplicates</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">duplicated() marks rows that repeat an earlier row:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">duplicated</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">After drop_duplicates():"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Unique names only (subset='Name', keep='last'):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="s2">"Name"</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="s2">"last"</span><span class="p">))</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+
+<span class="c1"># Step 3: Detect and filter outliers with the IQR rule</span>
+<span class="n">q1</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+<span class="n">q3</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span>
+<span class="n">iqr</span> <span class="o">=</span> <span class="n">q3</span> <span class="o">-</span> <span class="n">q1</span>
+<span class="n">lower</span><span class="p">,</span> <span class="n">upper</span> <span class="o">=</span> <span class="n">q1</span> <span class="o">-</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">iqr</span><span class="p">,</span> <span class="n">q3</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">iqr</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Q1 = </span><span class="si">{</span><span class="n">q1</span><span class="si">}</span><span class="s2">, Q3 = </span><span class="si">{</span><span class="n">q3</span><span class="si">}</span><span class="s2">, IQR = </span><span class="si">{</span><span class="n">iqr</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Lower fence = </span><span class="si">{</span><span class="n">lower</span><span class="si">}</span><span class="s2">, upper fence = </span><span class="si">{</span><span class="n">upper</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">outliers</span> <span class="o">=</span> <span class="n">data</span><span class="p">[(</span><span class="n">data</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">lower</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">upper</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Outliers:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">outliers</span><span class="p">)</span>
+<span class="n">clean</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Data after filtering out the outliers:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">clean</span><span class="p">)</span>
+
+<span class="c1"># Step 4: Cap the outliers instead of removing them</span>
+<span class="n">capped</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">capped</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span> <span class="o">=</span> <span class="n">capped</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="n">lower</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="n">upper</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Amounts capped with clip():"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">capped</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+data = pd.DataFrame({&quot;nm&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Sita&quot;, &quot;Meena&quot;, &quot;Ravi&quot;],
+                     &quot;cty&quot;: [&quot;guntur&quot;, &quot;nellore&quot;, &quot;kurnool&quot;, &quot;nellore&quot;,
+                             &quot;ongole&quot;, &quot;guntur&quot;],
+                     &quot;amt&quot;: [520, 480, 610, 480, 9500, 455]},
+                    index=[&quot;b1&quot;, &quot;b2&quot;, &quot;b3&quot;, &quot;b4&quot;, &quot;b5&quot;, &quot;b6&quot;])
+print(&quot;Original data:&quot;)
+print(data)
+
+# Step 1: Rename axis indexes (row labels and column labels)
+data = data.rename(columns={&quot;nm&quot;: &quot;name&quot;, &quot;cty&quot;: &quot;city&quot;, &quot;amt&quot;: &quot;amount&quot;})
+print(&quot;\nColumns renamed with a dictionary:&quot;)
+print(data)
+data = data.rename(index=str.upper)
+print(&quot;\nRow labels changed to upper case with a function:&quot;)
+print(data)
+data.index = data.index.map(lambda label: &quot;Bill-&quot; + label[1:])
+data.columns = data.columns.str.title()
+print(&quot;\nIndex mapped and columns changed to title case:&quot;)
+print(data)
+data = data.rename_axis(index=&quot;bill_no&quot;, columns=&quot;field&quot;)
+print(&quot;\nNames given to the two axes:&quot;)
+print(data)
+data = data.rename_axis(index=None, columns=None)
+
+# Step 2: Remove duplicates
+print(&quot;\nduplicated() marks rows that repeat an earlier row:&quot;)
+print(data.duplicated())
+print(&quot;\nAfter drop_duplicates():&quot;)
+print(data.drop_duplicates())
+print(&quot;\nUnique names only (subset=&#x27;Name&#x27;, keep=&#x27;last&#x27;):&quot;)
+print(data.drop_duplicates(subset=&quot;Name&quot;, keep=&quot;last&quot;))
+data = data.drop_duplicates()
+
+# Step 3: Detect and filter outliers with the IQR rule
+q1 = data[&quot;Amount&quot;].quantile(0.25)
+q3 = data[&quot;Amount&quot;].quantile(0.75)
+iqr = q3 - q1
+lower, upper = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+print(f&quot;\nQ1 = {q1}, Q3 = {q3}, IQR = {iqr}&quot;)
+print(f&quot;Lower fence = {lower}, upper fence = {upper}&quot;)
+outliers = data[(data[&quot;Amount&quot;] &lt; lower) | (data[&quot;Amount&quot;] &gt; upper)]
+print(&quot;\nOutliers:&quot;)
+print(outliers)
+clean = data[data[&quot;Amount&quot;].between(lower, upper)]
+print(&quot;\nData after filtering out the outliers:&quot;)
+print(clean)
+
+# Step 4: Cap the outliers instead of removing them
+capped = data.copy()
+capped[&quot;Amount&quot;] = capped[&quot;Amount&quot;].clip(lower=lower, upper=upper)
+print(&quot;\nAmounts capped with clip():&quot;)
+print(capped)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab11.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Original data:
+       nm      cty   amt
+b1   Ravi   guntur   520
+b2   Sita  nellore   480
+b3  Arjun  kurnool   610
+b4   Sita  nellore   480
+b5  Meena   ongole  9500
+b6   Ravi   guntur   455
+
+Columns renamed with a dictionary:
+     name     city  amount
+b1   Ravi   guntur     520
+b2   Sita  nellore     480
+b3  Arjun  kurnool     610
+b4   Sita  nellore     480
+b5  Meena   ongole    9500
+b6   Ravi   guntur     455
+
+Row labels changed to upper case with a function:
+     name     city  amount
+B1   Ravi   guntur     520
+B2   Sita  nellore     480
+B3  Arjun  kurnool     610
+B4   Sita  nellore     480
+B5  Meena   ongole    9500
+B6   Ravi   guntur     455
+
+Index mapped and columns changed to title case:
+         Name     City  Amount
+Bill-1   Ravi   guntur     520
+Bill-2   Sita  nellore     480
+Bill-3  Arjun  kurnool     610
+Bill-4   Sita  nellore     480
+Bill-5  Meena   ongole    9500
+Bill-6   Ravi   guntur     455
+
+Names given to the two axes:
+field     Name     City  Amount
+bill_no                        
+Bill-1    Ravi   guntur     520
+Bill-2    Sita  nellore     480
+Bill-3   Arjun  kurnool     610
+Bill-4    Sita  nellore     480
+Bill-5   Meena   ongole    9500
+Bill-6    Ravi   guntur     455
+
+duplicated() marks rows that repeat an earlier row:
+Bill-1    False
+Bill-2    False
+Bill-3    False
+Bill-4     True
+Bill-5    False
+Bill-6    False
+dtype: bool
+
+After drop_duplicates():
+         Name     City  Amount
+Bill-1   Ravi   guntur     520
+Bill-2   Sita  nellore     480
+Bill-3  Arjun  kurnool     610
+Bill-5  Meena   ongole    9500
+Bill-6   Ravi   guntur     455
+
+Unique names only (subset=&#x27;Name&#x27;, keep=&#x27;last&#x27;):
+         Name     City  Amount
+Bill-3  Arjun  kurnool     610
+Bill-4   Sita  nellore     480
+Bill-5  Meena   ongole    9500
+Bill-6   Ravi   guntur     455
+
+Q1 = 480.0, Q3 = 610.0, IQR = 130.0
+Lower fence = 285.0, upper fence = 805.0
+
+Outliers:
+         Name    City  Amount
+Bill-5  Meena  ongole    9500
+
+Data after filtering out the outliers:
+         Name     City  Amount
+Bill-1   Ravi   guntur     520
+Bill-2   Sita  nellore     480
+Bill-3  Arjun  kurnool     610
+Bill-6   Ravi   guntur     455
+
+Amounts capped with clip():
+         Name     City  Amount
+Bill-1   Ravi   guntur     520
+Bill-2   Sita  nellore     480
+Bill-3  Arjun  kurnool     610
+Bill-5  Meena   ongole     805
+Bill-6   Ravi   guntur     455</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 renames the short column names with a dictionary in rename(columns=...), changes the row labels with a function (str.upper), and maps the index with a lambda. columns.str.title() changes the case of all column names. rename_axis() gives names to the row axis and the column axis.</li><li>Step 2 uses duplicated(), which marks Bill-4 as True because it repeats Bill-2 in every column. drop_duplicates() removes it. With subset=&#x27;Name&#x27; and keep=&#x27;last&#x27;, only the last bill of each name is kept.</li><li>Step 3 applies the IQR rule. Q1 = 480 and Q3 = 610, so IQR = 130. The fences are Q1 − 1.5 × IQR = 285 and Q3 + 1.5 × IQR = 805. The amount 9500 lies above the upper fence, so it is an outlier, and between() keeps only the values inside the fences.</li><li>Step 4 keeps the row but limits the value with clip(): 9500 is replaced by the upper fence 805.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+data = pd.DataFrame({&quot;nm&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Sita&quot;, &quot;Meena&quot;, &quot;Ravi&quot;],
+                     &quot;cty&quot;: [&quot;guntur&quot;, &quot;nellore&quot;, &quot;kurnool&quot;, &quot;nellore&quot;,
+                             &quot;ongole&quot;, &quot;guntur&quot;],
+                     &quot;amt&quot;: [520, 480, 610, 480, 9500, 455]},
+                    index=[&quot;b1&quot;, &quot;b2&quot;, &quot;b3&quot;, &quot;b4&quot;, &quot;b5&quot;, &quot;b6&quot;])
+print(&quot;Original data:&quot;)
+print(data)
+
+# Step 1: Rename axis indexes (row labels and column labels)
+data = data.rename(columns={&quot;nm&quot;: &quot;name&quot;, &quot;cty&quot;: &quot;city&quot;, &quot;amt&quot;: &quot;amount&quot;})
+print(&quot;\nColumns renamed with a dictionary:&quot;)
+print(data)
+data = data.rename(index=str.upper)
+print(&quot;\nRow labels changed to upper case with a function:&quot;)
+print(data)
+data.index = data.index.map(lambda label: &quot;Bill-&quot; + label[1:])
+data.columns = data.columns.str.title()
+print(&quot;\nIndex mapped and columns changed to title case:&quot;)
+print(data)
+data = data.rename_axis(index=&quot;bill_no&quot;, columns=&quot;field&quot;)
+print(&quot;\nNames given to the two axes:&quot;)
+print(data)
+data = data.rename_axis(index=None, columns=None)
+
+# Step 2: Remove duplicates
+print(&quot;\nduplicated() marks rows that repeat an earlier row:&quot;)
+print(data.duplicated())
+print(&quot;\nAfter drop_duplicates():&quot;)
+print(data.drop_duplicates())
+print(&quot;\nUnique names only (subset=&#x27;Name&#x27;, keep=&#x27;last&#x27;):&quot;)
+print(data.drop_duplicates(subset=&quot;Name&quot;, keep=&quot;last&quot;))
+data = data.drop_duplicates()
+
+# Step 3: Detect and filter outliers with the IQR rule
+q1 = data[&quot;Amount&quot;].quantile(0.25)
+q3 = data[&quot;Amount&quot;].quantile(0.75)
+iqr = q3 - q1
+lower, upper = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+print(f&quot;\nQ1 = {q1}, Q3 = {q3}, IQR = {iqr}&quot;)
+print(f&quot;Lower fence = {lower}, upper fence = {upper}&quot;)
+outliers = data[(data[&quot;Amount&quot;] &lt; lower) | (data[&quot;Amount&quot;] &gt; upper)]
+print(&quot;\nOutliers:&quot;)
+print(outliers)
+clean = data[data[&quot;Amount&quot;].between(lower, upper)]
+print(&quot;\nData after filtering out the outliers:&quot;)
+print(clean)
+
+# Step 4: Cap the outliers instead of removing them
+capped = data.copy()
+capped[&quot;Amount&quot;] = capped[&quot;Amount&quot;].clip(lower=lower, upper=upper)
+print(&quot;\nAmounts capped with clip():&quot;)
+print(capped)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical11</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab11.py</code> with <b>Download</b> and run <code>py -3.15 lab11.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. How do you rename only one column?</summary><p>With df.rename(columns={&#x27;old&#x27;: &#x27;new&#x27;}).</p></details><details class="qa"><summary>Q2. Which rows does duplicated() mark by default?</summary><p>The rows that repeat an earlier row in all columns; the first occurrence is not marked.</p></details><details class="qa"><summary>Q3. What is the IQR?</summary><p>The interquartile range, Q3 − Q1, the spread of the middle half of the data.</p></details><details class="qa"><summary>Q4. What are the fences of the IQR rule?</summary><p>Q1 − 1.5 × IQR and Q3 + 1.5 × IQR; values outside them are treated as outliers.</p></details><details class="qa"><summary>Q5. What is the difference between filtering and capping outliers?</summary><p>Filtering removes the rows; capping keeps them but replaces the extreme value with the fence value.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab10.html"><small>&larr; Previous</small>Practical 10</a><a class="pn next" href="lab12.html"><small>Next &rarr;</small>Practical 12</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

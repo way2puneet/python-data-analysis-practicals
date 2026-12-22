@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 3.6: Find Summary Values, Positions and a Running Total | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 3.6 of Python for Data Analysis and Visualization: Program to Find Summary Values, Positions and a Running Total">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch03.html">Chapter 3</a> &rsaquo; Program 3.6</p>
+<p class="kicker">Chapter 3 &middot; NumPy Functions and Random Numbers &middot; Program 6 of 12</p>
+<h1><span class="num">Program 3.6</span> Find Summary Values, Positions and a Running Total</h1>
+<p class="sec">Section 3.3 Basic Mathematical and Statistical Functions &middot; 1. Sum, Mean, Median, Minimum and Maximum</p>
+<section><h2>About this program</h2><p>The sum is the total of all elements, and the mean (arithmetic mean or average) is the sum divided by the number of elements. The median is the middle value when the elements are arranged in increasing order; with an even number of elements, it is the mean of the two middle values. Program 3.6 calculates the five values for the number of customers who visited a bakery in Guntur on seven days.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c03p06.py">
+ <div class="codehead"><span class="fname">c03p06.py <small>13 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c03p06.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Number of customers at a Guntur bakery on seven days</span>
+<span class="n">customers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">48</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">58</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">customers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mean:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">customers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Median:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">customers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Minimum:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">customers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Maximum:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">customers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum as a method:"</span><span class="p">,</span> <span class="n">customers</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Day with fewest customers:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">customers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Day with most customers:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">customers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Running total:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">customers</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+# Number of customers at a Guntur bakery on seven days
+customers = np.array([48, 62, 55, 70, 41, 66, 58])
+print(&quot;Sum:&quot;, np.sum(customers))
+print(&quot;Mean:&quot;, np.mean(customers))
+print(&quot;Median:&quot;, np.median(customers))
+print(&quot;Minimum:&quot;, np.min(customers))
+print(&quot;Maximum:&quot;, np.max(customers))
+print(&quot;Sum as a method:&quot;, customers.sum())
+print(&quot;Day with fewest customers:&quot;, np.argmin(customers))
+print(&quot;Day with most customers:&quot;, np.argmax(customers))
+print(&quot;Running total:&quot;, np.cumsum(customers))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c03p06.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Sum: 400
+Mean: 57.142857142857146
+Median: 58.0
+Minimum: 41
+Maximum: 70
+Sum as a method: 400
+Day with fewest customers: 4
+Day with most customers: 3
+Running total: [ 48 110 165 235 276 342 400]</pre></details></section>
+<section><h2>How the program works</h2><p>The mean, 400 ÷ 7, is printed with all the decimal places of a float64 value. Arranged in increasing order, the counts are 41, 48, 55, 58, 62, 66 and 70, so the fourth value, 58, is the median. The positions 4 and 3 are those of the smallest count, 41, and the largest, 70. The last value of the running total, 400, is equal to the sum.</p><p>The mean and the median may differ, because the mean is affected by every value, including a very large or very small one, whereas the median depends only on the value at the middle position. The two also differ in the way they are called: np.median() is available only as a NumPy function, and an array has no median() method.</p><p>The functions np.argmin() and np.argmax() return the position (index) of the smallest and the largest element, counted from 0, rather than the element itself. The function np.cumsum() returns the cumulative sum, a running total in which each element is the sum of all the elements up to that position. The last three lines of the output of Program 3.6 show these functions.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+# Number of customers at a Guntur bakery on seven days
+customers = np.array([48, 62, 55, 70, 41, 66, 58])
+print(&quot;Sum:&quot;, np.sum(customers))
+print(&quot;Mean:&quot;, np.mean(customers))
+print(&quot;Median:&quot;, np.median(customers))
+print(&quot;Minimum:&quot;, np.min(customers))
+print(&quot;Maximum:&quot;, np.max(customers))
+print(&quot;Sum as a method:&quot;, customers.sum())
+print(&quot;Day with fewest customers:&quot;, np.argmin(customers))
+print(&quot;Day with most customers:&quot;, np.argmax(customers))
+print(&quot;Running total:&quot;, np.cumsum(customers))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c03p05.html"><small>&larr; Previous</small>Program 3.5</a><a class="pn next" href="c03p07.html"><small>Next &rarr;</small>Program 3.7</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

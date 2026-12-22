@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 7.1: Detect and Count Missing Values | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 7.1 of Python for Data Analysis and Visualization: Program to Detect and Count Missing Values">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch07.html">Chapter 7</a> &rsaquo; Program 7.1</p>
+<p class="kicker">Chapter 7 &middot; Data Cleaning &middot; Program 1 of 13</p>
+<h1><span class="num">Program 7.1</span> Detect and Count Missing Values</h1>
+<p class="sec">Section 7.2 Handling Missing Data &middot; 2. Detecting and Counting Missing Values</p>
+<section><h2>About this program</h2><p>The method isna() detects missing values. It returns an object of the same shape as the original Series or DataFrame in which every missing value is replaced by True and every available value by False. The method isnull() is another name for isna(). The opposite method, notna() (also named notnull()), returns True for every available value and False for every missing value.</p><p>A Boolean result of isna() is easy to count, because True is counted as 1 and False as 0 in arithmetic. The expression isna().sum() therefore gives the number of missing values in each column, and isna().any() tells whether a column has at least one missing value. The argument axis=1 takes the count across each row instead of down each column. The mean of a Boolean column is the fraction of True values, so isna().mean() * 100 gives the percentage of missing values in each column. Program 7.1 applies these methods to the records of six patients of a hospital in Guntur, with the gender, age, city and blood sugar level of each patient.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c07p01.py">
+ <div class="codehead"><span class="fname">c07p01.py <small>19 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c07p01.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">patients</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"gender"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"M"</span><span class="p">,</span> <span class="s2">"F"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">,</span> <span class="s2">"F"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">],</span>
+                         <span class="s2">"age"</span><span class="p">:</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">60</span><span class="p">],</span>
+                         <span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"Tenali"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span>
+                                  <span class="s2">"Bapatla"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">],</span>
+                         <span class="s2">"sugar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">110</span><span class="p">,</span> <span class="mi">145</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mi">98</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mi">130</span><span class="p">]},</span>
+                        <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arun"</span><span class="p">,</span> <span class="s2">"Divya"</span><span class="p">,</span>
+                               <span class="s2">"Kiran"</span><span class="p">,</span> <span class="s2">"Mohan"</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="p">[</span><span class="s2">"sugar"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total missing values:"</span><span class="p">,</span> <span class="n">patients</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">patients</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+import pandas as pd
+
+patients = pd.DataFrame({&quot;gender&quot;: [&quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;M&quot;],
+                         &quot;age&quot;: [45, 32, np.nan, 28, 50, 60],
+                         &quot;city&quot;: [&quot;Guntur&quot;, None, &quot;Tenali&quot;, &quot;Guntur&quot;,
+                                  &quot;Bapatla&quot;, &quot;Guntur&quot;],
+                         &quot;sugar&quot;: [110, 145, np.nan, 98, np.nan, 130]},
+                        index=[&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arun&quot;, &quot;Divya&quot;,
+                               &quot;Kiran&quot;, &quot;Mohan&quot;])
+
+print(patients)
+print()
+print(patients[&quot;sugar&quot;].isna())
+print()
+print(patients.isna().sum())
+print(&quot;Total missing values:&quot;, patients.isna().sum().sum())
+print()
+print((patients.isna().mean() * 100).round(2))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c07p01.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>      gender   age     city  sugar
+Ravi       M  45.0   Guntur  110.0
+Sita       F  32.0      NaN  145.0
+Arun       M   NaN   Tenali    NaN
+Divya      F  28.0   Guntur   98.0
+Kiran      M  50.0  Bapatla    NaN
+Mohan      M  60.0   Guntur  130.0
+
+Ravi     False
+Sita     False
+Arun      True
+Divya    False
+Kiran     True
+Mohan    False
+Name: sugar, dtype: bool
+
+gender    0
+age       1
+city      1
+sugar     2
+dtype: int64
+Total missing values: 4
+
+gender     0.00
+age       16.67
+city      16.67
+sugar     33.33
+dtype: float64</pre></details></section>
+<section><h2>How the program works</h2><p>The method isna() marks the sugar levels of Arun and Kiran as True. The counts show that gender has no missing value, age and city have one each, and sugar has two, which makes four in all. Each patient is one of six rows, so one missing value is 1 / 6 × 100 = 16.67 per cent of a column.</p><p>The percentage of missing values guides the next decision. A column with only a few missing values can usually be completed, whereas a column in which most values are missing may carry too little information to be useful. The two ways of acting on this information, removing missing values and putting values in their place, form the subject of the next section.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+import pandas as pd
+
+patients = pd.DataFrame({&quot;gender&quot;: [&quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;F&quot;, &quot;M&quot;, &quot;M&quot;],
+                         &quot;age&quot;: [45, 32, np.nan, 28, 50, 60],
+                         &quot;city&quot;: [&quot;Guntur&quot;, None, &quot;Tenali&quot;, &quot;Guntur&quot;,
+                                  &quot;Bapatla&quot;, &quot;Guntur&quot;],
+                         &quot;sugar&quot;: [110, 145, np.nan, 98, np.nan, 130]},
+                        index=[&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arun&quot;, &quot;Divya&quot;,
+                               &quot;Kiran&quot;, &quot;Mohan&quot;])
+
+print(patients)
+print()
+print(patients[&quot;sugar&quot;].isna())
+print()
+print(patients.isna().sum())
+print(&quot;Total missing values:&quot;, patients.isna().sum().sum())
+print()
+print((patients.isna().mean() * 100).round(2))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy, pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c06p11.html"><small>&larr; Previous</small>Program 6.11</a><a class="pn next" href="c07p02.html"><small>Next &rarr;</small>Program 7.2</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 6.9: Write One and Several Worksheets to Excel Files | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 6.9 of Python for Data Analysis and Visualization: Program to Write One and Several Worksheets to Excel Files">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch06.html">Chapter 6</a> &rsaquo; Program 6.9</p>
+<p class="kicker">Chapter 6 &middot; Data Input and Output &middot; Program 9 of 11</p>
+<h1><span class="num">Program 6.9</span> Write One and Several Worksheets to Excel Files</h1>
+<p class="sec">Section 6.5 Reading Microsoft Excel Files &middot; 2. Writing Several Worksheets with ExcelWriter</p>
+<section><h2>About this program</h2><p>Several DataFrames are written to different worksheets of one workbook with pd.ExcelWriter, which opens a workbook for writing. Each call df.to_excel(writer, sheet_name=&quot;...&quot;) then adds one worksheet to it. When pd.ExcelWriter is used in a with statement, the workbook is saved and closed automatically at the end of the indented block. Inside the block, the attribute writer.sheets holds the worksheets written so far, with the sheet names as its keys. Program 6.9 writes the quarterly sales of three branches to one workbook.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c06p09.py">
+ <div class="codehead"><span class="fname">c06p09.py <small>18 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c06p09.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">vja</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"month"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">],</span>
+                    <span class="s2">"sales"</span><span class="p">:</span> <span class="p">[</span><span class="mi">52000</span><span class="p">,</span> <span class="mi">48500</span><span class="p">,</span> <span class="mi">61200</span><span class="p">]})</span>
+<span class="n">gnt</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"month"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">],</span>
+                    <span class="s2">"sales"</span><span class="p">:</span> <span class="p">[</span><span class="mi">39500</span><span class="p">,</span> <span class="mi">42000</span><span class="p">,</span> <span class="mi">40800</span><span class="p">]})</span>
+<span class="n">tpt</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"month"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">],</span>
+                    <span class="s2">"sales"</span><span class="p">:</span> <span class="p">[</span><span class="mi">45100</span><span class="p">,</span> <span class="mi">47300</span><span class="p">,</span> <span class="mi">50900</span><span class="p">]})</span>
+
+<span class="n">vja</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="s2">"vja.xlsx"</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"File created:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s2">"vja.xlsx"</span><span class="p">))</span>
+
+<span class="k">with</span> <span class="n">pd</span><span class="o">.</span><span class="n">ExcelWriter</span><span class="p">(</span><span class="s2">"branch_sales.xlsx"</span><span class="p">)</span> <span class="k">as</span> <span class="n">writer</span><span class="p">:</span>
+    <span class="n">vja</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="n">writer</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">gnt</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="n">writer</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">tpt</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="n">writer</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Tirupati"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">writer</span><span class="o">.</span><span class="n">sheets</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import os
+import pandas as pd
+
+vja = pd.DataFrame({&quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;],
+                    &quot;sales&quot;: [52000, 48500, 61200]})
+gnt = pd.DataFrame({&quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;],
+                    &quot;sales&quot;: [39500, 42000, 40800]})
+tpt = pd.DataFrame({&quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;],
+                    &quot;sales&quot;: [45100, 47300, 50900]})
+
+vja.to_excel(&quot;vja.xlsx&quot;, sheet_name=&quot;Vijayawada&quot;, index=False)
+print(&quot;File created:&quot;, os.path.exists(&quot;vja.xlsx&quot;))
+
+with pd.ExcelWriter(&quot;branch_sales.xlsx&quot;) as writer:
+    vja.to_excel(writer, sheet_name=&quot;Vijayawada&quot;, index=False)
+    gnt.to_excel(writer, sheet_name=&quot;Guntur&quot;, index=False)
+    tpt.to_excel(writer, sheet_name=&quot;Tirupati&quot;, index=False)
+    print(list(writer.sheets))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c06p09.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>File created: True
+[&#x27;Vijayawada&#x27;, &#x27;Guntur&#x27;, &#x27;Tirupati&#x27;]</pre></details></section>
+<section><h2>How the program works</h2><p>The first call of to_excel() creates a workbook with one worksheet, and os.path.exists() returns True because the file now exists. Inside the with block, each call adds one worksheet with the given sheet name, and when the block ends, the workbook branch_sales.xlsx is saved with all three worksheets.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import os
+import pandas as pd
+
+vja = pd.DataFrame({&quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;],
+                    &quot;sales&quot;: [52000, 48500, 61200]})
+gnt = pd.DataFrame({&quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;],
+                    &quot;sales&quot;: [39500, 42000, 40800]})
+tpt = pd.DataFrame({&quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;],
+                    &quot;sales&quot;: [45100, 47300, 50900]})
+
+vja.to_excel(&quot;vja.xlsx&quot;, sheet_name=&quot;Vijayawada&quot;, index=False)
+print(&quot;File created:&quot;, os.path.exists(&quot;vja.xlsx&quot;))
+
+with pd.ExcelWriter(&quot;branch_sales.xlsx&quot;) as writer:
+    vja.to_excel(writer, sheet_name=&quot;Vijayawada&quot;, index=False)
+    gnt.to_excel(writer, sheet_name=&quot;Guntur&quot;, index=False)
+    tpt.to_excel(writer, sheet_name=&quot;Tirupati&quot;, index=False)
+    print(list(writer.sheets))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li><li>The files are created in, and read from, the folder of the notebook. Run the programs of this chapter in order in one notebook.</li></ol><p class="muted">Libraries used: openpyxl, pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c06p08.html"><small>&larr; Previous</small>Program 6.8</a><a class="pn next" href="c06p10.html"><small>Next &rarr;</small>Program 6.10</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 12.11: Draw an Interactive Line Chart | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 12.11 of Python for Data Analysis and Visualization: Program to Draw an Interactive Line Chart">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch12.html">Chapter 12</a> &rsaquo; Program 12.11</p>
+<p class="kicker">Chapter 12 &middot; Data Visualization with Seaborn and Plotly &middot; Program 11 of 13</p>
+<h1><span class="num">Program 12.11</span> Draw an Interactive Line Chart</h1>
+<p class="sec">Section 12.5.1 Interactive Charts &middot; 1. Line Chart</p>
+<section><h2>About this program</h2><p>A line chart joins the values of a column, taken in order, with straight lines, so it is the usual chart for showing how a value changes over time, such as monthly sales or daily temperature. A line chart is drawn with px.line(df, x=&quot;month&quot;, y=&quot;sales&quot;). When the DataFrame holds the values of several series one below another, the argument color= draws one line for each series, and markers=True marks each value with a dot. Program 12.11 draws the monthly sales of the Vijayawada and Guntur branches of a store for six months, in thousands of rupees.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c12p11.py">
+ <div class="codehead"><span class="fname">c12p11.py <small>12 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c12p11.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">plotly.express</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">px</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"month"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">,</span> <span class="s2">"Apr"</span><span class="p">,</span> <span class="s2">"May"</span><span class="p">,</span> <span class="s2">"Jun"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="s2">"branch"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Vijayawada"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">,</span>
+    <span class="s2">"sales"</span><span class="p">:</span> <span class="p">[</span><span class="mi">420</span><span class="p">,</span> <span class="mi">455</span><span class="p">,</span> <span class="mi">510</span><span class="p">,</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">560</span><span class="p">,</span> <span class="mi">605</span><span class="p">,</span> <span class="mi">350</span><span class="p">,</span> <span class="mi">372</span><span class="p">,</span> <span class="mi">365</span><span class="p">,</span> <span class="mi">410</span><span class="p">,</span> <span class="mi">445</span><span class="p">,</span> <span class="mi">470</span><span class="p">]})</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">sales</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"month"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"sales"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"branch"</span><span class="p">,</span> <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+              <span class="n">title</span><span class="o">=</span><span class="s2">"Monthly Sales of Two Branches"</span><span class="p">,</span>
+              <span class="n">labels</span><span class="o">=</span><span class="p">{</span><span class="s2">"month"</span><span class="p">:</span> <span class="s2">"Month"</span><span class="p">,</span> <span class="s2">"sales"</span><span class="p">:</span> <span class="s2">"Sales (₹ thousand)"</span><span class="p">})</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+import plotly.express as px
+
+sales = pd.DataFrame({
+    &quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;] * 2,
+    &quot;branch&quot;: [&quot;Vijayawada&quot;] * 6 + [&quot;Guntur&quot;] * 6,
+    &quot;sales&quot;: [420, 455, 510, 480, 560, 605, 350, 372, 365, 410, 445, 470]})
+
+fig = px.line(sales, x=&quot;month&quot;, y=&quot;sales&quot;, color=&quot;branch&quot;, markers=True,
+              title=&quot;Monthly Sales of Two Branches&quot;,
+              labels={&quot;month&quot;: &quot;Month&quot;, &quot;sales&quot;: &quot;Sales (₹ thousand)&quot;})
+fig.show()</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c12p11_1.png" alt="Interactive chart drawn by the program" loading="lazy"></figure>
+<p><a class="btn ghost" href="charts/c12p11.html" target="_blank" rel="noopener">Open the interactive chart &#8599;</a> <span class="muted">Point at a mark to see its values; drag to zoom.</span></p></section>
+<section><h2>How the program works</h2><p>Because of color=&quot;branch&quot;, Plotly draws two lines with a legend titled branch on the right: the Vijayawada line rises from 420 in January to 605 in June, with a small fall in April to 480, and the Guntur line rises from 350 to 470, with a small fall in March to 365. The title is taken from title=, and the axis titles Month and Sales (₹ thousand) replace the column names month and sales because of labels=.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+import plotly.express as px
+
+sales = pd.DataFrame({
+    &quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;] * 2,
+    &quot;branch&quot;: [&quot;Vijayawada&quot;] * 6 + [&quot;Guntur&quot;] * 6,
+    &quot;sales&quot;: [420, 455, 510, 480, 560, 605, 350, 372, 365, 410, 445, 470]})
+
+fig = px.line(sales, x=&quot;month&quot;, y=&quot;sales&quot;, color=&quot;branch&quot;, markers=True,
+              title=&quot;Monthly Sales of Two Branches&quot;,
+              labels={&quot;month&quot;: &quot;Month&quot;, &quot;sales&quot;: &quot;Sales (₹ thousand)&quot;})
+fig.show()</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas, plotly. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c12p10.html"><small>&larr; Previous</small>Program 12.10</a><a class="pn next" href="c12p12.html"><small>Next &rarr;</small>Program 12.12</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

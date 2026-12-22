@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 7.11: Transform Columns with map() and a Dictionary | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 7.11 of Python for Data Analysis and Visualization: Program to Transform Columns with map() and a Dictionary">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch07.html">Chapter 7</a> &rsaquo; Program 7.11</p>
+<p class="kicker">Chapter 7 &middot; Data Cleaning &middot; Program 11 of 13</p>
+<h1><span class="num">Program 7.11</span> Transform Columns with map() and a Dictionary</h1>
+<p class="sec">Section 7.8.1 Transforming Data Using Mapping</p>
+<section><h2>About this program</h2><p>Program 7.11 adds the state of each student&#x27;s home city and the meaning of each grade code to the records of five students of a college in Guntur.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c07p11.py">
+ <div class="codehead"><span class="fname">c07p11.py <small>15 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c07p11.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arun"</span><span class="p">,</span> <span class="s2">"Divya"</span><span class="p">,</span> <span class="s2">"Kiran"</span><span class="p">],</span>
+                         <span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Hyderabad"</span><span class="p">,</span> <span class="s2">"Chennai"</span><span class="p">,</span>
+                                  <span class="s2">"Tirupati"</span><span class="p">,</span> <span class="s2">"Mysuru"</span><span class="p">],</span>
+                         <span class="s2">"grade"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"O"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">]})</span>
+
+<span class="n">state_of</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Guntur"</span><span class="p">:</span> <span class="s2">"Andhra Pradesh"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">:</span> <span class="s2">"Andhra Pradesh"</span><span class="p">,</span>
+            <span class="s2">"Hyderabad"</span><span class="p">:</span> <span class="s2">"Telangana"</span><span class="p">,</span> <span class="s2">"Chennai"</span><span class="p">:</span> <span class="s2">"Tamil Nadu"</span><span class="p">}</span>
+<span class="n">grade_name</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"O"</span><span class="p">:</span> <span class="s2">"Outstanding"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">:</span> <span class="s2">"Excellent"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">:</span> <span class="s2">"Good"</span><span class="p">,</span>
+              <span class="s2">"C"</span><span class="p">:</span> <span class="s2">"Average"</span><span class="p">}</span>
+
+<span class="n">students</span><span class="p">[</span><span class="s2">"state"</span><span class="p">]</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">state_of</span><span class="p">)</span>
+<span class="n">students</span><span class="p">[</span><span class="s2">"result"</span><span class="p">]</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">"grade"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">grade_name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arun&quot;, &quot;Divya&quot;, &quot;Kiran&quot;],
+                         &quot;city&quot;: [&quot;Guntur&quot;, &quot;Hyderabad&quot;, &quot;Chennai&quot;,
+                                  &quot;Tirupati&quot;, &quot;Mysuru&quot;],
+                         &quot;grade&quot;: [&quot;A&quot;, &quot;O&quot;, &quot;B&quot;, &quot;A&quot;, &quot;C&quot;]})
+
+state_of = {&quot;Guntur&quot;: &quot;Andhra Pradesh&quot;, &quot;Tirupati&quot;: &quot;Andhra Pradesh&quot;,
+            &quot;Hyderabad&quot;: &quot;Telangana&quot;, &quot;Chennai&quot;: &quot;Tamil Nadu&quot;}
+grade_name = {&quot;O&quot;: &quot;Outstanding&quot;, &quot;A&quot;: &quot;Excellent&quot;, &quot;B&quot;: &quot;Good&quot;,
+              &quot;C&quot;: &quot;Average&quot;}
+
+students[&quot;state&quot;] = students[&quot;city&quot;].map(state_of)
+students[&quot;result&quot;] = students[&quot;grade&quot;].map(grade_name)
+print(students)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c07p11.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>    name       city grade           state       result
+0   Ravi     Guntur     A  Andhra Pradesh    Excellent
+1   Sita  Hyderabad     O       Telangana  Outstanding
+2   Arun    Chennai     B      Tamil Nadu         Good
+3  Divya   Tirupati     A  Andhra Pradesh    Excellent
+4  Kiran     Mysuru     C             NaN      Average</pre></details></section>
+<section><h2>How the program works</h2><p>The column state is produced by looking up each city in state_of: Guntur and Tirupati give Andhra Pradesh, Hyderabad gives Telangana and Chennai gives Tamil Nadu. Mysuru is not a key of the dictionary, so the state of Kiran is NaN.</p><p>The NaN produced for an unmatched value is useful during cleaning, because it shows exactly which values the dictionary does not cover. Such values can then be added to the dictionary, or the NaN can be filled with a general label. For example:</p><p>Unlike replace(), which leaves an unmatched value as it was, map() with a dictionary turns every unmatched value into NaN. A dictionary suits a fixed list of values, such as cities or codes, but it cannot express a rule such as &quot;75 marks or more is a distinction&quot; for every possible mark; such rules are written as functions.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arun&quot;, &quot;Divya&quot;, &quot;Kiran&quot;],
+                         &quot;city&quot;: [&quot;Guntur&quot;, &quot;Hyderabad&quot;, &quot;Chennai&quot;,
+                                  &quot;Tirupati&quot;, &quot;Mysuru&quot;],
+                         &quot;grade&quot;: [&quot;A&quot;, &quot;O&quot;, &quot;B&quot;, &quot;A&quot;, &quot;C&quot;]})
+
+state_of = {&quot;Guntur&quot;: &quot;Andhra Pradesh&quot;, &quot;Tirupati&quot;: &quot;Andhra Pradesh&quot;,
+            &quot;Hyderabad&quot;: &quot;Telangana&quot;, &quot;Chennai&quot;: &quot;Tamil Nadu&quot;}
+grade_name = {&quot;O&quot;: &quot;Outstanding&quot;, &quot;A&quot;: &quot;Excellent&quot;, &quot;B&quot;: &quot;Good&quot;,
+              &quot;C&quot;: &quot;Average&quot;}
+
+students[&quot;state&quot;] = students[&quot;city&quot;].map(state_of)
+students[&quot;result&quot;] = students[&quot;grade&quot;].map(grade_name)
+print(students)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: openpyxl, pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c07p10.html"><small>&larr; Previous</small>Program 7.10</a><a class="pn next" href="c07p12.html"><small>Next &rarr;</small>Program 7.12</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

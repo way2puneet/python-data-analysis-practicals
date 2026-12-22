@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 9.7: Concatenate the Rows of DataFrames | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 9.7 of Python for Data Analysis and Visualization: Program to Concatenate the Rows of DataFrames">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch09.html">Chapter 9</a> &rsaquo; Program 9.7</p>
+<p class="kicker">Chapter 9 &middot; Combining Datasets &middot; Program 7 of 9</p>
+<h1><span class="num">Program 9.7</span> Concatenate the Rows of DataFrames</h1>
+<p class="sec">Section 9.3 Concatenating Along an Axis &middot; 1. Concatenating Rows</p>
+<section><h2>About this program</h2><p>Concatenating rows places the rows of the second DataFrame below the rows of the first one. It is used when several DataFrames hold the same columns for different records, such as the marks of two sections of a class. Each row keeps its own index label, so the result may contain repeated labels. The argument ignore_index=True discards the old labels and gives the result a new index from 0 onwards.</p><p>The argument keys= offers another way of keeping track of the pieces. It receives one name for each DataFrame in the list, and the result is given a two-level index in which the outer level holds these names and the inner level holds the original labels. When the DataFrames do not have the same columns, the result contains every column that appears in any of them, and the cells for which a DataFrame has no value are filled with NaN. Program 9.7 shows these ways of stacking rows.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c09p07.py">
+ <div class="codehead"><span class="fname">c09p07.py <small>11 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c09p07.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sec_a</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">],</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">]})</span>
+<span class="n">sec_b</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Arun"</span><span class="p">,</span> <span class="s2">"Priya"</span><span class="p">],</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">62</span><span class="p">,</span> <span class="mi">91</span><span class="p">]})</span>
+<span class="n">new</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Kiran"</span><span class="p">],</span> <span class="s2">"fee"</span><span class="p">:</span> <span class="p">[</span><span class="mi">20000</span><span class="p">]})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">sec_a</span><span class="p">,</span> <span class="n">sec_b</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">sec_a</span><span class="p">,</span> <span class="n">sec_b</span><span class="p">],</span> <span class="n">keys</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">sec_a</span><span class="p">,</span> <span class="n">new</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+sec_a = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;], &quot;marks&quot;: [78, 85]})
+sec_b = pd.DataFrame({&quot;name&quot;: [&quot;Arun&quot;, &quot;Priya&quot;], &quot;marks&quot;: [62, 91]})
+new = pd.DataFrame({&quot;name&quot;: [&quot;Kiran&quot;], &quot;fee&quot;: [20000]})
+
+print(pd.concat([sec_a, sec_b]))
+print()
+print(pd.concat([sec_a, sec_b], keys=[&quot;A&quot;, &quot;B&quot;]))
+print()
+print(pd.concat([sec_a, new], ignore_index=True))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c09p07.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>    name  marks
+0   Ravi     78
+1   Sita     85
+0   Arun     62
+1  Priya     91
+
+      name  marks
+A 0   Ravi     78
+  1   Sita     85
+B 0   Arun     62
+  1  Priya     91
+
+    name  marks      fee
+0   Ravi   78.0      NaN
+1   Sita   85.0      NaN
+2  Kiran    NaN  20000.0</pre></details></section>
+<section><h2>How the program works</h2><p>In the first result, each row keeps the label it had in its own DataFrame, so the labels 0 and 1 appear twice. With keys=[&quot;A&quot;, &quot;B&quot;], the outer level of the index shows the section of each student. In the last result, ignore_index=True gives a new index from 0 to 2, and the missing fees and marks are shown as NaN.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+sec_a = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;], &quot;marks&quot;: [78, 85]})
+sec_b = pd.DataFrame({&quot;name&quot;: [&quot;Arun&quot;, &quot;Priya&quot;], &quot;marks&quot;: [62, 91]})
+new = pd.DataFrame({&quot;name&quot;: [&quot;Kiran&quot;], &quot;fee&quot;: [20000]})
+
+print(pd.concat([sec_a, sec_b]))
+print()
+print(pd.concat([sec_a, sec_b], keys=[&quot;A&quot;, &quot;B&quot;]))
+print()
+print(pd.concat([sec_a, new], ignore_index=True))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c09p06.html"><small>&larr; Previous</small>Program 9.6</a><a class="pn next" href="c09p08.html"><small>Next &rarr;</small>Program 9.8</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

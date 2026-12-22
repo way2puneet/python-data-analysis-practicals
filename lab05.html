@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 5: Create and Manipulate Pandas Series and DataFrames | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 5: Create and Manipulate Pandas Series and DataFrames">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 5</p>
+<p class="kicker lab">Lab Practical 5 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 5</span> Create and Manipulate Pandas Series and DataFrames</h1>
+<p class="sec">Chapter 4: Pandas Data Structures and Selection &middot; Based on Programs <a href="c04p02.html">4.2</a>, <a href="c04p03.html">4.3</a>, <a href="c04p04.html">4.4</a>, <a href="c04p05.html">4.5</a>, <a href="c04p06.html">4.6</a>, <a href="c04p07.html">4.7</a>, <a href="c04p08.html">4.8</a>, <a href="c04p09.html">4.9</a>, <a href="c04p10.html">4.10</a></p>
+<section><h2>Aim</h2><p>To create Series and DataFrames from lists, dictionaries and NumPy arrays, inspect them, and add, change and delete their values, columns and index.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab05.py">
+ <div class="codehead"><span class="fname">lab05.py <small>61 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab05.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># Step 1: Create a Series from a list, with a custom index, and from a dictionary</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">91</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Series from a list:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+
+<span class="n">marks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">91</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">],</span>
+                  <span class="n">name</span><span class="o">=</span><span class="s2">"Marks"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Series with a custom index:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Index :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">marks</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Values:"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+
+<span class="n">population</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"Visakhapatnam"</span><span class="p">:</span> <span class="mf">20.4</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">:</span> <span class="mf">17.3</span><span class="p">,</span>
+                        <span class="s2">"Guntur"</span><span class="p">:</span> <span class="mf">7.4</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Series from a dictionary (population in lakh):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">population</span><span class="p">)</span>
+
+<span class="c1"># Step 2: Manipulate a Series</span>
+<span class="n">marks</span><span class="p">[</span><span class="s2">"Arjun"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">65</span>                  <span class="c1"># change one value</span>
+<span class="n">marks</span><span class="p">[</span><span class="s2">"Kiran"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">70</span>                  <span class="c1"># add a new label</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">After changing and adding values:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks + 5 grace:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>
+
+<span class="c1"># Step 3: Create a DataFrame from a dictionary of lists</span>
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">,</span> <span class="s2">"Kiran"</span><span class="p">],</span>
+                         <span class="s2">"course"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BCom"</span><span class="p">,</span> <span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BA"</span><span class="p">,</span> <span class="s2">"BCom"</span><span class="p">],</span>
+                         <span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Kurnool"</span><span class="p">,</span>
+                                  <span class="s2">"Ongole"</span><span class="p">],</span>
+                         <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">70</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">DataFrame from a dictionary:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+
+<span class="c1"># Step 4: Create a DataFrame from a NumPy array</span>
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">52</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">61</span><span class="p">],</span> <span class="p">[</span><span class="mi">39</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">41</span><span class="p">]]),</span>
+                     <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">],</span>
+                     <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">DataFrame from a NumPy array:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">)</span>
+
+<span class="c1"># Step 5: View and inspect a DataFrame</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Shape:"</span><span class="p">,</span> <span class="n">students</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Columns:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">First two rows:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Summary of marks:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+
+<span class="c1"># Step 6: Add, change and delete columns; set and reset the index</span>
+<span class="n">students</span><span class="p">[</span><span class="s2">"grace"</span><span class="p">]</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">5</span>
+<span class="n">students</span><span class="p">[</span><span class="s2">"result"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">70</span><span class="p">,</span> <span class="s2">"Pass"</span><span class="p">,</span> <span class="s2">"Below 70"</span><span class="p">)</span>
+<span class="n">students</span> <span class="o">=</span> <span class="n">students</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"grace"</span><span class="p">)</span>
+<span class="n">students</span> <span class="o">=</span> <span class="n">students</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">After adding a column and setting 'name' as the index:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">After resetting the index:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+import pandas as pd
+
+# Step 1: Create a Series from a list, with a custom index, and from a dictionary
+marks = pd.Series([78, 85, 62, 91])
+print(&quot;Series from a list:&quot;)
+print(marks)
+
+marks = pd.Series([78, 85, 62, 91], index=[&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;],
+                  name=&quot;Marks&quot;)
+print(&quot;\nSeries with a custom index:&quot;)
+print(marks)
+print(&quot;Index :&quot;, list(marks.index))
+print(&quot;Values:&quot;, marks.values)
+
+population = pd.Series({&quot;Visakhapatnam&quot;: 20.4, &quot;Vijayawada&quot;: 17.3,
+                        &quot;Guntur&quot;: 7.4})
+print(&quot;\nSeries from a dictionary (population in lakh):&quot;)
+print(population)
+
+# Step 2: Manipulate a Series
+marks[&quot;Arjun&quot;] = 65                  # change one value
+marks[&quot;Kiran&quot;] = 70                  # add a new label
+print(&quot;\nAfter changing and adding values:&quot;)
+print(marks)
+print(&quot;Marks + 5 grace:&quot;)
+print(marks + 5)
+
+# Step 3: Create a DataFrame from a dictionary of lists
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;, &quot;Kiran&quot;],
+                         &quot;course&quot;: [&quot;BSc&quot;, &quot;BCom&quot;, &quot;BSc&quot;, &quot;BA&quot;, &quot;BCom&quot;],
+                         &quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Kurnool&quot;,
+                                  &quot;Ongole&quot;],
+                         &quot;marks&quot;: [78, 85, 62, 91, 70]})
+print(&quot;\nDataFrame from a dictionary:&quot;)
+print(students)
+
+# Step 4: Create a DataFrame from a NumPy array
+sales = pd.DataFrame(np.array([[52, 48, 61], [39, 42, 41]]),
+                     index=[&quot;Vijayawada&quot;, &quot;Guntur&quot;],
+                     columns=[&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;])
+print(&quot;\nDataFrame from a NumPy array:&quot;)
+print(sales)
+
+# Step 5: View and inspect a DataFrame
+print(&quot;\nShape:&quot;, students.shape)
+print(&quot;Columns:&quot;, list(students.columns))
+print(&quot;\nFirst two rows:&quot;)
+print(students.head(2))
+print(&quot;\nSummary of marks:&quot;)
+print(students[&quot;marks&quot;].describe())
+
+# Step 6: Add, change and delete columns; set and reset the index
+students[&quot;grace&quot;] = students[&quot;marks&quot;] + 5
+students[&quot;result&quot;] = np.where(students[&quot;marks&quot;] &gt;= 70, &quot;Pass&quot;, &quot;Below 70&quot;)
+students = students.drop(columns=&quot;grace&quot;)
+students = students.set_index(&quot;name&quot;)
+print(&quot;\nAfter adding a column and setting &#x27;name&#x27; as the index:&quot;)
+print(students)
+print(&quot;\nAfter resetting the index:&quot;)
+print(students.reset_index().head(3))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab05.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Series from a list:
+0    78
+1    85
+2    62
+3    91
+dtype: int64
+
+Series with a custom index:
+Ravi     78
+Sita     85
+Arjun    62
+Meena    91
+Name: Marks, dtype: int64
+Index : [&#x27;Ravi&#x27;, &#x27;Sita&#x27;, &#x27;Arjun&#x27;, &#x27;Meena&#x27;]
+Values: [78 85 62 91]
+
+Series from a dictionary (population in lakh):
+Visakhapatnam    20.4
+Vijayawada       17.3
+Guntur            7.4
+dtype: float64
+
+After changing and adding values:
+Ravi     78
+Sita     85
+Arjun    65
+Meena    91
+Kiran    70
+Name: Marks, dtype: int64
+Marks + 5 grace:
+Ravi     83
+Sita     90
+Arjun    70
+Meena    96
+Kiran    75
+Name: Marks, dtype: int64
+
+DataFrame from a dictionary:
+    name course     city  marks
+0   Ravi    BSc   Guntur     78
+1   Sita   BCom  Nellore     85
+2  Arjun    BSc   Guntur     62
+3  Meena     BA  Kurnool     91
+4  Kiran   BCom   Ongole     70
+
+DataFrame from a NumPy array:
+            Jan  Feb  Mar
+Vijayawada   52   48   61
+Guntur       39   42   41
+
+Shape: (5, 4)
+Columns: [&#x27;name&#x27;, &#x27;course&#x27;, &#x27;city&#x27;, &#x27;marks&#x27;]
+
+First two rows:
+   name course     city  marks
+0  Ravi    BSc   Guntur     78
+1  Sita   BCom  Nellore     85
+
+Summary of marks:
+count     5.000000
+mean     77.200000
+std      11.562872
+min      62.000000
+25%      70.000000
+50%      78.000000
+75%      85.000000
+max      91.000000
+Name: marks, dtype: float64
+
+After adding a column and setting &#x27;name&#x27; as the index:
+      course     city  marks    result
+name                                  
+Ravi     BSc   Guntur     78      Pass
+Sita    BCom  Nellore     85      Pass
+Arjun    BSc   Guntur     62  Below 70
+Meena     BA  Kurnool     91      Pass
+Kiran   BCom   Ongole     70      Pass
+
+After resetting the index:
+    name course     city  marks    result
+0   Ravi    BSc   Guntur     78      Pass
+1   Sita   BCom  Nellore     85      Pass
+2  Arjun    BSc   Guntur     62  Below 70</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 creates a Series three ways. Without an index, pandas numbers the values 0, 1, 2 and so on. A custom index gives each value a label, and a dictionary uses its keys as the labels.</li><li>Step 2 changes a value by its label and adds a new label simply by assigning to it. Arithmetic such as marks + 5 is applied to every value.</li><li>Step 3 builds a DataFrame from a dictionary of lists: each key becomes a column name and each list a column.</li><li>Step 4 builds a DataFrame from a 2-D NumPy array and gives the row labels with index and the column labels with columns.</li><li>Step 5 inspects the table with shape, columns, head() and describe(). describe() gives the count, mean, standard deviation, minimum, quartiles and maximum of the marks.</li><li>Step 6 adds a column calculated from another column, uses np.where() to set Pass or Below 70, removes a column with drop(columns=...), and moves a column into the index with set_index(). reset_index() brings it back as an ordinary column.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+import pandas as pd
+
+# Step 1: Create a Series from a list, with a custom index, and from a dictionary
+marks = pd.Series([78, 85, 62, 91])
+print(&quot;Series from a list:&quot;)
+print(marks)
+
+marks = pd.Series([78, 85, 62, 91], index=[&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;],
+                  name=&quot;Marks&quot;)
+print(&quot;\nSeries with a custom index:&quot;)
+print(marks)
+print(&quot;Index :&quot;, list(marks.index))
+print(&quot;Values:&quot;, marks.values)
+
+population = pd.Series({&quot;Visakhapatnam&quot;: 20.4, &quot;Vijayawada&quot;: 17.3,
+                        &quot;Guntur&quot;: 7.4})
+print(&quot;\nSeries from a dictionary (population in lakh):&quot;)
+print(population)
+
+# Step 2: Manipulate a Series
+marks[&quot;Arjun&quot;] = 65                  # change one value
+marks[&quot;Kiran&quot;] = 70                  # add a new label
+print(&quot;\nAfter changing and adding values:&quot;)
+print(marks)
+print(&quot;Marks + 5 grace:&quot;)
+print(marks + 5)
+
+# Step 3: Create a DataFrame from a dictionary of lists
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;, &quot;Kiran&quot;],
+                         &quot;course&quot;: [&quot;BSc&quot;, &quot;BCom&quot;, &quot;BSc&quot;, &quot;BA&quot;, &quot;BCom&quot;],
+                         &quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Kurnool&quot;,
+                                  &quot;Ongole&quot;],
+                         &quot;marks&quot;: [78, 85, 62, 91, 70]})
+print(&quot;\nDataFrame from a dictionary:&quot;)
+print(students)
+
+# Step 4: Create a DataFrame from a NumPy array
+sales = pd.DataFrame(np.array([[52, 48, 61], [39, 42, 41]]),
+                     index=[&quot;Vijayawada&quot;, &quot;Guntur&quot;],
+                     columns=[&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;])
+print(&quot;\nDataFrame from a NumPy array:&quot;)
+print(sales)
+
+# Step 5: View and inspect a DataFrame
+print(&quot;\nShape:&quot;, students.shape)
+print(&quot;Columns:&quot;, list(students.columns))
+print(&quot;\nFirst two rows:&quot;)
+print(students.head(2))
+print(&quot;\nSummary of marks:&quot;)
+print(students[&quot;marks&quot;].describe())
+
+# Step 6: Add, change and delete columns; set and reset the index
+students[&quot;grace&quot;] = students[&quot;marks&quot;] + 5
+students[&quot;result&quot;] = np.where(students[&quot;marks&quot;] &gt;= 70, &quot;Pass&quot;, &quot;Below 70&quot;)
+students = students.drop(columns=&quot;grace&quot;)
+students = students.set_index(&quot;name&quot;)
+print(&quot;\nAfter adding a column and setting &#x27;name&#x27; as the index:&quot;)
+print(students)
+print(&quot;\nAfter resetting the index:&quot;)
+print(students.reset_index().head(3))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical05</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab05.py</code> with <b>Download</b> and run <code>py -3.15 lab05.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What is the difference between a Series and a DataFrame?</summary><p>A Series is one labelled column of values; a DataFrame is a table of rows and columns in which each column is a Series.</p></details><details class="qa"><summary>Q2. What becomes the index when a Series is created from a dictionary?</summary><p>The keys of the dictionary become the index labels.</p></details><details class="qa"><summary>Q3. What does head(2) return?</summary><p>The first two rows of the DataFrame.</p></details><details class="qa"><summary>Q4. Which method gives count, mean, std, min, quartiles and max?</summary><p>describe().</p></details><details class="qa"><summary>Q5. What does set_index(&#x27;name&#x27;) do?</summary><p>It makes the name column the row index of the DataFrame.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab04.html"><small>&larr; Previous</small>Practical 4</a><a class="pn next" href="lab06.html"><small>Next &rarr;</small>Practical 6</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

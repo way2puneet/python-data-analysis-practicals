@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 2.8: Select Elements, a Row and a Column | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 2.8 of Python for Data Analysis and Visualization: Program to Select Elements, a Row and a Column">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch02.html">Chapter 2</a> &rsaquo; Program 2.8</p>
+<p class="kicker">Chapter 2 &middot; Array Operations and Indexing &middot; Program 8 of 17</p>
+<h1><span class="num">Program 2.8</span> Select Elements, a Row and a Column</h1>
+<p class="sec">Section 2.3.2 Two-Dimensional Arrays &middot; 2. Selecting a Row and a Column</p>
+<section><h2>About this program</h2><p>A colon : written alone in the place of an index means all positions along that axis. Therefore, arr[i, :] selects the whole row i, which may also be written as arr[i], and arr[:, j] selects the whole column j. Program 2.8 selects single elements, a row and a column.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c02p08.py">
+ <div class="codehead"><span class="fname">c02p08.py <small>15 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c02p08.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Marks of 4 students (rows) in 3 subjects (columns)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">71</span><span class="p">,</span> <span class="mi">88</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">55</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">80</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">82</span><span class="p">,</span> <span class="mi">94</span><span class="p">,</span> <span class="mi">76</span><span class="p">]])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Row 2      :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Column 1   :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last column:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape of a column:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+# Marks of 4 students (rows) in 3 subjects (columns)
+marks = np.array([[78, 85, 62],
+                  [90, 71, 88],
+                  [55, 67, 80],
+                  [82, 94, 76]])
+
+print(marks[1, 2])
+print(marks[1][2])
+print(marks[-1, 0])
+print(&quot;Row 2      :&quot;, marks[2, :])
+print(&quot;Column 1   :&quot;, marks[:, 1])
+print(&quot;Last column:&quot;, marks[:, -1])
+print(&quot;Shape of a column:&quot;, marks[:, 1].shape)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c02p08.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>88
+88
+82
+Row 2      : [55 67 80]
+Column 1   : [85 71 67 94]
+Last column: [62 88 80 76]
+Shape of a column: (4,)</pre></details></section>
+<section><h2>How the program works</h2><p>Both marks[1, 2] and marks[1][2] print 88, the mark of the second student in the third subject. In marks[:, 1], the colon selects all four rows and 1 selects the second column. The shape (4,) shows that a selected column is returned as a one-dimensional array, and it is therefore printed as a row.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+# Marks of 4 students (rows) in 3 subjects (columns)
+marks = np.array([[78, 85, 62],
+                  [90, 71, 88],
+                  [55, 67, 80],
+                  [82, 94, 76]])
+
+print(marks[1, 2])
+print(marks[1][2])
+print(marks[-1, 0])
+print(&quot;Row 2      :&quot;, marks[2, :])
+print(&quot;Column 1   :&quot;, marks[:, 1])
+print(&quot;Last column:&quot;, marks[:, -1])
+print(&quot;Shape of a column:&quot;, marks[:, 1].shape)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c02p07.html"><small>&larr; Previous</small>Program 2.7</a><a class="pn next" href="c02p09.html"><small>Next &rarr;</small>Program 2.9</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

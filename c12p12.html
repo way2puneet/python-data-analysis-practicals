@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 12.12: Draw an Interactive Scatter Chart | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 12.12 of Python for Data Analysis and Visualization: Program to Draw an Interactive Scatter Chart">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch12.html">Chapter 12</a> &rsaquo; Program 12.12</p>
+<p class="kicker">Chapter 12 &middot; Data Visualization with Seaborn and Plotly &middot; Program 12 of 13</p>
+<h1><span class="num">Program 12.12</span> Draw an Interactive Scatter Chart</h1>
+<p class="sec">Section 12.5.1 Interactive Charts &middot; 3. Scatter Chart</p>
+<section><h2>About this program</h2><p>A scatter chart draws one point for each row at the position given by two numeric columns, and it shows whether the two columns rise or fall together. The argument hover_data= receives a list of further columns, such as the names of students, that are not drawn in the chart but appear in the hover box when the mouse points at a point. Program 12.12 draws the study hours and marks of ten students.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c12p12.py">
+ <div class="codehead"><span class="fname">c12p12.py <small>15 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c12p12.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">plotly.express</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">px</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">,</span> <span class="s2">"Kiran"</span><span class="p">,</span>
+             <span class="s2">"Lakshmi"</span><span class="p">,</span> <span class="s2">"Anil"</span><span class="p">,</span> <span class="s2">"Divya"</span><span class="p">,</span> <span class="s2">"Suresh"</span><span class="p">,</span> <span class="s2">"Priya"</span><span class="p">],</span>
+    <span class="s2">"gender"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Male"</span><span class="p">,</span> <span class="s2">"Female"</span><span class="p">,</span> <span class="s2">"Male"</span><span class="p">,</span> <span class="s2">"Female"</span><span class="p">,</span> <span class="s2">"Male"</span><span class="p">,</span>
+               <span class="s2">"Female"</span><span class="p">,</span> <span class="s2">"Male"</span><span class="p">,</span> <span class="s2">"Female"</span><span class="p">,</span> <span class="s2">"Male"</span><span class="p">,</span> <span class="s2">"Female"</span><span class="p">],</span>
+    <span class="s2">"hours"</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span>
+    <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">42</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">74</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">82</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">88</span><span class="p">]})</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">px</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"hours"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"marks"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gender"</span><span class="p">,</span>
+                 <span class="n">hover_data</span><span class="o">=</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Study Hours and Marks"</span><span class="p">,</span>
+                 <span class="n">labels</span><span class="o">=</span><span class="p">{</span><span class="s2">"hours"</span><span class="p">:</span> <span class="s2">"Study hours per week"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="s2">"Marks"</span><span class="p">})</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+import plotly.express as px
+
+students = pd.DataFrame({
+    &quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;, &quot;Kiran&quot;,
+             &quot;Lakshmi&quot;, &quot;Anil&quot;, &quot;Divya&quot;, &quot;Suresh&quot;, &quot;Priya&quot;],
+    &quot;gender&quot;: [&quot;Male&quot;, &quot;Female&quot;, &quot;Male&quot;, &quot;Female&quot;, &quot;Male&quot;,
+               &quot;Female&quot;, &quot;Male&quot;, &quot;Female&quot;, &quot;Male&quot;, &quot;Female&quot;],
+    &quot;hours&quot;: [5, 12, 8, 15, 3, 10, 18, 7, 14, 20],
+    &quot;marks&quot;: [42, 68, 55, 74, 35, 61, 82, 50, 70, 88]})
+
+fig = px.scatter(students, x=&quot;hours&quot;, y=&quot;marks&quot;, color=&quot;gender&quot;,
+                 hover_data=[&quot;name&quot;], title=&quot;Study Hours and Marks&quot;,
+                 labels={&quot;hours&quot;: &quot;Study hours per week&quot;, &quot;marks&quot;: &quot;Marks&quot;})
+fig.show()</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c12p12_1.png" alt="Interactive chart drawn by the program" loading="lazy"></figure>
+<p><a class="btn ghost" href="charts/c12p12.html" target="_blank" rel="noopener">Open the interactive chart &#8599;</a> <span class="muted">Point at a mark to see its values; drag to zoom.</span></p></section>
+<section><h2>How the program works</h2><p>Because of color=&quot;gender&quot;, Plotly creates two traces, blue for Male and red for Female, and lists them in the legend, as shown in Fig. 12.14. The names of the students do not appear in the printed image, because hover_data=[&quot;name&quot;] places them only in the hover box, which is explained later in this subsection.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+import plotly.express as px
+
+students = pd.DataFrame({
+    &quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;, &quot;Kiran&quot;,
+             &quot;Lakshmi&quot;, &quot;Anil&quot;, &quot;Divya&quot;, &quot;Suresh&quot;, &quot;Priya&quot;],
+    &quot;gender&quot;: [&quot;Male&quot;, &quot;Female&quot;, &quot;Male&quot;, &quot;Female&quot;, &quot;Male&quot;,
+               &quot;Female&quot;, &quot;Male&quot;, &quot;Female&quot;, &quot;Male&quot;, &quot;Female&quot;],
+    &quot;hours&quot;: [5, 12, 8, 15, 3, 10, 18, 7, 14, 20],
+    &quot;marks&quot;: [42, 68, 55, 74, 35, 61, 82, 50, 70, 88]})
+
+fig = px.scatter(students, x=&quot;hours&quot;, y=&quot;marks&quot;, color=&quot;gender&quot;,
+                 hover_data=[&quot;name&quot;], title=&quot;Study Hours and Marks&quot;,
+                 labels={&quot;hours&quot;: &quot;Study hours per week&quot;, &quot;marks&quot;: &quot;Marks&quot;})
+fig.show()</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas, plotly. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c12p11.html"><small>&larr; Previous</small>Program 12.11</a><a class="pn next" href="c12p13.html"><small>Next &rarr;</small>Program 12.13</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

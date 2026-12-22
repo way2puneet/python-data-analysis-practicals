@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 12: Transform Data Using Mapping Functions and Apply String Operations | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 12: Transform Data Using Mapping Functions and Apply String Operations">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 12</p>
+<p class="kicker lab">Lab Practical 12 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 12</span> Transform Data Using Mapping Functions and Apply String Operations</h1>
+<p class="sec">Chapter 7: Data Cleaning &middot; Based on Programs <a href="c07p11.html">7.11</a>, <a href="c07p12.html">7.12</a>, <a href="c07p13.html">7.13</a>, <a href="c08p01.html">8.1</a>, <a href="c08p02.html">8.2</a>, <a href="c08p04.html">8.4</a>, <a href="c08p05.html">8.5</a></p>
+<section><h2>Aim</h2><p>To transform the values of a DataFrame with dictionaries, lambda functions and user-defined functions through map() and apply(), and to clean and change text with the string methods of pandas.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab12.py">
+ <div class="codehead"><span class="fname">lab12.py <small>52 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab12.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">orders</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"item"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"  rice "</span><span class="p">,</span> <span class="s2">"DAL"</span><span class="p">,</span> <span class="s2">"Oil"</span><span class="p">,</span> <span class="s2">"sugar  "</span><span class="p">,</span> <span class="s2">"rice"</span><span class="p">],</span>
+                       <span class="s2">"city_code"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"VJA"</span><span class="p">,</span> <span class="s2">"GNT"</span><span class="p">,</span> <span class="s2">"TPT"</span><span class="p">,</span> <span class="s2">"VJA"</span><span class="p">,</span> <span class="s2">"NLR"</span><span class="p">],</span>
+                       <span class="s2">"qty"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+                       <span class="s2">"price"</span><span class="p">:</span> <span class="p">[</span><span class="mi">325</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">210</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">325</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Orders:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span>
+
+<span class="c1"># Step 1: Transform data with a mapping (dictionary)</span>
+<span class="n">city_names</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"VJA"</span><span class="p">:</span> <span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"GNT"</span><span class="p">:</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"TPT"</span><span class="p">:</span> <span class="s2">"Tirupati"</span><span class="p">,</span>
+              <span class="s2">"NLR"</span><span class="p">:</span> <span class="s2">"Nellore"</span><span class="p">}</span>
+<span class="n">orders</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="s2">"city_code"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">city_names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">City names added with map() and a dictionary:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="p">[[</span><span class="s2">"city_code"</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">]])</span>
+
+<span class="c1"># Step 2: Transform data with functions</span>
+<span class="n">orders</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="s2">"qty"</span><span class="p">]</span> <span class="o">*</span> <span class="n">orders</span><span class="p">[</span><span class="s2">"price"</span><span class="p">]</span>
+<span class="n">orders</span><span class="p">[</span><span class="s2">"discount"</span><span class="p">]</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">:</span> <span class="n">a</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;=</span> <span class="mi">500</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">size_class</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;=</span> <span class="mi">1000</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Large"</span>
+    <span class="k">elif</span> <span class="n">amount</span> <span class="o">&gt;=</span> <span class="mi">500</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Medium"</span>
+    <span class="k">return</span> <span class="s2">"Small"</span>
+
+<span class="n">orders</span><span class="p">[</span><span class="s2">"size"</span><span class="p">]</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">size_class</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Amount, discount (lambda) and size (function with apply):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="p">[[</span><span class="s2">"qty"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">,</span> <span class="s2">"amount"</span><span class="p">,</span> <span class="s2">"discount"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">]])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">apply() on columns (range of qty and price):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="p">[[</span><span class="s2">"qty"</span><span class="p">,</span> <span class="s2">"price"</span><span class="p">]]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">col</span><span class="p">:</span> <span class="n">col</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">col</span><span class="o">.</span><span class="n">min</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">apply() on rows (axis=1):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'qty'</span><span class="p">]</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'price'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+
+<span class="c1"># Step 3: Apply string operations</span>
+<span class="n">orders</span><span class="p">[</span><span class="s2">"item"</span><span class="p">]</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="s2">"item"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Item names after strip() and title():"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">"item"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">upper()      :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">upper</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"len()        :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"startswith V :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"V"</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"contains 'ur':"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">"ur"</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"first 3 chars:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[:</span><span class="mi">3</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"replace      :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="s2">"item"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"Oil"</span><span class="p">,</span> <span class="s2">"Groundnut Oil"</span><span class="p">)))</span>
+
+<span class="n">full</span> <span class="o">=</span> <span class="n">orders</span><span class="p">[</span><span class="s2">"item"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">" - "</span> <span class="o">+</span> <span class="n">orders</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Joined text:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Split back into two columns:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">full</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" - "</span><span class="p">,</span> <span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+orders = pd.DataFrame({&quot;item&quot;: [&quot;  rice &quot;, &quot;DAL&quot;, &quot;Oil&quot;, &quot;sugar  &quot;, &quot;rice&quot;],
+                       &quot;city_code&quot;: [&quot;VJA&quot;, &quot;GNT&quot;, &quot;TPT&quot;, &quot;VJA&quot;, &quot;NLR&quot;],
+                       &quot;qty&quot;: [3, 5, 2, 4, 1],
+                       &quot;price&quot;: [325, 140, 210, 48, 325]})
+print(&quot;Orders:&quot;)
+print(orders)
+
+# Step 1: Transform data with a mapping (dictionary)
+city_names = {&quot;VJA&quot;: &quot;Vijayawada&quot;, &quot;GNT&quot;: &quot;Guntur&quot;, &quot;TPT&quot;: &quot;Tirupati&quot;,
+              &quot;NLR&quot;: &quot;Nellore&quot;}
+orders[&quot;city&quot;] = orders[&quot;city_code&quot;].map(city_names)
+print(&quot;\nCity names added with map() and a dictionary:&quot;)
+print(orders[[&quot;city_code&quot;, &quot;city&quot;]])
+
+# Step 2: Transform data with functions
+orders[&quot;amount&quot;] = orders[&quot;qty&quot;] * orders[&quot;price&quot;]
+orders[&quot;discount&quot;] = orders[&quot;amount&quot;].map(lambda a: a * 0.1 if a &gt;= 500 else 0)
+
+def size_class(amount):
+    if amount &gt;= 1000:
+        return &quot;Large&quot;
+    elif amount &gt;= 500:
+        return &quot;Medium&quot;
+    return &quot;Small&quot;
+
+orders[&quot;size&quot;] = orders[&quot;amount&quot;].apply(size_class)
+print(&quot;\nAmount, discount (lambda) and size (function with apply):&quot;)
+print(orders[[&quot;qty&quot;, &quot;price&quot;, &quot;amount&quot;, &quot;discount&quot;, &quot;size&quot;]])
+
+print(&quot;\napply() on columns (range of qty and price):&quot;)
+print(orders[[&quot;qty&quot;, &quot;price&quot;]].apply(lambda col: col.max() - col.min()))
+print(&quot;\napply() on rows (axis=1):&quot;)
+print(orders.apply(lambda row: f&quot;{row[&#x27;qty&#x27;]} x {row[&#x27;price&#x27;]}&quot;, axis=1))
+
+# Step 3: Apply string operations
+orders[&quot;item&quot;] = orders[&quot;item&quot;].str.strip().str.title()
+print(&quot;\nItem names after strip() and title():&quot;)
+print(orders[&quot;item&quot;])
+print(&quot;\nupper()      :&quot;, list(orders[&quot;city&quot;].str.upper()))
+print(&quot;len()        :&quot;, list(orders[&quot;city&quot;].str.len()))
+print(&quot;startswith V :&quot;, list(orders[&quot;city&quot;].str.startswith(&quot;V&quot;)))
+print(&quot;contains &#x27;ur&#x27;:&quot;, list(orders[&quot;city&quot;].str.contains(&quot;ur&quot;)))
+print(&quot;first 3 chars:&quot;, list(orders[&quot;city&quot;].str[:3]))
+print(&quot;replace      :&quot;, list(orders[&quot;item&quot;].str.replace(&quot;Oil&quot;, &quot;Groundnut Oil&quot;)))
+
+full = orders[&quot;item&quot;] + &quot; - &quot; + orders[&quot;city&quot;]
+print(&quot;\nJoined text:&quot;)
+print(full)
+print(&quot;\nSplit back into two columns:&quot;)
+print(full.str.split(&quot; - &quot;, expand=True))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab12.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Orders:
+      item city_code  qty  price
+0    rice        VJA    3    325
+1      DAL       GNT    5    140
+2      Oil       TPT    2    210
+3  sugar         VJA    4     48
+4     rice       NLR    1    325
+
+City names added with map() and a dictionary:
+  city_code        city
+0       VJA  Vijayawada
+1       GNT      Guntur
+2       TPT    Tirupati
+3       VJA  Vijayawada
+4       NLR     Nellore
+
+Amount, discount (lambda) and size (function with apply):
+   qty  price  amount  discount    size
+0    3    325     975      97.5  Medium
+1    5    140     700      70.0  Medium
+2    2    210     420       0.0   Small
+3    4     48     192       0.0   Small
+4    1    325     325       0.0   Small
+
+apply() on columns (range of qty and price):
+qty        4
+price    277
+dtype: int64
+
+apply() on rows (axis=1):
+0    3 x 325
+1    5 x 140
+2    2 x 210
+3     4 x 48
+4    1 x 325
+dtype: str
+
+Item names after strip() and title():
+0     Rice
+1      Dal
+2      Oil
+3    Sugar
+4     Rice
+Name: item, dtype: str
+
+upper()      : [&#x27;VIJAYAWADA&#x27;, &#x27;GUNTUR&#x27;, &#x27;TIRUPATI&#x27;, &#x27;VIJAYAWADA&#x27;, &#x27;NELLORE&#x27;]
+len()        : [10, 6, 8, 10, 7]
+startswith V : [True, False, False, True, False]
+contains &#x27;ur&#x27;: [False, True, False, False, False]
+first 3 chars: [&#x27;Vij&#x27;, &#x27;Gun&#x27;, &#x27;Tir&#x27;, &#x27;Vij&#x27;, &#x27;Nel&#x27;]
+replace      : [&#x27;Rice&#x27;, &#x27;Dal&#x27;, &#x27;Groundnut Oil&#x27;, &#x27;Sugar&#x27;, &#x27;Rice&#x27;]
+
+Joined text:
+0     Rice - Vijayawada
+1          Dal - Guntur
+2        Oil - Tirupati
+3    Sugar - Vijayawada
+4        Rice - Nellore
+dtype: str
+
+Split back into two columns:
+       0           1
+0   Rice  Vijayawada
+1    Dal      Guntur
+2    Oil    Tirupati
+3  Sugar  Vijayawada
+4   Rice     Nellore</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 uses map() with a dictionary: each city code is looked up in the dictionary and replaced by the full city name in a new column.</li><li>Step 2 calculates the amount and gives a 10% discount with map() and a lambda only when the amount is ₹500 or more. The function size_class() is applied to each amount with apply() to classify the order. apply() on a DataFrame works on each column by default, and with axis=1 it works on each row.</li><li>Step 3 uses the .str accessor. strip() removes spaces at both ends and title() makes the first letter capital, so &#x27;  rice &#x27; and &#x27;rice&#x27; both become Rice. upper(), len(), startswith(), contains(), slicing with str[:3] and replace() are applied to every value at once.</li><li>Columns are joined with + to make one text column, and str.split(&#x27; - &#x27;, expand=True) splits it back into two columns.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+orders = pd.DataFrame({&quot;item&quot;: [&quot;  rice &quot;, &quot;DAL&quot;, &quot;Oil&quot;, &quot;sugar  &quot;, &quot;rice&quot;],
+                       &quot;city_code&quot;: [&quot;VJA&quot;, &quot;GNT&quot;, &quot;TPT&quot;, &quot;VJA&quot;, &quot;NLR&quot;],
+                       &quot;qty&quot;: [3, 5, 2, 4, 1],
+                       &quot;price&quot;: [325, 140, 210, 48, 325]})
+print(&quot;Orders:&quot;)
+print(orders)
+
+# Step 1: Transform data with a mapping (dictionary)
+city_names = {&quot;VJA&quot;: &quot;Vijayawada&quot;, &quot;GNT&quot;: &quot;Guntur&quot;, &quot;TPT&quot;: &quot;Tirupati&quot;,
+              &quot;NLR&quot;: &quot;Nellore&quot;}
+orders[&quot;city&quot;] = orders[&quot;city_code&quot;].map(city_names)
+print(&quot;\nCity names added with map() and a dictionary:&quot;)
+print(orders[[&quot;city_code&quot;, &quot;city&quot;]])
+
+# Step 2: Transform data with functions
+orders[&quot;amount&quot;] = orders[&quot;qty&quot;] * orders[&quot;price&quot;]
+orders[&quot;discount&quot;] = orders[&quot;amount&quot;].map(lambda a: a * 0.1 if a &gt;= 500 else 0)
+
+def size_class(amount):
+    if amount &gt;= 1000:
+        return &quot;Large&quot;
+    elif amount &gt;= 500:
+        return &quot;Medium&quot;
+    return &quot;Small&quot;
+
+orders[&quot;size&quot;] = orders[&quot;amount&quot;].apply(size_class)
+print(&quot;\nAmount, discount (lambda) and size (function with apply):&quot;)
+print(orders[[&quot;qty&quot;, &quot;price&quot;, &quot;amount&quot;, &quot;discount&quot;, &quot;size&quot;]])
+
+print(&quot;\napply() on columns (range of qty and price):&quot;)
+print(orders[[&quot;qty&quot;, &quot;price&quot;]].apply(lambda col: col.max() - col.min()))
+print(&quot;\napply() on rows (axis=1):&quot;)
+print(orders.apply(lambda row: f&quot;{row[&#x27;qty&#x27;]} x {row[&#x27;price&#x27;]}&quot;, axis=1))
+
+# Step 3: Apply string operations
+orders[&quot;item&quot;] = orders[&quot;item&quot;].str.strip().str.title()
+print(&quot;\nItem names after strip() and title():&quot;)
+print(orders[&quot;item&quot;])
+print(&quot;\nupper()      :&quot;, list(orders[&quot;city&quot;].str.upper()))
+print(&quot;len()        :&quot;, list(orders[&quot;city&quot;].str.len()))
+print(&quot;startswith V :&quot;, list(orders[&quot;city&quot;].str.startswith(&quot;V&quot;)))
+print(&quot;contains &#x27;ur&#x27;:&quot;, list(orders[&quot;city&quot;].str.contains(&quot;ur&quot;)))
+print(&quot;first 3 chars:&quot;, list(orders[&quot;city&quot;].str[:3]))
+print(&quot;replace      :&quot;, list(orders[&quot;item&quot;].str.replace(&quot;Oil&quot;, &quot;Groundnut Oil&quot;)))
+
+full = orders[&quot;item&quot;] + &quot; - &quot; + orders[&quot;city&quot;]
+print(&quot;\nJoined text:&quot;)
+print(full)
+print(&quot;\nSplit back into two columns:&quot;)
+print(full.str.split(&quot; - &quot;, expand=True))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical12</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab12.py</code> with <b>Download</b> and run <code>py -3.15 lab12.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What does map() do with a dictionary?</summary><p>It replaces each value of the Series with the value stored for it in the dictionary.</p></details><details class="qa"><summary>Q2. What is the difference between map() and apply()?</summary><p>map() works on each value of a Series; apply() can work on each value of a Series or on each column or row of a DataFrame.</p></details><details class="qa"><summary>Q3. What is a lambda function?</summary><p>A small anonymous function written in one line, such as lambda a: a * 0.1.</p></details><details class="qa"><summary>Q4. Why is the .str accessor needed?</summary><p>A Series has no upper() method; text methods are reached through Series.str.</p></details><details class="qa"><summary>Q5. What does expand=True do in str.split()?</summary><p>It places the parts in separate columns of a DataFrame instead of lists.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab11.html"><small>&larr; Previous</small>Practical 11</a><a class="pn next" href="lab13.html"><small>Next &rarr;</small>Practical 13</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 7.9: Find and Filter Outliers with the IQR Rule | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 7.9 of Python for Data Analysis and Visualization: Program to Find and Filter Outliers with the IQR Rule">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch07.html">Chapter 7</a> &rsaquo; Program 7.9</p>
+<p class="kicker">Chapter 7 &middot; Data Cleaning &middot; Program 9 of 13</p>
+<h1><span class="num">Program 7.9</span> Find and Filter Outliers with the IQR Rule</h1>
+<p class="sec">Section 7.7 Filtering Outliers &middot; 2. Finding and Filtering Outliers</p>
+<section><h2>About this program</h2><p>Upper fence: Q3 + 1.5 × IQR</p><p>Any value below the lower fence or above the upper fence is treated as an outlier. In pandas, the method quantile(0.25) gives Q1 and quantile(0.75) gives Q3. Program 7.9 applies the rule to the daily sales, in ₹ thousand, of a store in Nellore over nine days.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c07p09.py">
+ <div class="codehead"><span class="fname">c07p09.py <small>19 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c07p09.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">44</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">46</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">45</span><span class="p">],</span>
+                  <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"D1"</span><span class="p">,</span> <span class="s2">"D2"</span><span class="p">,</span> <span class="s2">"D3"</span><span class="p">,</span> <span class="s2">"D4"</span><span class="p">,</span> <span class="s2">"D5"</span><span class="p">,</span>
+                         <span class="s2">"D6"</span><span class="p">,</span> <span class="s2">"D7"</span><span class="p">,</span> <span class="s2">"D8"</span><span class="p">,</span> <span class="s2">"D9"</span><span class="p">])</span>
+
+<span class="n">q1</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+<span class="n">q3</span> <span class="o">=</span> <span class="n">sales</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span>
+<span class="n">iqr</span> <span class="o">=</span> <span class="n">q3</span> <span class="o">-</span> <span class="n">q1</span>
+<span class="n">lower</span> <span class="o">=</span> <span class="n">q1</span> <span class="o">-</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">iqr</span>
+<span class="n">upper</span> <span class="o">=</span> <span class="n">q3</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">iqr</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Q1:"</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="s2">" Q3:"</span><span class="p">,</span> <span class="n">q3</span><span class="p">,</span> <span class="s2">" IQR:"</span><span class="p">,</span> <span class="n">iqr</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lower fence:"</span><span class="p">,</span> <span class="n">lower</span><span class="p">,</span> <span class="s2">" Upper fence:"</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">outliers</span> <span class="o">=</span> <span class="p">(</span><span class="n">sales</span> <span class="o">&lt;</span> <span class="n">lower</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">sales</span> <span class="o">&gt;</span> <span class="n">upper</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="n">outliers</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="o">~</span><span class="n">outliers</span><span class="p">])</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+sales = pd.Series([44, 38, 46, 120, 42, 50, 41, 8, 45],
+                  index=[&quot;D1&quot;, &quot;D2&quot;, &quot;D3&quot;, &quot;D4&quot;, &quot;D5&quot;,
+                         &quot;D6&quot;, &quot;D7&quot;, &quot;D8&quot;, &quot;D9&quot;])
+
+q1 = sales.quantile(0.25)
+q3 = sales.quantile(0.75)
+iqr = q3 - q1
+lower = q1 - 1.5 * iqr
+upper = q3 + 1.5 * iqr
+print(&quot;Q1:&quot;, q1, &quot; Q3:&quot;, q3, &quot; IQR:&quot;, iqr)
+print(&quot;Lower fence:&quot;, lower, &quot; Upper fence:&quot;, upper)
+print()
+
+outliers = (sales &lt; lower) | (sales &gt; upper)
+print(sales[outliers])
+print()
+print(sales[~outliers])</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c07p09.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Q1: 41.0  Q3: 46.0  IQR: 5.0
+Lower fence: 33.5  Upper fence: 53.5
+
+D4    120
+D8      8
+dtype: int64
+
+D1    44
+D2    38
+D3    46
+D5    42
+D6    50
+D7    41
+D9    45
+dtype: int64</pre></details></section>
+<section><h2>How the program works</h2><p>The IQR is 46 − 41 = 5.0, so the lower fence is 41 − 1.5 × 5 = 33.5 and the upper fence is 46 + 1.5 × 5 = 53.5. The value 120 of day D4 lies above the upper fence and the value 8 of day D8 lies below the lower fence, so both are printed as outliers, and the other seven days form the filtered data.</p><p>When the position calculated by quantile() falls between two values, pandas takes a value proportionally between them, a method called linear interpolation. Fig. 7.3 marks the sales values and the two fences on a number line.</p><p>The z-score rule measures how many standard deviations a value lies from the mean, using z = (x − mean) / standard deviation, and commonly treats a value with a z-score above 3 in absolute size as an outlier. For example:</p><p>The z-score rule generally suits large datasets whose values are spread evenly on both sides of the mean. In a small dataset, an extreme value raises the mean and the standard deviation themselves and may then escape detection; in the nine sales values of Program 7.9, for example, the value 120 lies less than 3 standard deviations above the mean.</p><p>Removing an outlier is not the only choice. When an outlier is a genuine value, or when every row must be kept, its effect can be limited by capping, which replaces every value below a lower limit by the lower limit and every value above an upper limit by the upper limit. The method clip(lower=..., upper=...) performs capping and returns a new object. <a href="c07p10.html">Program 7.10</a> caps the sales of Program 7.9 at the two fences calculated there.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+sales = pd.Series([44, 38, 46, 120, 42, 50, 41, 8, 45],
+                  index=[&quot;D1&quot;, &quot;D2&quot;, &quot;D3&quot;, &quot;D4&quot;, &quot;D5&quot;,
+                         &quot;D6&quot;, &quot;D7&quot;, &quot;D8&quot;, &quot;D9&quot;])
+
+q1 = sales.quantile(0.25)
+q3 = sales.quantile(0.75)
+iqr = q3 - q1
+lower = q1 - 1.5 * iqr
+upper = q3 + 1.5 * iqr
+print(&quot;Q1:&quot;, q1, &quot; Q3:&quot;, q3, &quot; IQR:&quot;, iqr)
+print(&quot;Lower fence:&quot;, lower, &quot; Upper fence:&quot;, upper)
+print()
+
+outliers = (sales &lt; lower) | (sales &gt; upper)
+print(sales[outliers])
+print()
+print(sales[~outliers])</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c07p08.html"><small>&larr; Previous</small>Program 7.8</a><a class="pn next" href="c07p10.html"><small>Next &rarr;</small>Program 7.10</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

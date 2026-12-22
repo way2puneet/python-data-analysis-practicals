@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.14: Select Rows and Columns by Position with iloc | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 4.14 of Python for Data Analysis and Visualization: Program to Select Rows and Columns by Position with iloc">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch04.html">Chapter 4</a> &rsaquo; Program 4.14</p>
+<p class="kicker">Chapter 4 &middot; Pandas Data Structures and Selection &middot; Program 14 of 17</p>
+<h1><span class="num">Program 4.14</span> Select Rows and Columns by Position with iloc</h1>
+<p class="sec">Section 4.6.3 Selecting by Position with iloc</p>
+<section><h2>About this program</h2><p>The iloc indexer selects rows and columns of a DataFrame by their integer positions, counted from 0, whatever their labels may be. Its general form, df.iloc[rows, columns], matches that of loc, but every part is a position, a list of positions or a slice of positions. A negative position counts from the end, so -1 is the last row.</p><p>A position slice follows the rule of Python list slicing: 1:4 selects positions 1, 2 and 3, and the end position is excluded. Rows and columns are selected together by giving positions on both sides of the comma, and a single value by giving one row position and one column position. Program 4.14 shows these forms.</p></section>
+<div class="note"><b>Run order:</b> this program uses the data created by <a href="c04p11.html">Program 4.11</a>. In Jupyter Notebook, run Program 4.11 first in the same notebook. The Run button on this page does that for you automatically.</div>
+<section><h2>Program</h2><div class="code" data-file="c04p14.py">
+ <div class="codehead"><span class="fname">c04p14.py <small>5 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c04p14.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="c1"># students is the DataFrame created in Program 4.11</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Value at row 4, column 3:"</span><span class="p">,</span> <span class="n">students</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+</code></pre>
+ <textarea class="src" hidden># students is the DataFrame created in Program 4.11
+print(students.iloc[2])
+print(students.iloc[1:4, [0, 3]])
+print(students.iloc[:3, 2:])
+print(&quot;Value at row 4, column 3:&quot;, students.iloc[4, 3])</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c04p14.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>name              Arjun
+city      Visakhapatnam
+degree              BSc
+marks                62
+fee               42000
+Name: R03, dtype: object
+      name  marks
+R02   Sita     85
+R03  Arjun     62
+R04  Meena     91
+    degree  marks    fee
+R01    BSc     78  42000
+R02   BCom     85  38000
+R03    BSc     62  42000
+Value at row 4, column 3: 55</pre></details></section>
+<section><h2>How the program works</h2><p>Position 2 is the third row, so the first output is the same as that of loc[&quot;R03&quot;]. The slice 1:4 returns the rows at positions 1, 2 and 3 and leaves out position 4. The result of iloc[1:4, [0, 3]] is identical to that of loc[&quot;R02&quot;:&quot;R04&quot;, [&quot;name&quot;, &quot;marks&quot;]] in <a href="c04p13.html">Program 4.13</a>, so the same block has been reached once by labels and once by positions, as shown in Fig. 4.6.</p><p>The two indexers look alike but follow different rules, and confusing them is a common source of wrong results. The differences between them are given in Table 4.4.</p></section>
+<section class="runner" id="run" data-deps="[&quot;import pandas as pd\n\ndata = {\&quot;name\&quot;: [\&quot;Ravi\&quot;, \&quot;Sita\&quot;, \&quot;Arjun\&quot;, \&quot;Meena\&quot;, \&quot;Kiran\&quot;, \&quot;Divya\&quot;],\n        \&quot;city\&quot;: [\&quot;Visakhapatnam\&quot;, \&quot;Vijayawada\&quot;, \&quot;Visakhapatnam\&quot;,\n                 \&quot;Guntur\&quot;, \&quot;Kakinada\&quot;, \&quot;Visakhapatnam\&quot;],\n        \&quot;degree\&quot;: [\&quot;BSc\&quot;, \&quot;BCom\&quot;, \&quot;BSc\&quot;, \&quot;BA\&quot;, \&quot;BSc\&quot;, \&quot;BCom\&quot;],\n        \&quot;marks\&quot;: [78, 85, 62, 91, 55, 88],\n        \&quot;fee\&quot;: [42000, 38000, 42000, 30000, 42000, 38000]}\nrolls = [\&quot;R01\&quot;, \&quot;R02\&quot;, \&quot;R03\&quot;, \&quot;R04\&quot;, \&quot;R05\&quot;, \&quot;R06\&quot;]\nstudents = pd.DataFrame(data, index=rolls)\nprint(students)&quot;]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code"># students is the DataFrame created in Program 4.11
+print(students.iloc[2])
+print(students.iloc[1:4, [0, 3]])
+print(students.iloc[:3, 2:])
+print(&quot;Value at row 4, column 3:&quot;, students.iloc[4, 3])</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Run <a href="c04p11.html">Program 4.11</a> in an earlier cell of the same notebook first.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol></section>
+<nav class="prevnext"><a class="pn prev" href="c04p13.html"><small>&larr; Previous</small>Program 4.13</a><a class="pn next" href="c04p15.html"><small>Next &rarr;</small>Program 4.15</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

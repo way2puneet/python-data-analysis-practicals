@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 6: Perform Indexing, Selection, Filtering, and Boolean Indexing in Pandas | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 6: Perform Indexing, Selection, Filtering, and Boolean Indexing in Pandas">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 6</p>
+<p class="kicker lab">Lab Practical 6 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 6</span> Perform Indexing, Selection, Filtering, and Boolean Indexing in Pandas</h1>
+<p class="sec">Chapter 4: Pandas Data Structures and Selection &middot; Based on Programs <a href="c04p11.html">4.11</a>, <a href="c04p12.html">4.12</a>, <a href="c04p13.html">4.13</a>, <a href="c04p14.html">4.14</a>, <a href="c04p15.html">4.15</a>, <a href="c04p16.html">4.16</a>, <a href="c04p17.html">4.17</a></p>
+<section><h2>Aim</h2><p>To select columns, rows and values of a DataFrame by label with loc and by position with iloc, and to filter rows with Boolean conditions, isin() and between().</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab06.py">
+ <div class="codehead"><span class="fname">lab06.py <small>52 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab06.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">,</span> <span class="s2">"Kiran"</span><span class="p">,</span> <span class="s2">"Divya"</span><span class="p">],</span>
+                         <span class="s2">"course"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BCom"</span><span class="p">,</span> <span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BA"</span><span class="p">,</span> <span class="s2">"BCom"</span><span class="p">,</span> <span class="s2">"BSc"</span><span class="p">],</span>
+                         <span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Kurnool"</span><span class="p">,</span>
+                                  <span class="s2">"Ongole"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">],</span>
+                         <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">88</span><span class="p">]},</span>
+                        <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"R01"</span><span class="p">,</span> <span class="s2">"R02"</span><span class="p">,</span> <span class="s2">"R03"</span><span class="p">,</span> <span class="s2">"R04"</span><span class="p">,</span> <span class="s2">"R05"</span><span class="p">,</span> <span class="s2">"R06"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+
+<span class="c1"># Step 1: Select one column (Series) and several columns (DataFrame)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">One column:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Two columns:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">]])</span>
+
+<span class="c1"># Step 2: Select rows and columns by label with loc</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Row R03:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"R03"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Rows R02 to R04, columns name and marks:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"R02"</span><span class="p">:</span><span class="s2">"R04"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Single value (R05, city):"</span><span class="p">,</span> <span class="n">students</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"R05"</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">])</span>
+
+<span class="c1"># Step 3: Select rows and columns by position with iloc</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">First row by position:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Rows 1 to 3, columns 0 and 3:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Last row, last column:"</span><span class="p">,</span> <span class="n">students</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="c1"># Step 4: Filtering with one condition (Boolean indexing)</span>
+<span class="n">mask</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">80</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Boolean mask (marks &gt;= 80):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Students with marks &gt;= 80:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="n">mask</span><span class="p">])</span>
+
+<span class="c1"># Step 5: Filtering with several conditions</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">BSc students with marks above 70:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[(</span><span class="n">students</span><span class="p">[</span><span class="s2">"course"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"BSc"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">70</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Students from Guntur or with marks below 65:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[(</span><span class="n">students</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Guntur"</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">65</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Students not in BSc:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="o">~</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"course"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"BSc"</span><span class="p">)])</span>
+
+<span class="c1"># Step 6: isin(), between() and a condition inside loc</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Students from Nellore or Ongole:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="n">students</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Ongole"</span><span class="p">])])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Marks between 70 and 85:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">85</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Names of BCom students (loc with a condition):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">students</span><span class="p">[</span><span class="s2">"course"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"BCom"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">])</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;, &quot;Kiran&quot;, &quot;Divya&quot;],
+                         &quot;course&quot;: [&quot;BSc&quot;, &quot;BCom&quot;, &quot;BSc&quot;, &quot;BA&quot;, &quot;BCom&quot;, &quot;BSc&quot;],
+                         &quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Kurnool&quot;,
+                                  &quot;Ongole&quot;, &quot;Nellore&quot;],
+                         &quot;marks&quot;: [78, 85, 62, 91, 70, 88]},
+                        index=[&quot;R01&quot;, &quot;R02&quot;, &quot;R03&quot;, &quot;R04&quot;, &quot;R05&quot;, &quot;R06&quot;])
+print(students)
+
+# Step 1: Select one column (Series) and several columns (DataFrame)
+print(&quot;\nOne column:&quot;)
+print(students[&quot;marks&quot;])
+print(&quot;\nTwo columns:&quot;)
+print(students[[&quot;name&quot;, &quot;marks&quot;]])
+
+# Step 2: Select rows and columns by label with loc
+print(&quot;\nRow R03:&quot;)
+print(students.loc[&quot;R03&quot;])
+print(&quot;\nRows R02 to R04, columns name and marks:&quot;)
+print(students.loc[&quot;R02&quot;:&quot;R04&quot;, [&quot;name&quot;, &quot;marks&quot;]])
+print(&quot;\nSingle value (R05, city):&quot;, students.loc[&quot;R05&quot;, &quot;city&quot;])
+
+# Step 3: Select rows and columns by position with iloc
+print(&quot;\nFirst row by position:&quot;)
+print(students.iloc[0])
+print(&quot;\nRows 1 to 3, columns 0 and 3:&quot;)
+print(students.iloc[1:4, [0, 3]])
+print(&quot;\nLast row, last column:&quot;, students.iloc[-1, -1])
+
+# Step 4: Filtering with one condition (Boolean indexing)
+mask = students[&quot;marks&quot;] &gt;= 80
+print(&quot;\nBoolean mask (marks &gt;= 80):&quot;)
+print(mask)
+print(&quot;\nStudents with marks &gt;= 80:&quot;)
+print(students[mask])
+
+# Step 5: Filtering with several conditions
+print(&quot;\nBSc students with marks above 70:&quot;)
+print(students[(students[&quot;course&quot;] == &quot;BSc&quot;) &amp; (students[&quot;marks&quot;] &gt; 70)])
+print(&quot;\nStudents from Guntur or with marks below 65:&quot;)
+print(students[(students[&quot;city&quot;] == &quot;Guntur&quot;) | (students[&quot;marks&quot;] &lt; 65)])
+print(&quot;\nStudents not in BSc:&quot;)
+print(students[~(students[&quot;course&quot;] == &quot;BSc&quot;)])
+
+# Step 6: isin(), between() and a condition inside loc
+print(&quot;\nStudents from Nellore or Ongole:&quot;)
+print(students[students[&quot;city&quot;].isin([&quot;Nellore&quot;, &quot;Ongole&quot;])])
+print(&quot;\nMarks between 70 and 85:&quot;)
+print(students[students[&quot;marks&quot;].between(70, 85)])
+print(&quot;\nNames of BCom students (loc with a condition):&quot;)
+print(students.loc[students[&quot;course&quot;] == &quot;BCom&quot;, &quot;name&quot;])</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab06.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>      name course     city  marks
+R01   Ravi    BSc   Guntur     78
+R02   Sita   BCom  Nellore     85
+R03  Arjun    BSc   Guntur     62
+R04  Meena     BA  Kurnool     91
+R05  Kiran   BCom   Ongole     70
+R06  Divya    BSc  Nellore     88
+
+One column:
+R01    78
+R02    85
+R03    62
+R04    91
+R05    70
+R06    88
+Name: marks, dtype: int64
+
+Two columns:
+      name  marks
+R01   Ravi     78
+R02   Sita     85
+R03  Arjun     62
+R04  Meena     91
+R05  Kiran     70
+R06  Divya     88
+
+Row R03:
+name       Arjun
+course       BSc
+city      Guntur
+marks         62
+Name: R03, dtype: object
+
+Rows R02 to R04, columns name and marks:
+      name  marks
+R02   Sita     85
+R03  Arjun     62
+R04  Meena     91
+
+Single value (R05, city): Ongole
+
+First row by position:
+name        Ravi
+course       BSc
+city      Guntur
+marks         78
+Name: R01, dtype: object
+
+Rows 1 to 3, columns 0 and 3:
+      name  marks
+R02   Sita     85
+R03  Arjun     62
+R04  Meena     91
+
+Last row, last column: 88
+
+Boolean mask (marks &gt;= 80):
+R01    False
+R02     True
+R03    False
+R04     True
+R05    False
+R06     True
+Name: marks, dtype: bool
+
+Students with marks &gt;= 80:
+      name course     city  marks
+R02   Sita   BCom  Nellore     85
+R04  Meena     BA  Kurnool     91
+R06  Divya    BSc  Nellore     88
+
+BSc students with marks above 70:
+      name course     city  marks
+R01   Ravi    BSc   Guntur     78
+R06  Divya    BSc  Nellore     88
+
+Students from Guntur or with marks below 65:
+      name course    city  marks
+R01   Ravi    BSc  Guntur     78
+R03  Arjun    BSc  Guntur     62
+
+Students not in BSc:
+      name course     city  marks
+R02   Sita   BCom  Nellore     85
+R04  Meena     BA  Kurnool     91
+R05  Kiran   BCom   Ongole     70
+
+Students from Nellore or Ongole:
+      name course     city  marks
+R02   Sita   BCom  Nellore     85
+R05  Kiran   BCom   Ongole     70
+R06  Divya    BSc  Nellore     88
+
+Marks between 70 and 85:
+      name course     city  marks
+R01   Ravi    BSc   Guntur     78
+R02   Sita   BCom  Nellore     85
+R05  Kiran   BCom   Ongole     70
+
+Names of BCom students (loc with a condition):
+R02     Sita
+R05    Kiran
+Name: name, dtype: str</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 selects one column with df[&#x27;marks&#x27;], which gives a Series, and several columns with a list inside the brackets, which gives a DataFrame.</li><li>Step 2 uses loc with labels. A label slice such as &#x27;R02&#x27;:&#x27;R04&#x27; includes the end label R04.</li><li>Step 3 uses iloc with positions counted from 0. A position slice such as 1:4 excludes the end position, so iloc[1:4] gives the same three rows as loc[&#x27;R02&#x27;:&#x27;R04&#x27;].</li><li>Step 4 builds a Boolean mask (True where marks ≥ 80) and puts it inside the brackets to keep only the True rows.</li><li>Step 5 joins conditions with &amp; (and), | (or) and ~ (not). Every condition is written inside its own round brackets.</li><li>Step 6 uses isin() for a list of allowed values and between() for a range (both ends included). A condition inside loc selects rows and a column at the same time.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;, &quot;Kiran&quot;, &quot;Divya&quot;],
+                         &quot;course&quot;: [&quot;BSc&quot;, &quot;BCom&quot;, &quot;BSc&quot;, &quot;BA&quot;, &quot;BCom&quot;, &quot;BSc&quot;],
+                         &quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Kurnool&quot;,
+                                  &quot;Ongole&quot;, &quot;Nellore&quot;],
+                         &quot;marks&quot;: [78, 85, 62, 91, 70, 88]},
+                        index=[&quot;R01&quot;, &quot;R02&quot;, &quot;R03&quot;, &quot;R04&quot;, &quot;R05&quot;, &quot;R06&quot;])
+print(students)
+
+# Step 1: Select one column (Series) and several columns (DataFrame)
+print(&quot;\nOne column:&quot;)
+print(students[&quot;marks&quot;])
+print(&quot;\nTwo columns:&quot;)
+print(students[[&quot;name&quot;, &quot;marks&quot;]])
+
+# Step 2: Select rows and columns by label with loc
+print(&quot;\nRow R03:&quot;)
+print(students.loc[&quot;R03&quot;])
+print(&quot;\nRows R02 to R04, columns name and marks:&quot;)
+print(students.loc[&quot;R02&quot;:&quot;R04&quot;, [&quot;name&quot;, &quot;marks&quot;]])
+print(&quot;\nSingle value (R05, city):&quot;, students.loc[&quot;R05&quot;, &quot;city&quot;])
+
+# Step 3: Select rows and columns by position with iloc
+print(&quot;\nFirst row by position:&quot;)
+print(students.iloc[0])
+print(&quot;\nRows 1 to 3, columns 0 and 3:&quot;)
+print(students.iloc[1:4, [0, 3]])
+print(&quot;\nLast row, last column:&quot;, students.iloc[-1, -1])
+
+# Step 4: Filtering with one condition (Boolean indexing)
+mask = students[&quot;marks&quot;] &gt;= 80
+print(&quot;\nBoolean mask (marks &gt;= 80):&quot;)
+print(mask)
+print(&quot;\nStudents with marks &gt;= 80:&quot;)
+print(students[mask])
+
+# Step 5: Filtering with several conditions
+print(&quot;\nBSc students with marks above 70:&quot;)
+print(students[(students[&quot;course&quot;] == &quot;BSc&quot;) &amp; (students[&quot;marks&quot;] &gt; 70)])
+print(&quot;\nStudents from Guntur or with marks below 65:&quot;)
+print(students[(students[&quot;city&quot;] == &quot;Guntur&quot;) | (students[&quot;marks&quot;] &lt; 65)])
+print(&quot;\nStudents not in BSc:&quot;)
+print(students[~(students[&quot;course&quot;] == &quot;BSc&quot;)])
+
+# Step 6: isin(), between() and a condition inside loc
+print(&quot;\nStudents from Nellore or Ongole:&quot;)
+print(students[students[&quot;city&quot;].isin([&quot;Nellore&quot;, &quot;Ongole&quot;])])
+print(&quot;\nMarks between 70 and 85:&quot;)
+print(students[students[&quot;marks&quot;].between(70, 85)])
+print(&quot;\nNames of BCom students (loc with a condition):&quot;)
+print(students.loc[students[&quot;course&quot;] == &quot;BCom&quot;, &quot;name&quot;])</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical06</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab06.py</code> with <b>Download</b> and run <code>py -3.15 lab06.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What is the difference between loc and iloc?</summary><p>loc selects by labels; iloc selects by integer positions.</p></details><details class="qa"><summary>Q2. Does students.loc[&#x27;R02&#x27;:&#x27;R04&#x27;] include R04?</summary><p>Yes. Label slices with loc include the end label, unlike position slices.</p></details><details class="qa"><summary>Q3. Why are brackets needed around each condition?</summary><p>&amp; and | have higher precedence than comparison operators, so without brackets the expression is evaluated wrongly.</p></details><details class="qa"><summary>Q4. What does between(70, 85) return?</summary><p>A Boolean Series that is True for values from 70 to 85, both ends included.</p></details><details class="qa"><summary>Q5. What is a Boolean mask?</summary><p>A Series of True/False values used to select the rows where the value is True.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab05.html"><small>&larr; Previous</small>Practical 5</a><a class="pn next" href="lab07.html"><small>Next &rarr;</small>Practical 7</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

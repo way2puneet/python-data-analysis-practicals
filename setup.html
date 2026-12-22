@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Programs and lab practicals of Python for Data Analysis and Visualization with code, output and an in-browser Run button.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="on">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; Setup</p>
+<h1>Setting up your computer</h1>
+<p class="lead">The programs were run with Python 3.15 (64-bit) on Windows, in Jupyter Notebook 7.7.0, with the library versions given below. Installing the same versions gives the same output as on this website.</p>
+<section><h2>1. Install Python 3.15</h2>
+<ol><li>Open <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a> and click <b>Download Python install manager</b>. Open the downloaded file and click <b>Install Python</b>.</li>
+<li>Open Command Prompt and type the command below. Answer <b>Y</b> if it asks about long paths or PATH.</li></ol>
+<pre class="cmd">py install 3.15
+py -3.15 --version</pre></section>
+<section><h2>2. Install Jupyter Notebook and the libraries</h2>
+<p>Type this single command in Command Prompt (it needs an internet connection and takes a few minutes):</p>
+<pre class="cmd">py -3.15 -m pip install notebook==7.7.0 numpy==2.5.5 pandas==3.1.2 openpyxl==3.1.5 matplotlib==3.11.2 seaborn==0.13.2 plotly==7.2.0</pre>
+<table class="tbl"><thead><tr><th>Library</th><th>Version</th><th>Used in</th></tr></thead><tbody>
+<tr><td>Jupyter Notebook</td><td>7.7.0</td><td>All chapters (one program in one cell)</td></tr>
+<tr><td>NumPy</td><td>2.5.5</td><td>Chapters 1&ndash;3 and later</td></tr>
+<tr><td>pandas</td><td>3.1.2</td><td>Chapters 4&ndash;10, 12</td></tr>
+<tr><td>openpyxl</td><td>3.1.5</td><td>Chapter 6 (Excel files), Practical 9</td></tr>
+<tr><td>Matplotlib</td><td>3.11.2</td><td>Chapters 11&ndash;12, Practical 18</td></tr>
+<tr><td>Seaborn</td><td>0.13.2</td><td>Chapter 12</td></tr>
+<tr><td>Plotly</td><td>7.2.0</td><td>Chapter 12 (interactive charts)</td></tr>
+</tbody></table></section>
+<section><h2>3. Make a working folder and start Jupyter</h2>
+<pre class="cmd">mkdir Documents\DataAnalysis
+cd Documents\DataAnalysis
+py -3.15 -m notebook</pre>
+<p>Jupyter opens in the browser. Click <b>File &rsaquo; New &rsaquo; Notebook</b>, choose the <b>Python 3</b> kernel, paste a program into the cell and press <b>Shift + Enter</b>. Keep one notebook per chapter and run the programs in order: some programs use a table created by an earlier program, and the Chapter 6 programs read files written by earlier programs. Every such page shows a <b>Run order</b> note.</p></section>
+<section><h2>4. Running a program as a .py file (optional)</h2>
+<p>Click <b>Download</b> on a program page, save the file in the working folder and run it from Command Prompt:</p>
+<pre class="cmd">py -3.15 c04p05.py</pre>
+<p>In a .py file, a chart opens in its own window when <code>plt.show()</code> is reached. A program that uses a table of an earlier program must be run in a notebook after that program, or the earlier code must be pasted at its top.</p></section>
+<section><h2>Troubleshooting</h2>
+<table class="tbl"><thead><tr><th>Message or problem</th><th>Cause and remedy</th></tr></thead><tbody>
+<tr><td>ModuleNotFoundError: No module named 'pandas'</td><td>The library was installed into a different Python. Repeat the pip command with <code>py -3.15 -m pip</code> and restart the kernel (Kernel &rsaquo; Restart).</td></tr>
+<tr><td>NameError: name 'students' is not defined</td><td>The program uses a table created by an earlier program. Run that program (named in the Run order note) first in the same notebook.</td></tr>
+<tr><td>FileNotFoundError</td><td>The file is not in the notebook folder. Run the program that creates it first, or check the folder with <code>import os; print(os.getcwd())</code>.</td></tr>
+<tr><td>ImportError: Missing optional dependency 'openpyxl'</td><td>Install it with <code>py -3.15 -m pip install openpyxl==3.1.5</code>.</td></tr>
+<tr><td>PermissionError when writing an .xlsx file</td><td>The workbook is open in Excel. Close it and run the cell again.</td></tr>
+<tr><td>Chart does not appear</td><td>End the cell with <code>plt.show()</code>. In a .py file, close one chart window to see the next.</td></tr>
+<tr><td>Plotly chart is blank</td><td>Plotly charts need an internet connection the first time, and work best in Chrome or Edge. Restart the kernel and run the cell again.</td></tr>
+<tr><td>IndentationError / SyntaxError</td><td>Check the colons, brackets and quotation marks, and indent the lines of a block with 4 spaces.</td></tr>
+</tbody></table></section>
+<section><h2>About the Run button</h2>
+<p>The <b>Run</b> button uses Pyodide, a version of Python that runs inside the browser. It loads Python 3.14 with NumPy 2.4, pandas 3.0 and Matplotlib 3.10, and installs Seaborn, Plotly and openpyxl when a program needs them. A few numbers or messages may therefore look slightly different from the output recorded with the versions above. Files written by a program are kept only until the page is closed. The Run button needs a modern browser (Chrome, Edge, Firefox or Safari) and an internet connection.</p></section>
+
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

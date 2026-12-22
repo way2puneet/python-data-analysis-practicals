@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 1.5: Create Arrays from a List and a List of Lists | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 1.5 of Python for Data Analysis and Visualization: Program to Create Arrays from a List and a List of Lists">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch01.html">Chapter 1</a> &rsaquo; Program 1.5</p>
+<p class="kicker">Chapter 1 &middot; NumPy Arrays &middot; Program 5 of 10</p>
+<h1><span class="num">Program 1.5</span> Create Arrays from a List and a List of Lists</h1>
+<p class="sec">Section 1.6.1 Creating Arrays from Lists</p>
+<section><h2>About this program</h2><p>The function np.array() is the NumPy function that takes a Python list, or a list of lists, and returns a new ndarray containing the same values. A simple list gives a 1-D array, and a list of lists gives a 2-D array in which each inner list becomes one row. Program 1.5 creates both kinds of array.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c01p05.py">
+ <div class="codehead"><span class="fname">c01p05.py <small>16 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c01p05.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Prices of four items in rupees</span>
+<span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">250</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">499</span><span class="p">]</span>
+<span class="n">price_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">prices</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">price_array</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">price_array</span><span class="p">))</span>
+<span class="c1"># Rainfall (mm) in two cities on three days</span>
+<span class="n">rainfall</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">12.5</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mf">8.2</span><span class="p">],</span>
+            <span class="p">[</span><span class="mf">20.1</span><span class="p">,</span> <span class="mf">15.4</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]]</span>
+<span class="n">rain_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">rainfall</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rain_array</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rain_array</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="c1"># Whole numbers and a decimal number in one list</span>
+<span class="n">mixed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">30.5</span><span class="p">,</span> <span class="mi">40</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mixed</span><span class="p">,</span> <span class="n">mixed</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+# Prices of four items in rupees
+prices = [250, 120, 75, 499]
+price_array = np.array(prices)
+print(price_array)
+print(type(price_array))
+# Rainfall (mm) in two cities on three days
+rainfall = [[12.5, 30.0, 8.2],
+            [20.1, 15.4, 0.0]]
+rain_array = np.array(rainfall)
+print(rain_array)
+print(rain_array.shape)
+# Whole numbers and a decimal number in one list
+mixed = np.array([10, 20, 30.5, 40])
+print(mixed, mixed.dtype)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c01p05.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>[250 120  75 499]
+&lt;class &#x27;numpy.ndarray&#x27;&gt;
+[[12.5 30.   8.2]
+ [20.1 15.4  0. ]]
+(2, 3)
+[10.  20.  30.5 40. ] float64</pre></details></section>
+<section><h2>How the program works</h2><p>The outputs &lt;class &#x27;numpy.ndarray&#x27;&gt; and (2, 3) confirm that the lists have become arrays and that the second one has 2 rows and 3 columns. The values 30.0 and 0.0 are printed as 30. and 0., because NumPy drops the zeros after the decimal point. In the last array, 10, 20 and 40 are stored as decimal numbers along with 30.5.</p><p>The inner lists of a list of lists must all have the same length, because every row of a 2-D array must have the same number of columns. If one inner list is shorter, as in [[78, 85, 62], [90, 71]], NumPy cannot form a rectangular table and raises a ValueError stating that the requested array has an inhomogeneous shape.</p><p>All elements of an array must also have one data type. When a list contains both integers and decimal numbers, NumPy converts every element to the floating-point type, because a floating-point number can represent a whole number, but an integer cannot hold a decimal part. This automatic conversion of all elements to a type that can represent every value is called upcasting, and it is seen in the last line of the output of Program 1.5.</p><p>Upcasting follows the same idea when a list mixes numbers and text: in np.array([10, &quot;Guntur&quot;]), the number 10 is converted to the string &#x27;10&#x27;, so that both elements become strings. Arrays from lists suit data that is already available, but many arrays are needed before their values are known, and NumPy provides functions for them.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+# Prices of four items in rupees
+prices = [250, 120, 75, 499]
+price_array = np.array(prices)
+print(price_array)
+print(type(price_array))
+# Rainfall (mm) in two cities on three days
+rainfall = [[12.5, 30.0, 8.2],
+            [20.1, 15.4, 0.0]]
+rain_array = np.array(rainfall)
+print(rain_array)
+print(rain_array.shape)
+# Whole numbers and a decimal number in one list
+mixed = np.array([10, 20, 30.5, 40])
+print(mixed, mixed.dtype)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c01p04.html"><small>&larr; Previous</small>Program 1.4</a><a class="pn next" href="c01p06.html"><small>Next &rarr;</small>Program 1.6</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

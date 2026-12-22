@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 7.2: Drop Rows and Columns Containing Missing Values | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 7.2 of Python for Data Analysis and Visualization: Program to Drop Rows and Columns Containing Missing Values">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch07.html">Chapter 7</a> &rsaquo; Program 7.2</p>
+<p class="kicker">Chapter 7 &middot; Data Cleaning &middot; Program 2 of 13</p>
+<h1><span class="num">Program 7.2</span> Drop Rows and Columns Containing Missing Values</h1>
+<p class="sec">Section 7.3.1 Dropping Missing Values</p>
+<section><h2>About this program</h2><p>Program 7.2 applies dropna() to the patient records, first along the rows and then along the columns, and finally to the Series of sugar levels.</p></section>
+<div class="note"><b>Run order:</b> this program uses the data created by <a href="c07p01.html">Program 7.1</a>. In Jupyter Notebook, run Program 7.1 first in the same notebook. The Run button on this page does that for you automatically.</div>
+<section><h2>Program</h2><div class="code" data-file="c07p02.py">
+ <div class="codehead"><span class="fname">c07p02.py <small>6 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c07p02.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="c1"># patients is the DataFrame created in Program 7.1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="o">.</span><span class="n">dropna</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="p">[</span><span class="s2">"sugar"</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">())</span>
+</code></pre>
+ <textarea class="src" hidden># patients is the DataFrame created in Program 7.1
+print(patients.dropna())
+print()
+print(patients.dropna(axis=1))
+print()
+print(patients[&quot;sugar&quot;].dropna())</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c07p02.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>      gender   age    city  sugar
+Ravi       M  45.0  Guntur  110.0
+Divya      F  28.0  Guntur   98.0
+Mohan      M  60.0  Guntur  130.0
+
+      gender
+Ravi       M
+Sita       F
+Arun       M
+Divya      F
+Kiran      M
+Mohan      M
+
+Ravi     110.0
+Sita     145.0
+Divya     98.0
+Mohan    130.0
+Name: sugar, dtype: float64</pre></details></section>
+<section><h2>How the program works</h2><p>The rows of Sita, Arun and Kiran each contain at least one NaN, so dropna() removes them and keeps only Ravi, Divya and Mohan. With axis=1, every column that contains a NaN is removed, and only gender, which has no missing value, remains with all six patients.</p><p>Program 7.2 shows the main limitation of dropping: one missing value in a row is enough to lose the whole row, and three of the six patients are lost although most of their information was available. The arguments how, thresh and subset make dropna() more selective:</p><p>how=&quot;any&quot;: Drops a row (or column) that contains at least one missing value. This is the default.</p><p>how=&quot;all&quot;: Drops a row (or column) only when all its values are missing.</p><p>thresh=n: Keeps only the rows (or columns) that have at least n values that are not missing.</p><p>subset=[...]: Looks for missing values only in the listed columns when rows are dropped.</p><p>The arguments how and thresh cannot be given in the same call; pandas raises a TypeError if both are set. <a href="c07p03.html">Program 7.3</a> uses the laboratory test results of five patients, with the age, sugar level, blood pressure (bp) and a remark for each patient, in which the row of Kiran and the column remark are completely empty.</p></section>
+<section class="runner" id="run" data-deps="[&quot;import numpy as np\nimport pandas as pd\n\npatients = pd.DataFrame({\&quot;gender\&quot;: [\&quot;M\&quot;, \&quot;F\&quot;, \&quot;M\&quot;, \&quot;F\&quot;, \&quot;M\&quot;, \&quot;M\&quot;],\n                         \&quot;age\&quot;: [45, 32, np.nan, 28, 50, 60],\n                         \&quot;city\&quot;: [\&quot;Guntur\&quot;, None, \&quot;Tenali\&quot;, \&quot;Guntur\&quot;,\n                                  \&quot;Bapatla\&quot;, \&quot;Guntur\&quot;],\n                         \&quot;sugar\&quot;: [110, 145, np.nan, 98, np.nan, 130]},\n                        index=[\&quot;Ravi\&quot;, \&quot;Sita\&quot;, \&quot;Arun\&quot;, \&quot;Divya\&quot;,\n                               \&quot;Kiran\&quot;, \&quot;Mohan\&quot;])\n\nprint(patients)\nprint()\nprint(patients[\&quot;sugar\&quot;].isna())\nprint()\nprint(patients.isna().sum())\nprint(\&quot;Total missing values:\&quot;, patients.isna().sum().sum())\nprint()\nprint((patients.isna().mean() * 100).round(2))&quot;]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code"># patients is the DataFrame created in Program 7.1
+print(patients.dropna())
+print()
+print(patients.dropna(axis=1))
+print()
+print(patients[&quot;sugar&quot;].dropna())</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Run <a href="c07p01.html">Program 7.1</a> in an earlier cell of the same notebook first.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol></section>
+<nav class="prevnext"><a class="pn prev" href="c07p01.html"><small>&larr; Previous</small>Program 7.1</a><a class="pn next" href="c07p03.html"><small>Next &rarr;</small>Program 7.3</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

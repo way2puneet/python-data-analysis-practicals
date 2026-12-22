@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 3.4: Apply Binary Universal Functions | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 3.4 of Python for Data Analysis and Visualization: Program to Apply Binary Universal Functions">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch03.html">Chapter 3</a> &rsaquo; Program 3.4</p>
+<p class="kicker">Chapter 3 &middot; NumPy Functions and Random Numbers &middot; Program 4 of 12</p>
+<h1><span class="num">Program 3.4</span> Apply Binary Universal Functions</h1>
+<p class="sec">Section 3.2.2 Functions on Two Arrays &middot; 2. Multiplication and Division</p>
+<section><h2>About this program</h2><p>The function np.multiply() multiplies each pair of corresponding elements. The second input may be a single number, such as a tax rate.</p><p>Division has three related forms. The function np.divide() performs true division and always returns decimal numbers, np.floor_divide() returns the quotient rounded down to a whole number, and np.mod() returns the remainder left after such a division. Program 3.4 applies these functions to the sales of two months and to the delays of four trains.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c03p04.py">
+ <div class="codehead"><span class="fname">c03p04.py <small>13 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c03p04.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Sales (in rupees) of four stores in January and February</span>
+<span class="n">jan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">52000</span><span class="p">,</span> <span class="mi">61000</span><span class="p">,</span> <span class="mi">47500</span><span class="p">,</span> <span class="mi">58000</span><span class="p">])</span>
+<span class="n">feb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">55500</span><span class="p">,</span> <span class="mi">59000</span><span class="p">,</span> <span class="mi">50000</span><span class="p">,</span> <span class="mi">63500</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total with np.add():  "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">jan</span><span class="p">,</span> <span class="n">feb</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total with + operator:"</span><span class="p">,</span> <span class="n">jan</span> <span class="o">+</span> <span class="n">feb</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Change in sales:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">subtract</span><span class="p">(</span><span class="n">feb</span><span class="p">,</span> <span class="n">jan</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average of two months:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">jan</span> <span class="o">+</span> <span class="n">feb</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="c1"># Delay of four trains in minutes</span>
+<span class="n">minutes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">135</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">375</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Delay in hours:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">floor_divide</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Remaining minutes:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mod</span><span class="p">(</span><span class="n">minutes</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+# Sales (in rupees) of four stores in January and February
+jan = np.array([52000, 61000, 47500, 58000])
+feb = np.array([55500, 59000, 50000, 63500])
+print(&quot;Total with np.add():  &quot;, np.add(jan, feb))
+print(&quot;Total with + operator:&quot;, jan + feb)
+print(&quot;Change in sales:&quot;, np.subtract(feb, jan))
+print(&quot;Average of two months:&quot;, np.divide(jan + feb, 2))
+# Delay of four trains in minutes
+minutes = np.array([135, 250, 90, 375])
+print(&quot;Delay in hours:&quot;, np.floor_divide(minutes, 60))
+print(&quot;Remaining minutes:&quot;, np.mod(minutes, 60))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c03p04.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Total with np.add():   [107500 120000  97500 121500]
+Total with + operator: [107500 120000  97500 121500]
+Change in sales: [ 3500 -2000  2500  5500]
+Average of two months: [53750. 60000. 48750. 60750.]
+Delay in hours: [2 4 1 6]
+Remaining minutes: [15 10 30 15]</pre></details></section>
+<section><h2>How the program works</h2><p>The call np.add(jan, feb) and the + operator print exactly the same totals. In np.subtract(feb, jan), the order of the arguments matters, and -2000 shows that the second store sold ₹2,000 less in February. The function np.divide() returns decimal numbers, whereas np.floor_divide() and np.mod() split 135 minutes into 2 hours and 15 minutes.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+# Sales (in rupees) of four stores in January and February
+jan = np.array([52000, 61000, 47500, 58000])
+feb = np.array([55500, 59000, 50000, 63500])
+print(&quot;Total with np.add():  &quot;, np.add(jan, feb))
+print(&quot;Total with + operator:&quot;, jan + feb)
+print(&quot;Change in sales:&quot;, np.subtract(feb, jan))
+print(&quot;Average of two months:&quot;, np.divide(jan + feb, 2))
+# Delay of four trains in minutes
+minutes = np.array([135, 250, 90, 375])
+print(&quot;Delay in hours:&quot;, np.floor_divide(minutes, 60))
+print(&quot;Remaining minutes:&quot;, np.mod(minutes, 60))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c03p03.html"><small>&larr; Previous</small>Program 3.3</a><a class="pn next" href="c03p05.html"><small>Next &rarr;</small>Program 3.5</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

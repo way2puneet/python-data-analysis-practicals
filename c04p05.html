@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.5: Create a DataFrame from a Dictionary of Lists | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 4.5 of Python for Data Analysis and Visualization: Program to Create a DataFrame from a Dictionary of Lists">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch04.html">Chapter 4</a> &rsaquo; Program 4.5</p>
+<p class="kicker">Chapter 4 &middot; Pandas Data Structures and Selection &middot; Program 5 of 17</p>
+<h1><span class="num">Program 4.5</span> Create a DataFrame from a Dictionary of Lists</h1>
+<p class="sec">Section 4.4.1 Creating a DataFrame &middot; 1. From a Dictionary of Lists</p>
+<section><h2>About this program</h2><p>In a dictionary of lists, every key is a column name and every value is a list holding the entries of that column. When such a dictionary is passed to pd.DataFrame(), the keys become the column labels, each list becomes one column, and pandas attaches the default index 0, 1, 2 and so on. All the lists must have the same length. Program 4.5 creates a DataFrame of four student records in this way.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c04p05.py">
+ <div class="codehead"><span class="fname">c04p05.py <small>9 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c04p05.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"roll"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"R01"</span><span class="p">,</span> <span class="s2">"R02"</span><span class="p">,</span> <span class="s2">"R03"</span><span class="p">,</span> <span class="s2">"R04"</span><span class="p">],</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">],</span>
+        <span class="s2">"degree"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BCom"</span><span class="p">,</span> <span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BA"</span><span class="p">],</span>
+        <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">91</span><span class="p">]}</span>
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+data = {&quot;roll&quot;: [&quot;R01&quot;, &quot;R02&quot;, &quot;R03&quot;, &quot;R04&quot;],
+        &quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;],
+        &quot;degree&quot;: [&quot;BSc&quot;, &quot;BCom&quot;, &quot;BSc&quot;, &quot;BA&quot;],
+        &quot;marks&quot;: [78, 85, 62, 91]}
+students = pd.DataFrame(data)
+print(students)
+print(type(students[&quot;marks&quot;]))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c04p05.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>  roll   name degree  marks
+0  R01   Ravi    BSc     78
+1  R02   Sita   BCom     85
+2  R03  Arjun    BSc     62
+3  R04  Meena     BA     91
+&lt;class &#x27;pandas.Series&#x27;&gt;</pre></details></section>
+<section><h2>How the program works</h2><p>Each list fills one column from top to bottom, and the default row labels 0 to 3 are printed on the left. Finally, the type printed for students[&quot;marks&quot;] shows that one column, taken by itself, is a pandas.Series.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+data = {&quot;roll&quot;: [&quot;R01&quot;, &quot;R02&quot;, &quot;R03&quot;, &quot;R04&quot;],
+        &quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;],
+        &quot;degree&quot;: [&quot;BSc&quot;, &quot;BCom&quot;, &quot;BSc&quot;, &quot;BA&quot;],
+        &quot;marks&quot;: [78, 85, 62, 91]}
+students = pd.DataFrame(data)
+print(students)
+print(type(students[&quot;marks&quot;]))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c04p04.html"><small>&larr; Previous</small>Program 4.4</a><a class="pn next" href="c04p06.html"><small>Next &rarr;</small>Program 4.6</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

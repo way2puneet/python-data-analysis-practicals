@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 7: Conduct Arithmetic Operations and Data Alignment in DataFrames | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 7: Conduct Arithmetic Operations and Data Alignment in DataFrames">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 7</p>
+<p class="kicker lab">Lab Practical 7 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 7</span> Conduct Arithmetic Operations and Data Alignment in DataFrames</h1>
+<p class="sec">Chapter 5: Pandas Data Operations &middot; Based on Programs <a href="c05p01.html">5.1</a>, <a href="c05p02.html">5.2</a>, <a href="c05p03.html">5.3</a>, <a href="c05p04.html">5.4</a></p>
+<section><h2>Aim</h2><p>To perform arithmetic between Series, between DataFrames and between a DataFrame and a Series, and to observe how pandas aligns labels and fills unmatched labels.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab07.py">
+ <div class="codehead"><span class="fname">lab07.py <small>51 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab07.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># Step 1: Arithmetic between two Series with different labels</span>
+<span class="n">vja</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">52</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">57</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">,</span> <span class="s2">"Apr"</span><span class="p">])</span>
+<span class="n">gnt</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">39</span><span class="p">,</span> <span class="mi">44</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">46</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Mar"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Apr"</span><span class="p">,</span> <span class="s2">"May"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Vijayawada:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vja</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Guntur:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gnt</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">vja + gnt (labels are aligned, unmatched labels give NaN):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vja</span> <span class="o">+</span> <span class="n">gnt</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">vja.add(gnt, fill_value=0):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vja</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">gnt</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># Step 2: Arithmetic between two DataFrames</span>
+<span class="n">q1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"rice"</span><span class="p">:</span> <span class="p">[</span><span class="mi">120</span><span class="p">,</span> <span class="mi">95</span><span class="p">],</span> <span class="s2">"dal"</span><span class="p">:</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">35</span><span class="p">]},</span>
+                  <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">])</span>
+<span class="n">q2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"rice"</span><span class="p">:</span> <span class="p">[</span><span class="mi">110</span><span class="p">,</span> <span class="mi">105</span><span class="p">,</span> <span class="mi">90</span><span class="p">],</span> <span class="s2">"oil"</span><span class="p">:</span> <span class="p">[</span><span class="mi">25</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">]},</span>
+                  <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Quarter 1:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">q1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Quarter 2:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">q2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">q1 + q2:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">q1</span> <span class="o">+</span> <span class="n">q2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">q1.add(q2, fill_value=0):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">q1</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">q2</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">q2 - q1 with sub():"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">q2</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># Step 3: Arithmetic between a DataFrame and a Series (broadcasting)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"Maths"</span><span class="p">:</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">55</span><span class="p">],</span> <span class="s2">"Physics"</span><span class="p">:</span> <span class="p">[</span><span class="mi">85</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">67</span><span class="p">],</span>
+                      <span class="s2">"English"</span><span class="p">:</span> <span class="p">[</span><span class="mi">62</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">73</span><span class="p">]},</span>
+                     <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Marks:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+<span class="n">grace</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"Maths"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"Physics"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"English"</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Marks + grace for each subject (Series matched to columns):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span> <span class="o">+</span> <span class="n">grace</span><span class="p">)</span>
+<span class="n">first_row</span> <span class="o">=</span> <span class="n">marks</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Difference from Ravi's marks:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span> <span class="o">-</span> <span class="n">first_row</span><span class="p">)</span>
+<span class="n">bonus</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s2">"Ravi"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">:</span> <span class="mi">4</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Bonus for each student added along the rows (axis=0):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">bonus</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># Step 4: Operations with a scalar and other methods</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Percentage of 100:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">marks.mul(2) for a test out of 200:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="o">.</span><span class="n">mul</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+# Step 1: Arithmetic between two Series with different labels
+vja = pd.Series([52, 48, 61, 57], index=[&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;])
+gnt = pd.Series([39, 44, 42, 46], index=[&quot;Mar&quot;, &quot;Feb&quot;, &quot;Apr&quot;, &quot;May&quot;])
+print(&quot;Vijayawada:&quot;)
+print(vja)
+print(&quot;\nGuntur:&quot;)
+print(gnt)
+print(&quot;\nvja + gnt (labels are aligned, unmatched labels give NaN):&quot;)
+print(vja + gnt)
+print(&quot;\nvja.add(gnt, fill_value=0):&quot;)
+print(vja.add(gnt, fill_value=0))
+
+# Step 2: Arithmetic between two DataFrames
+q1 = pd.DataFrame({&quot;rice&quot;: [120, 95], &quot;dal&quot;: [40, 35]},
+                  index=[&quot;Vijayawada&quot;, &quot;Guntur&quot;])
+q2 = pd.DataFrame({&quot;rice&quot;: [110, 105, 90], &quot;oil&quot;: [25, 30, 20]},
+                  index=[&quot;Vijayawada&quot;, &quot;Guntur&quot;, &quot;Nellore&quot;])
+print(&quot;\nQuarter 1:&quot;)
+print(q1)
+print(&quot;\nQuarter 2:&quot;)
+print(q2)
+print(&quot;\nq1 + q2:&quot;)
+print(q1 + q2)
+print(&quot;\nq1.add(q2, fill_value=0):&quot;)
+print(q1.add(q2, fill_value=0))
+print(&quot;\nq2 - q1 with sub():&quot;)
+print(q2.sub(q1, fill_value=0))
+
+# Step 3: Arithmetic between a DataFrame and a Series (broadcasting)
+marks = pd.DataFrame({&quot;Maths&quot;: [78, 91, 55], &quot;Physics&quot;: [85, 70, 67],
+                      &quot;English&quot;: [62, 88, 73]},
+                     index=[&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;])
+print(&quot;\nMarks:&quot;)
+print(marks)
+grace = pd.Series({&quot;Maths&quot;: 5, &quot;Physics&quot;: 3, &quot;English&quot;: 0})
+print(&quot;\nMarks + grace for each subject (Series matched to columns):&quot;)
+print(marks + grace)
+first_row = marks.iloc[0]
+print(&quot;\nDifference from Ravi&#x27;s marks:&quot;)
+print(marks - first_row)
+bonus = pd.Series({&quot;Ravi&quot;: 2, &quot;Sita&quot;: 0, &quot;Arjun&quot;: 4})
+print(&quot;\nBonus for each student added along the rows (axis=0):&quot;)
+print(marks.add(bonus, axis=0))
+
+# Step 4: Operations with a scalar and other methods
+print(&quot;\nPercentage of 100:&quot;)
+print(marks / 100)
+print(&quot;\nmarks.mul(2) for a test out of 200:&quot;)
+print(marks.mul(2))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab07.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Vijayawada:
+Jan    52
+Feb    48
+Mar    61
+Apr    57
+dtype: int64
+
+Guntur:
+Mar    39
+Feb    44
+Apr    42
+May    46
+dtype: int64
+
+vja + gnt (labels are aligned, unmatched labels give NaN):
+Apr     99.0
+Feb     92.0
+Jan      NaN
+Mar    100.0
+May      NaN
+dtype: float64
+
+vja.add(gnt, fill_value=0):
+Apr     99.0
+Feb     92.0
+Jan     52.0
+Mar    100.0
+May     46.0
+dtype: float64
+
+Quarter 1:
+            rice  dal
+Vijayawada   120   40
+Guntur        95   35
+
+Quarter 2:
+            rice  oil
+Vijayawada   110   25
+Guntur       105   30
+Nellore       90   20
+
+q1 + q2:
+            dal  oil   rice
+Guntur      NaN  NaN  200.0
+Nellore     NaN  NaN    NaN
+Vijayawada  NaN  NaN  230.0
+
+q1.add(q2, fill_value=0):
+             dal   oil   rice
+Guntur      35.0  30.0  200.0
+Nellore      NaN  20.0   90.0
+Vijayawada  40.0  25.0  230.0
+
+q2 - q1 with sub():
+             dal   oil  rice
+Guntur     -35.0  30.0  10.0
+Nellore      NaN  20.0  90.0
+Vijayawada -40.0  25.0 -10.0
+
+Marks:
+       Maths  Physics  English
+Ravi      78       85       62
+Sita      91       70       88
+Arjun     55       67       73
+
+Marks + grace for each subject (Series matched to columns):
+       Maths  Physics  English
+Ravi      83       88       62
+Sita      96       73       88
+Arjun     60       70       73
+
+Difference from Ravi&#x27;s marks:
+       Maths  Physics  English
+Ravi       0        0        0
+Sita      13      -15       26
+Arjun    -23      -18       11
+
+Bonus for each student added along the rows (axis=0):
+       Maths  Physics  English
+Ravi      80       87       64
+Sita      91       70       88
+Arjun     59       71       77
+
+Percentage of 100:
+       Maths  Physics  English
+Ravi    0.78     0.85     0.62
+Sita    0.91     0.70     0.88
+Arjun   0.55     0.67     0.73
+
+marks.mul(2) for a test out of 200:
+       Maths  Physics  English
+Ravi     156      170      124
+Sita     182      140      176
+Arjun    110      134      146</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 adds two Series whose labels are in different orders. pandas matches the values by label, not by position: Mar of Vijayawada (61) is added to Mar of Guntur (39) to give 100. Jan and May are present in only one Series, so their result is NaN, and the result has the union of both indexes, sorted.</li><li>fill_value=0 in add() treats a missing label as 0, so Jan keeps 52 and May keeps 46 instead of becoming NaN.</li><li>Step 2 aligns both rows and columns of two DataFrames. Only the cells present in both (rice for Vijayawada and Guntur) give numbers with +. With add(fill_value=0) a value present in only one table is kept, but Nellore/dal is NaN because it is missing from both.</li><li>Step 3 adds a Series to a DataFrame. The labels of the Series are matched with the column names, so each subject gets its own grace marks. Subtracting the first row gives each student&#x27;s difference from Ravi. To match a Series with the row labels, the method add(..., axis=0) is used.</li><li>Step 4 shows that an operation with a single number is applied to every cell.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+# Step 1: Arithmetic between two Series with different labels
+vja = pd.Series([52, 48, 61, 57], index=[&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;])
+gnt = pd.Series([39, 44, 42, 46], index=[&quot;Mar&quot;, &quot;Feb&quot;, &quot;Apr&quot;, &quot;May&quot;])
+print(&quot;Vijayawada:&quot;)
+print(vja)
+print(&quot;\nGuntur:&quot;)
+print(gnt)
+print(&quot;\nvja + gnt (labels are aligned, unmatched labels give NaN):&quot;)
+print(vja + gnt)
+print(&quot;\nvja.add(gnt, fill_value=0):&quot;)
+print(vja.add(gnt, fill_value=0))
+
+# Step 2: Arithmetic between two DataFrames
+q1 = pd.DataFrame({&quot;rice&quot;: [120, 95], &quot;dal&quot;: [40, 35]},
+                  index=[&quot;Vijayawada&quot;, &quot;Guntur&quot;])
+q2 = pd.DataFrame({&quot;rice&quot;: [110, 105, 90], &quot;oil&quot;: [25, 30, 20]},
+                  index=[&quot;Vijayawada&quot;, &quot;Guntur&quot;, &quot;Nellore&quot;])
+print(&quot;\nQuarter 1:&quot;)
+print(q1)
+print(&quot;\nQuarter 2:&quot;)
+print(q2)
+print(&quot;\nq1 + q2:&quot;)
+print(q1 + q2)
+print(&quot;\nq1.add(q2, fill_value=0):&quot;)
+print(q1.add(q2, fill_value=0))
+print(&quot;\nq2 - q1 with sub():&quot;)
+print(q2.sub(q1, fill_value=0))
+
+# Step 3: Arithmetic between a DataFrame and a Series (broadcasting)
+marks = pd.DataFrame({&quot;Maths&quot;: [78, 91, 55], &quot;Physics&quot;: [85, 70, 67],
+                      &quot;English&quot;: [62, 88, 73]},
+                     index=[&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;])
+print(&quot;\nMarks:&quot;)
+print(marks)
+grace = pd.Series({&quot;Maths&quot;: 5, &quot;Physics&quot;: 3, &quot;English&quot;: 0})
+print(&quot;\nMarks + grace for each subject (Series matched to columns):&quot;)
+print(marks + grace)
+first_row = marks.iloc[0]
+print(&quot;\nDifference from Ravi&#x27;s marks:&quot;)
+print(marks - first_row)
+bonus = pd.Series({&quot;Ravi&quot;: 2, &quot;Sita&quot;: 0, &quot;Arjun&quot;: 4})
+print(&quot;\nBonus for each student added along the rows (axis=0):&quot;)
+print(marks.add(bonus, axis=0))
+
+# Step 4: Operations with a scalar and other methods
+print(&quot;\nPercentage of 100:&quot;)
+print(marks / 100)
+print(&quot;\nmarks.mul(2) for a test out of 200:&quot;)
+print(marks.mul(2))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical07</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab07.py</code> with <b>Download</b> and run <code>py -3.15 lab07.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What is data alignment?</summary><p>The automatic matching of labels that pandas performs before an arithmetic operation between two Series or DataFrames.</p></details><details class="qa"><summary>Q2. Why does vja + gnt give NaN for Jan?</summary><p>Jan is present only in vja; a label missing from one object gives NaN.</p></details><details class="qa"><summary>Q3. What is the use of fill_value?</summary><p>It replaces a missing value on one side by the given value, such as 0, before the operation.</p></details><details class="qa"><summary>Q4. How is a Series matched when it is added to a DataFrame with +?</summary><p>Its index is matched with the column names of the DataFrame, and the operation is repeated for every row.</p></details><details class="qa"><summary>Q5. How can a Series be matched with the row index instead?</summary><p>With a method such as df.add(series, axis=0).</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab06.html"><small>&larr; Previous</small>Practical 6</a><a class="pn next" href="lab08.html"><small>Next &rarr;</small>Practical 8</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

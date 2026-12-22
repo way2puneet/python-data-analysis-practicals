@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 1.7: Create Arrays with arange() and linspace() | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 1.7 of Python for Data Analysis and Visualization: Program to Create Arrays with arange() and linspace()">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch01.html">Chapter 1</a> &rsaquo; Program 1.7</p>
+<p class="kicker">Chapter 1 &middot; NumPy Arrays &middot; Program 7 of 10</p>
+<h1><span class="num">Program 1.7</span> Create Arrays with arange() and linspace()</h1>
+<p class="sec">Section 1.6.2 Creating Arrays with NumPy Functions &middot; 4. Creating Evenly Spaced Values with linspace()</p>
+<section><h2>About this program</h2><p>The function np.linspace(start, stop, num) creates a 1-D array of num values spaced evenly from start to stop, and the stop value is included. When num is not given, 50 values are produced. The gap between two neighbouring values is (stop − start) ÷ (num − 1). Program 1.7 uses both functions.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c01p07.py">
+ <div class="codehead"><span class="fname">c01p07.py <small>8 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c01p07.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+print(np.arange(10))
+print(np.arange(1, 11))
+print(np.arange(0, 50, 10))
+print(np.arange(0, 1, 0.25))
+print(np.linspace(0, 1, 5))
+print(np.linspace(0, 10, 4))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c01p07.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>[0 1 2 3 4 5 6 7 8 9]
+[ 1  2  3  4  5  6  7  8  9 10]
+[ 0 10 20 30 40]
+[0.   0.25 0.5  0.75]
+[0.   0.25 0.5  0.75 1.  ]
+[ 0.          3.33333333  6.66666667 10.        ]</pre></details></section>
+<section><h2>How the program works</h2><p>In every call of arange(), the stop value is left out, so np.arange(0, 50, 10) ends at 40 and np.arange(0, 1, 0.25) ends at 0.75. The call np.linspace(0, 1, 5) includes the stop value and divides the range into four equal gaps of 0.25. In the last line, the gap is 10 ÷ 3, so the middle values are displayed rounded to eight decimal places.</p><p>Both arange() and linspace() produce a sequence of numbers, but they are controlled in different ways. Their differences are given in Table 1.4.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+print(np.arange(10))
+print(np.arange(1, 11))
+print(np.arange(0, 50, 10))
+print(np.arange(0, 1, 0.25))
+print(np.linspace(0, 1, 5))
+print(np.linspace(0, 10, 4))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c01p06.html"><small>&larr; Previous</small>Program 1.6</a><a class="pn next" href="c01p08.html"><small>Next &rarr;</small>Program 1.8</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

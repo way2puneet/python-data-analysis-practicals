@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 10: Handle Missing Data: Detect, Drop, Fill, and Replace Missing Values | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 10: Handle Missing Data: Detect, Drop, Fill, and Replace Missing Values">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 10</p>
+<p class="kicker lab">Lab Practical 10 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 10</span> Handle Missing Data: Detect, Drop, Fill, and Replace Missing Values</h1>
+<p class="sec">Chapter 7: Data Cleaning &middot; Based on Programs <a href="c07p01.html">7.1</a>, <a href="c07p02.html">7.2</a>, <a href="c07p03.html">7.3</a>, <a href="c07p04.html">7.4</a>, <a href="c07p05.html">7.5</a>, <a href="c07p06.html">7.6</a></p>
+<section><h2>Aim</h2><p>To detect and count missing values in a DataFrame, drop rows and columns that contain them, fill them with suitable values and replace sentinel and wrong values.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab10.py">
+ <div class="codehead"><span class="fname">lab10.py <small>56 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab10.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># Records of patients at a clinic in Kurnool; NaN marks a missing value</span>
+<span class="n">patients</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">,</span> <span class="s2">"Kiran"</span><span class="p">,</span> <span class="s2">"Divya"</span><span class="p">],</span>
+                         <span class="s2">"age"</span><span class="p">:</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mi">29</span><span class="p">],</span>
+                         <span class="s2">"sugar"</span><span class="p">:</span> <span class="p">[</span><span class="mi">110</span><span class="p">,</span> <span class="mi">145</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">98</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">],</span>
+                         <span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Kurnool"</span><span class="p">,</span> <span class="s2">"Nandyal"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"Kurnool"</span><span class="p">,</span>
+                                  <span class="s2">"Adoni"</span><span class="p">,</span> <span class="s2">"Kurnool"</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="p">)</span>
+
+<span class="c1"># Step 1: Detect missing values</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">isna():"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="o">.</span><span class="n">isna</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Missing values in each column:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Total missing values:"</span><span class="p">,</span> <span class="n">patients</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows with any missing value:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="p">[</span><span class="n">patients</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)])</span>
+
+<span class="c1"># Step 2: Drop missing values</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Drop rows with any missing value:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="o">.</span><span class="n">dropna</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Drop rows only where sugar is missing (subset):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"sugar"</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Keep rows with at least 3 non-missing values (thresh=3):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Drop columns that contain missing values:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">patients</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+
+<span class="c1"># Step 3: Fill missing values</span>
+<span class="n">filled</span> <span class="o">=</span> <span class="n">patients</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">filled</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">=</span> <span class="n">filled</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">filled</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="n">filled</span><span class="p">[</span><span class="s2">"sugar"</span><span class="p">]</span> <span class="o">=</span> <span class="n">filled</span><span class="p">[</span><span class="s2">"sugar"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">filled</span><span class="p">[</span><span class="s2">"sugar"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+<span class="n">filled</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">=</span> <span class="n">filled</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">filled</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">mode</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Age filled with mean, sugar with median, city with mode:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">filled</span><span class="p">)</span>
+
+<span class="n">temps</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mf">34.5</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mf">36.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mf">35.5</span><span class="p">],</span>
+                  <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Tue"</span><span class="p">,</span> <span class="s2">"Wed"</span><span class="p">,</span> <span class="s2">"Thu"</span><span class="p">,</span> <span class="s2">"Fri"</span><span class="p">,</span> <span class="s2">"Sat"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Temperatures with forward fill and backward fill:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"original"</span><span class="p">:</span> <span class="n">temps</span><span class="p">,</span> <span class="s2">"ffill"</span><span class="p">:</span> <span class="n">temps</span><span class="o">.</span><span class="n">ffill</span><span class="p">(),</span>
+                    <span class="s2">"bfill"</span><span class="p">:</span> <span class="n">temps</span><span class="o">.</span><span class="n">bfill</span><span class="p">()}))</span>
+
+<span class="c1"># Step 4: Replace missing and wrong values</span>
+<span class="n">survey</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"income"</span><span class="p">:</span> <span class="p">[</span><span class="mi">25000</span><span class="p">,</span> <span class="o">-</span><span class="mi">999</span><span class="p">,</span> <span class="mi">41000</span><span class="p">,</span> <span class="o">-</span><span class="mi">999</span><span class="p">],</span>
+                       <span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"guntur"</span><span class="p">,</span> <span class="s2">"GNT"</span><span class="p">,</span> <span class="s2">"Ongole"</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Survey with sentinel value -999 and inconsistent city names:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">survey</span><span class="p">)</span>
+<span class="n">survey</span><span class="p">[</span><span class="s2">"income"</span><span class="p">]</span> <span class="o">=</span> <span class="n">survey</span><span class="p">[</span><span class="s2">"income"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="o">-</span><span class="mi">999</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+<span class="n">survey</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">=</span> <span class="n">survey</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">"guntur"</span><span class="p">:</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"GNT"</span><span class="p">:</span> <span class="s2">"Guntur"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">After replace():"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">survey</span><span class="p">)</span>
+<span class="n">survey</span><span class="p">[</span><span class="s2">"income"</span><span class="p">]</span> <span class="o">=</span> <span class="n">survey</span><span class="p">[</span><span class="s2">"income"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">After filling the remaining NaN with 0:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">survey</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+import pandas as pd
+
+# Records of patients at a clinic in Kurnool; NaN marks a missing value
+patients = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;, &quot;Kiran&quot;, &quot;Divya&quot;],
+                         &quot;age&quot;: [45, np.nan, 38, 52, np.nan, 29],
+                         &quot;sugar&quot;: [110, 145, np.nan, 160, 98, np.nan],
+                         &quot;city&quot;: [&quot;Kurnool&quot;, &quot;Nandyal&quot;, None, &quot;Kurnool&quot;,
+                                  &quot;Adoni&quot;, &quot;Kurnool&quot;]})
+print(patients)
+
+# Step 1: Detect missing values
+print(&quot;\nisna():&quot;)
+print(patients.isna())
+print(&quot;\nMissing values in each column:&quot;)
+print(patients.isna().sum())
+print(&quot;\nTotal missing values:&quot;, patients.isna().sum().sum())
+print(&quot;Rows with any missing value:&quot;)
+print(patients[patients.isna().any(axis=1)])
+
+# Step 2: Drop missing values
+print(&quot;\nDrop rows with any missing value:&quot;)
+print(patients.dropna())
+print(&quot;\nDrop rows only where sugar is missing (subset):&quot;)
+print(patients.dropna(subset=[&quot;sugar&quot;]))
+print(&quot;\nKeep rows with at least 3 non-missing values (thresh=3):&quot;)
+print(patients.dropna(thresh=3))
+print(&quot;\nDrop columns that contain missing values:&quot;)
+print(patients.dropna(axis=1))
+
+# Step 3: Fill missing values
+filled = patients.copy()
+filled[&quot;age&quot;] = filled[&quot;age&quot;].fillna(filled[&quot;age&quot;].mean())
+filled[&quot;sugar&quot;] = filled[&quot;sugar&quot;].fillna(filled[&quot;sugar&quot;].median())
+filled[&quot;city&quot;] = filled[&quot;city&quot;].fillna(filled[&quot;city&quot;].mode()[0])
+print(&quot;\nAge filled with mean, sugar with median, city with mode:&quot;)
+print(filled)
+
+temps = pd.Series([34.5, np.nan, 36.0, np.nan, np.nan, 35.5],
+                  index=[&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;, &quot;Sat&quot;])
+print(&quot;\nTemperatures with forward fill and backward fill:&quot;)
+print(pd.DataFrame({&quot;original&quot;: temps, &quot;ffill&quot;: temps.ffill(),
+                    &quot;bfill&quot;: temps.bfill()}))
+
+# Step 4: Replace missing and wrong values
+survey = pd.DataFrame({&quot;income&quot;: [25000, -999, 41000, -999],
+                       &quot;city&quot;: [&quot;Guntur&quot;, &quot;guntur&quot;, &quot;GNT&quot;, &quot;Ongole&quot;]})
+print(&quot;\nSurvey with sentinel value -999 and inconsistent city names:&quot;)
+print(survey)
+survey[&quot;income&quot;] = survey[&quot;income&quot;].replace(-999, np.nan)
+survey[&quot;city&quot;] = survey[&quot;city&quot;].replace({&quot;guntur&quot;: &quot;Guntur&quot;, &quot;GNT&quot;: &quot;Guntur&quot;})
+print(&quot;\nAfter replace():&quot;)
+print(survey)
+survey[&quot;income&quot;] = survey[&quot;income&quot;].fillna(0)
+print(&quot;\nAfter filling the remaining NaN with 0:&quot;)
+print(survey)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab10.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>    name   age  sugar     city
+0   Ravi  45.0  110.0  Kurnool
+1   Sita   NaN  145.0  Nandyal
+2  Arjun  38.0    NaN      NaN
+3  Meena  52.0  160.0  Kurnool
+4  Kiran   NaN   98.0    Adoni
+5  Divya  29.0    NaN  Kurnool
+
+isna():
+    name    age  sugar   city
+0  False  False  False  False
+1  False   True  False  False
+2  False  False   True   True
+3  False  False  False  False
+4  False   True  False  False
+5  False  False   True  False
+
+Missing values in each column:
+name     0
+age      2
+sugar    2
+city     1
+dtype: int64
+
+Total missing values: 5
+Rows with any missing value:
+    name   age  sugar     city
+1   Sita   NaN  145.0  Nandyal
+2  Arjun  38.0    NaN      NaN
+4  Kiran   NaN   98.0    Adoni
+5  Divya  29.0    NaN  Kurnool
+
+Drop rows with any missing value:
+    name   age  sugar     city
+0   Ravi  45.0  110.0  Kurnool
+3  Meena  52.0  160.0  Kurnool
+
+Drop rows only where sugar is missing (subset):
+    name   age  sugar     city
+0   Ravi  45.0  110.0  Kurnool
+1   Sita   NaN  145.0  Nandyal
+3  Meena  52.0  160.0  Kurnool
+4  Kiran   NaN   98.0    Adoni
+
+Keep rows with at least 3 non-missing values (thresh=3):
+    name   age  sugar     city
+0   Ravi  45.0  110.0  Kurnool
+1   Sita   NaN  145.0  Nandyal
+3  Meena  52.0  160.0  Kurnool
+4  Kiran   NaN   98.0    Adoni
+5  Divya  29.0    NaN  Kurnool
+
+Drop columns that contain missing values:
+    name
+0   Ravi
+1   Sita
+2  Arjun
+3  Meena
+4  Kiran
+5  Divya
+
+Age filled with mean, sugar with median, city with mode:
+    name   age  sugar     city
+0   Ravi  45.0  110.0  Kurnool
+1   Sita  41.0  145.0  Nandyal
+2  Arjun  38.0  127.5  Kurnool
+3  Meena  52.0  160.0  Kurnool
+4  Kiran  41.0   98.0    Adoni
+5  Divya  29.0  127.5  Kurnool
+
+Temperatures with forward fill and backward fill:
+     original  ffill  bfill
+Mon      34.5   34.5   34.5
+Tue       NaN   34.5   36.0
+Wed      36.0   36.0   36.0
+Thu       NaN   36.0   35.5
+Fri       NaN   36.0   35.5
+Sat      35.5   35.5   35.5
+
+Survey with sentinel value -999 and inconsistent city names:
+   income    city
+0   25000  Guntur
+1    -999  guntur
+2   41000     GNT
+3    -999  Ongole
+
+After replace():
+    income    city
+0  25000.0  Guntur
+1      NaN  Guntur
+2  41000.0  Guntur
+3      NaN  Ongole
+
+After filling the remaining NaN with 0:
+    income    city
+0  25000.0  Guntur
+1      0.0  Guntur
+2  41000.0  Guntur
+3      0.0  Ongole</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 uses isna(), which returns True for every missing value (NaN or None). isna().sum() counts them in each column, and isna().any(axis=1) finds rows that have at least one.</li><li>Step 2 uses dropna(): by default it drops every row with a missing value, leaving only 2 of 6 patients. subset checks only the listed columns, thresh=3 keeps rows that have at least three non-missing values, and axis=1 drops columns instead of rows.</li><li>Step 3 fills the gaps: age with the mean (41.0), sugar with the median (127.5) and city with the mode, the most frequent value (Kurnool). ffill() copies the last known reading forward and bfill() copies the next reading backward.</li><li>Step 4 converts the code −999 (a sentinel meaning &#x27;not answered&#x27;) into NaN with replace(), and corrects the different spellings of Guntur with a dictionary. The remaining NaN values are then filled with 0.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+import pandas as pd
+
+# Records of patients at a clinic in Kurnool; NaN marks a missing value
+patients = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;, &quot;Kiran&quot;, &quot;Divya&quot;],
+                         &quot;age&quot;: [45, np.nan, 38, 52, np.nan, 29],
+                         &quot;sugar&quot;: [110, 145, np.nan, 160, 98, np.nan],
+                         &quot;city&quot;: [&quot;Kurnool&quot;, &quot;Nandyal&quot;, None, &quot;Kurnool&quot;,
+                                  &quot;Adoni&quot;, &quot;Kurnool&quot;]})
+print(patients)
+
+# Step 1: Detect missing values
+print(&quot;\nisna():&quot;)
+print(patients.isna())
+print(&quot;\nMissing values in each column:&quot;)
+print(patients.isna().sum())
+print(&quot;\nTotal missing values:&quot;, patients.isna().sum().sum())
+print(&quot;Rows with any missing value:&quot;)
+print(patients[patients.isna().any(axis=1)])
+
+# Step 2: Drop missing values
+print(&quot;\nDrop rows with any missing value:&quot;)
+print(patients.dropna())
+print(&quot;\nDrop rows only where sugar is missing (subset):&quot;)
+print(patients.dropna(subset=[&quot;sugar&quot;]))
+print(&quot;\nKeep rows with at least 3 non-missing values (thresh=3):&quot;)
+print(patients.dropna(thresh=3))
+print(&quot;\nDrop columns that contain missing values:&quot;)
+print(patients.dropna(axis=1))
+
+# Step 3: Fill missing values
+filled = patients.copy()
+filled[&quot;age&quot;] = filled[&quot;age&quot;].fillna(filled[&quot;age&quot;].mean())
+filled[&quot;sugar&quot;] = filled[&quot;sugar&quot;].fillna(filled[&quot;sugar&quot;].median())
+filled[&quot;city&quot;] = filled[&quot;city&quot;].fillna(filled[&quot;city&quot;].mode()[0])
+print(&quot;\nAge filled with mean, sugar with median, city with mode:&quot;)
+print(filled)
+
+temps = pd.Series([34.5, np.nan, 36.0, np.nan, np.nan, 35.5],
+                  index=[&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;, &quot;Sat&quot;])
+print(&quot;\nTemperatures with forward fill and backward fill:&quot;)
+print(pd.DataFrame({&quot;original&quot;: temps, &quot;ffill&quot;: temps.ffill(),
+                    &quot;bfill&quot;: temps.bfill()}))
+
+# Step 4: Replace missing and wrong values
+survey = pd.DataFrame({&quot;income&quot;: [25000, -999, 41000, -999],
+                       &quot;city&quot;: [&quot;Guntur&quot;, &quot;guntur&quot;, &quot;GNT&quot;, &quot;Ongole&quot;]})
+print(&quot;\nSurvey with sentinel value -999 and inconsistent city names:&quot;)
+print(survey)
+survey[&quot;income&quot;] = survey[&quot;income&quot;].replace(-999, np.nan)
+survey[&quot;city&quot;] = survey[&quot;city&quot;].replace({&quot;guntur&quot;: &quot;Guntur&quot;, &quot;GNT&quot;: &quot;Guntur&quot;})
+print(&quot;\nAfter replace():&quot;)
+print(survey)
+survey[&quot;income&quot;] = survey[&quot;income&quot;].fillna(0)
+print(&quot;\nAfter filling the remaining NaN with 0:&quot;)
+print(survey)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical10</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab10.py</code> with <b>Download</b> and run <code>py -3.15 lab10.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. How does pandas mark a missing value?</summary><p>With NaN (Not a Number) for numbers and NaN or None for text; isna() detects both.</p></details><details class="qa"><summary>Q2. What does thresh=3 mean in dropna()?</summary><p>Keep only the rows that have at least three non-missing values.</p></details><details class="qa"><summary>Q3. When is the median better than the mean for filling?</summary><p>When the data has extreme values, because the median is not pulled by them.</p></details><details class="qa"><summary>Q4. What is the difference between ffill() and bfill()?</summary><p>ffill() fills a gap with the previous valid value; bfill() fills it with the next valid value.</p></details><details class="qa"><summary>Q5. What is a sentinel value?</summary><p>A special code such as −999 typed in place of a missing value; it must be replaced by NaN before analysis.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab09.html"><small>&larr; Previous</small>Practical 9</a><a class="pn next" href="lab11.html"><small>Next &rarr;</small>Practical 11</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

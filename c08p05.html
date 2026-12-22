@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 8.5: Split and Join Text Columns | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 8.5 of Python for Data Analysis and Visualization: Program to Split and Join Text Columns">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch08.html">Chapter 8</a> &rsaquo; Program 8.5</p>
+<p class="kicker">Chapter 8 &middot; String Operations and Feature Engineering &middot; Program 5 of 18</p>
+<h1><span class="num">Program 8.5</span> Split and Join Text Columns</h1>
+<p class="sec">Section 8.2 String Methods in pandas &middot; 3. Finding, Replacing and Splitting Text</p>
+<section><h2>About this program</h2><p>In the product codes, every dot is replaced by a hyphen, so AP.31.BK becomes AP-31-BK. In the prices, each comma is replaced by an empty string &quot;&quot;, which simply removes it, and astype(int) then converts the cleaned text, such as &quot;12500&quot;, into the integer 12500.</p><p>The method str.split(sep) breaks each value into parts wherever the separator sep appears and returns the parts as a list. With expand=True, the parts are placed in separate columns of a new DataFrame, which can be assigned directly to new columns of the original DataFrame. The opposite operation, joining the values of two Series element by element, is done with str.cat(other, sep=...), where sep is the text placed between the two values. Program 8.5 splits full names and email addresses into new columns and then joins two of the new columns.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c08p05.py">
+ <div class="codehead"><span class="fname">c08p05.py <small>17 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c08p05.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"full_name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi Kumar"</span><span class="p">,</span> <span class="s2">"Sita Devi"</span><span class="p">,</span>
+                                       <span class="s2">"Arun Rao"</span><span class="p">],</span>
+                         <span class="s2">"email"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ravi.k@gmail.com"</span><span class="p">,</span> <span class="s2">"sita@yahoo.co.in"</span><span class="p">,</span>
+                                   <span class="s2">"arun.rao@gmail.com"</span><span class="p">]})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"full_name"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">students</span><span class="p">[[</span><span class="s2">"first"</span><span class="p">,</span> <span class="s2">"last"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">"full_name"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span>
+                                                              <span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">students</span><span class="p">[[</span><span class="s2">"user"</span><span class="p">,</span> <span class="s2">"domain"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"@"</span><span class="p">,</span>
+                                                           <span class="n">expand</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">students</span><span class="p">[</span><span class="s2">"listed_as"</span><span class="p">]</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">"last"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"first"</span><span class="p">],</span>
+                                                 <span class="n">sep</span><span class="o">=</span><span class="s2">", "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[[</span><span class="s2">"first"</span><span class="p">,</span> <span class="s2">"last"</span><span class="p">,</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"domain"</span><span class="p">,</span> <span class="s2">"listed_as"</span><span class="p">]])</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+students = pd.DataFrame({&quot;full_name&quot;: [&quot;Ravi Kumar&quot;, &quot;Sita Devi&quot;,
+                                       &quot;Arun Rao&quot;],
+                         &quot;email&quot;: [&quot;ravi.k@gmail.com&quot;, &quot;sita@yahoo.co.in&quot;,
+                                   &quot;arun.rao@gmail.com&quot;]})
+
+print(students[&quot;full_name&quot;].str.split(&quot; &quot;))
+print()
+
+students[[&quot;first&quot;, &quot;last&quot;]] = students[&quot;full_name&quot;].str.split(&quot; &quot;,
+                                                              expand=True)
+students[[&quot;user&quot;, &quot;domain&quot;]] = students[&quot;email&quot;].str.split(&quot;@&quot;,
+                                                           expand=True)
+students[&quot;listed_as&quot;] = students[&quot;last&quot;].str.cat(students[&quot;first&quot;],
+                                                 sep=&quot;, &quot;)
+print(students[[&quot;first&quot;, &quot;last&quot;, &quot;user&quot;, &quot;domain&quot;, &quot;listed_as&quot;]])</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c08p05.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>0    [Ravi, Kumar]
+1     [Sita, Devi]
+2      [Arun, Rao]
+Name: full_name, dtype: object
+
+  first   last      user       domain    listed_as
+0  Ravi  Kumar    ravi.k    gmail.com  Kumar, Ravi
+1  Sita   Devi      sita  yahoo.co.in   Devi, Sita
+2  Arun    Rao  arun.rao    gmail.com    Rao, Arun</pre></details></section>
+<section><h2>How the program works</h2><p>Without expand=True, split(&quot; &quot;) returns one list for each name, such as [Ravi, Kumar], and the dtype of the result is object, the general data type that pandas uses for values such as lists. Finally, str.cat() joins each surname with the first name, separated by a comma and a space, to give values such as Kumar, Ravi.</p><p>The domain, the first name and the surname did not exist as separate columns before Program 8.5, so creating them is a simple form of feature engineering. Table 8.1 lists the string methods explained in this section.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+students = pd.DataFrame({&quot;full_name&quot;: [&quot;Ravi Kumar&quot;, &quot;Sita Devi&quot;,
+                                       &quot;Arun Rao&quot;],
+                         &quot;email&quot;: [&quot;ravi.k@gmail.com&quot;, &quot;sita@yahoo.co.in&quot;,
+                                   &quot;arun.rao@gmail.com&quot;]})
+
+print(students[&quot;full_name&quot;].str.split(&quot; &quot;))
+print()
+
+students[[&quot;first&quot;, &quot;last&quot;]] = students[&quot;full_name&quot;].str.split(&quot; &quot;,
+                                                              expand=True)
+students[[&quot;user&quot;, &quot;domain&quot;]] = students[&quot;email&quot;].str.split(&quot;@&quot;,
+                                                           expand=True)
+students[&quot;listed_as&quot;] = students[&quot;last&quot;].str.cat(students[&quot;first&quot;],
+                                                 sep=&quot;, &quot;)
+print(students[[&quot;first&quot;, &quot;last&quot;, &quot;user&quot;, &quot;domain&quot;, &quot;listed_as&quot;]])</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c08p04.html"><small>&larr; Previous</small>Program 8.4</a><a class="pn next" href="c08p06.html"><small>Next &rarr;</small>Program 8.6</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

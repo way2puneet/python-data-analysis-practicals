@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 12.7: Draw a Scatter Plot of Study Hours and Marks | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 12.7 of Python for Data Analysis and Visualization: Program to Draw a Scatter Plot of Study Hours and Marks">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch12.html">Chapter 12</a> &rsaquo; Program 12.7</p>
+<p class="kicker">Chapter 12 &middot; Data Visualization with Seaborn and Plotly &middot; Program 7 of 13</p>
+<h1><span class="num">Program 12.7</span> Draw a Scatter Plot of Study Hours and Marks</h1>
+<p class="sec">Section 12.3.3 Relationship Plots &middot; 1. Scatter Plot</p>
+<section><h2>About this program</h2><p>A scatter plot is a chart that draws one point for each row, with the value of one numeric column on the horizontal axis and the value of another on the vertical axis. A cloud of points that rises from left to right shows that the second column tends to increase with the first, a falling cloud shows that it tends to decrease, and a shapeless cloud shows no clear relationship. Program 12.7 draws the marks of the 40 students against their study hours, with the points coloured by gender.</p></section>
+<div class="note"><b>Run order:</b> this program uses the data created by <a href="c12p02.html">Program 12.2</a>. In Jupyter Notebook, run Program 12.2 first in the same notebook. The Run button on this page does that for you automatically.</div>
+<section><h2>Program</h2><div class="code" data-file="c12p07.py">
+ <div class="codehead"><span class="fname">c12p07.py <small>9 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c12p07.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="c1"># df is the DataFrame created in Program 12.2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">set_theme</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"hours"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"marks"</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">"gender"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Study Hours and Marks"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre>
+ <textarea class="src" hidden># df is the DataFrame created in Program 12.2
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_theme()
+plt.figure(figsize=(6, 4))
+sns.scatterplot(data=df, x=&quot;hours&quot;, y=&quot;marks&quot;, hue=&quot;gender&quot;)
+plt.title(&quot;Study Hours and Marks&quot;)
+plt.show()</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c12p07.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure></section>
+<section><h2>How the program works</h2><p>The cloud of points in Fig. 12.8 rises from the lower left to the upper right: students with 3 to 5 study hours mostly scored between 16 and 50 marks, while students with 18 to 20 hours scored between 55 and 78. Because of hue=&quot;gender&quot;, male students are drawn in blue and female students in orange, and the points of the two colours are mixed along the same rising band, so the relationship between study hours and marks is similar for both genders.</p></section>
+<section class="runner" id="run" data-deps="[&quot;import numpy as np\nimport pandas as pd\n\nrng = np.random.default_rng(211)\nhours = rng.integers(2, 21, size=40)\nscreen = rng.integers(1, 9, size=40)\nmarks = 35 + 2.5 * hours - 2 * screen + rng.normal(0, 6, size=40)\ndf = pd.DataFrame({\&quot;gender\&quot;: rng.choice([\&quot;Male\&quot;, \&quot;Female\&quot;], size=40),\n                   \&quot;stream\&quot;: rng.choice([\&quot;BSc\&quot;, \&quot;BCom\&quot;, \&quot;BA\&quot;], size=40),\n                   \&quot;hours\&quot;: hours, \&quot;screen\&quot;: screen,\n                   \&quot;marks\&quot;: marks.round().clip(0, 100).astype(int)})\nprint(df.head())\nprint(df.shape)&quot;]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code"># df is the DataFrame created in Program 12.2
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_theme()
+plt.figure(figsize=(6, 4))
+sns.scatterplot(data=df, x=&quot;hours&quot;, y=&quot;marks&quot;, hue=&quot;gender&quot;)
+plt.title(&quot;Study Hours and Marks&quot;)
+plt.show()</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Run <a href="c12p02.html">Program 12.2</a> in an earlier cell of the same notebook first.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: matplotlib, numpy, pandas, seaborn. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c12p06.html"><small>&larr; Previous</small>Program 12.6</a><a class="pn next" href="c12p08.html"><small>Next &rarr;</small>Program 12.8</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

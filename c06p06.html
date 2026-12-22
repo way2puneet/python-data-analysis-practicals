@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 6.6: Write a DataFrame to a JSON File and Read It Back | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 6.6 of Python for Data Analysis and Visualization: Program to Write a DataFrame to a JSON File and Read It Back">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch06.html">Chapter 6</a> &rsaquo; Program 6.6</p>
+<p class="kicker">Chapter 6 &middot; Data Input and Output &middot; Program 6 of 11</p>
+<h1><span class="num">Program 6.6</span> Write a DataFrame to a JSON File and Read It Back</h1>
+<p class="sec">Section 6.3 Working with JSON &middot; 3. Reading a JSON File with read_json()</p>
+<section><h2>About this program</h2><p>The function pd.read_json() reads JSON text from a file and returns a DataFrame. When the file holds an array of records, each object becomes one row and its keys become the column names, and this layout is recognized without any further argument. For a file written in another layout, the same orient value that was used for writing may have to be given. Program 6.6 shows the two layouts, writes a file in the records layout and reads it back.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c06p06.py">
+ <div class="codehead"><span class="fname">c06p06.py <small>11 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c06p06.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">],</span>
+                         <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mf">78.5</span><span class="p">,</span> <span class="mf">85.0</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">to_json</span><span class="p">())</span>
+
+<span class="n">students</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="s2">"students.json"</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s2">"records"</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.json"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="s2">"students.json"</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;],
+                         &quot;marks&quot;: [78.5, 85.0]})
+print(students.to_json())
+
+students.to_json(&quot;students.json&quot;, orient=&quot;records&quot;, indent=4)
+with open(&quot;students.json&quot;) as f:
+    print(f.read())
+
+print(pd.read_json(&quot;students.json&quot;))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c06p06.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>{&quot;name&quot;:{&quot;0&quot;:&quot;Ravi&quot;,&quot;1&quot;:&quot;Sita&quot;},&quot;marks&quot;:{&quot;0&quot;:78.5,&quot;1&quot;:85.0}}
+[
+    {
+        &quot;name&quot;:&quot;Ravi&quot;,
+        &quot;marks&quot;:78.5
+    },
+    {
+        &quot;name&quot;:&quot;Sita&quot;,
+        &quot;marks&quot;:85.0
+    }
+]
+   name  marks
+0  Ravi   78.5
+1  Sita   85.0</pre></details></section>
+<section><h2>How the program works</h2><p>The first line, in the default layout, is one object that holds an inner object for each column, with the row labels as keys. The square brackets in students.json show that the records layout is an array with one object for each student, and indent=4 has placed every key–value pair on its own line. The function pd.read_json() turns each object back into one row.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;],
+                         &quot;marks&quot;: [78.5, 85.0]})
+print(students.to_json())
+
+students.to_json(&quot;students.json&quot;, orient=&quot;records&quot;, indent=4)
+with open(&quot;students.json&quot;) as f:
+    print(f.read())
+
+print(pd.read_json(&quot;students.json&quot;))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li><li>The files are created in, and read from, the folder of the notebook. Run the programs of this chapter in order in one notebook.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c06p05.html"><small>&larr; Previous</small>Program 6.5</a><a class="pn next" href="c06p07.html"><small>Next &rarr;</small>Program 6.7</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

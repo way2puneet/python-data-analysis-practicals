@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 6.11: Read Selected Columns from a Worksheet with a Later Heading Row | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 6.11 of Python for Data Analysis and Visualization: Program to Read Selected Columns from a Worksheet with a Later Heading Row">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch06.html">Chapter 6</a> &rsaquo; Program 6.11</p>
+<p class="kicker">Chapter 6 &middot; Data Input and Output &middot; Program 11 of 11</p>
+<h1><span class="num">Program 6.11</span> Read Selected Columns from a Worksheet with a Later Heading Row</h1>
+<p class="sec">Section 6.5 Reading Microsoft Excel Files &middot; 5. Choosing the Heading Row and the Columns</p>
+<section><h2>About this program</h2><p>Worksheets prepared as reports often keep a title or empty rows above the table, so the column headings do not lie in the first row. The parameter header of pd.read_excel() gives the row, counted from 0, that holds the column names. The parameter usecols chooses the columns to be read. It may be a string of Excel column letters, such as &quot;B,D&quot; for two columns or &quot;A:C&quot; for a range of columns, or a list of column names or positions.</p><p>Program 6.11 first writes a fee register in which the table starts at the third row of the worksheet. The argument startrow=2 of to_excel() gives the row, counted from 0, at which writing begins, and so leaves the first two rows empty, as space for a title. The program then reads selected columns of this worksheet.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c06p11.py">
+ <div class="codehead"><span class="fname">c06p11.py <small>13 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c06p11.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">fees</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"roll"</span><span class="p">:</span> <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">103</span><span class="p">],</span>
+                     <span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">],</span>
+                     <span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Kurnool"</span><span class="p">],</span>
+                     <span class="s2">"fee"</span><span class="p">:</span> <span class="p">[</span><span class="mi">42000</span><span class="p">,</span> <span class="mi">38000</span><span class="p">,</span> <span class="mi">42000</span><span class="p">]})</span>
+<span class="n">fees</span><span class="o">.</span><span class="n">to_excel</span><span class="p">(</span><span class="s2">"fees.xlsx"</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Fees"</span><span class="p">,</span> <span class="n">startrow</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="s2">"fees.xlsx"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">usecols</span><span class="o">=</span><span class="s2">"B,D"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">data2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="s2">"fees.xlsx"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">usecols</span><span class="o">=</span><span class="p">[</span><span class="s2">"roll"</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data2</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+fees = pd.DataFrame({&quot;roll&quot;: [101, 102, 103],
+                     &quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;],
+                     &quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Kurnool&quot;],
+                     &quot;fee&quot;: [42000, 38000, 42000]})
+fees.to_excel(&quot;fees.xlsx&quot;, sheet_name=&quot;Fees&quot;, startrow=2, index=False)
+
+data = pd.read_excel(&quot;fees.xlsx&quot;, header=2, usecols=&quot;B,D&quot;)
+print(data)
+print()
+data2 = pd.read_excel(&quot;fees.xlsx&quot;, header=2, usecols=[&quot;roll&quot;, &quot;city&quot;])
+print(data2)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c06p11.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>    name    fee
+0   Ravi  42000
+1   Sita  38000
+2  Arjun  42000
+
+   roll     city
+0   101   Guntur
+1   102  Nellore
+2   103  Kurnool</pre></details></section>
+<section><h2>How the program works</h2><p>The headings roll, name, city and fee have been written in row 3 of the worksheet, which is row 2 when counted from 0, and header=2 tells pd.read_excel() to take the column names from that row. With usecols=&quot;B,D&quot;, only the Excel columns B and D, which hold name and fee, are read.</p><p>Together, to_excel(), pd.ExcelWriter and pd.read_excel() allow data to be moved between DataFrames and Excel workbooks as easily as between DataFrames and CSV, TXT and JSON files.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+fees = pd.DataFrame({&quot;roll&quot;: [101, 102, 103],
+                     &quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;],
+                     &quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Kurnool&quot;],
+                     &quot;fee&quot;: [42000, 38000, 42000]})
+fees.to_excel(&quot;fees.xlsx&quot;, sheet_name=&quot;Fees&quot;, startrow=2, index=False)
+
+data = pd.read_excel(&quot;fees.xlsx&quot;, header=2, usecols=&quot;B,D&quot;)
+print(data)
+print()
+data2 = pd.read_excel(&quot;fees.xlsx&quot;, header=2, usecols=[&quot;roll&quot;, &quot;city&quot;])
+print(data2)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li><li>The files are created in, and read from, the folder of the notebook. Run the programs of this chapter in order in one notebook.</li></ol><p class="muted">Libraries used: openpyxl, pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c06p10.html"><small>&larr; Previous</small>Program 6.10</a><a class="pn next" href="c07p01.html"><small>Next &rarr;</small>Program 7.1</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

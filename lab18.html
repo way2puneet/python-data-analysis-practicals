@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 18: Basic Visualizations using Matplotlib | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 18: Basic Visualizations using Matplotlib">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 18</p>
+<p class="kicker lab">Lab Practical 18 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 18</span> Basic Visualizations using Matplotlib</h1>
+<p class="sec">Chapter 11: Data Visualization with Matplotlib &middot; Based on Programs <a href="c11p02.html">11.2</a>, <a href="c11p03.html">11.3</a>, <a href="c11p04.html">11.4</a>, <a href="c11p05.html">11.5</a>, <a href="c11p06.html">11.6</a>, <a href="c11p07.html">11.7</a>, <a href="c11p08.html">11.8</a>, <a href="c11p09.html">11.9</a>, <a href="c11p11.html">11.11</a>, <a href="c11p12.html">11.12</a></p>
+<section><h2>Aim</h2><p>To draw a line plot, a bar chart, a histogram, a scatter plot and a pie chart with Matplotlib, customize them with titles, labels, legends, colours and markers, and draw and save two charts in one figure.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab18.py">
+ <div class="codehead"><span class="fname">lab18.py <small>72 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab18.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">,</span> <span class="s2">"Apr"</span><span class="p">,</span> <span class="s2">"May"</span><span class="p">,</span> <span class="s2">"Jun"</span><span class="p">]</span>
+<span class="n">sales</span> <span class="o">=</span> <span class="p">[</span><span class="mi">42</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">53</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">58</span><span class="p">]</span>          <span class="c1"># Rs. lakh, Vijayawada branch</span>
+<span class="n">sales_gnt</span> <span class="o">=</span> <span class="p">[</span><span class="mi">35</span><span class="p">,</span> <span class="mi">39</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">47</span><span class="p">,</span> <span class="mi">50</span><span class="p">]</span>      <span class="c1"># Rs. lakh, Guntur branch</span>
+
+<span class="c1"># Chart 1: Line plot with a title, labels, legend, markers and a grid</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">months</span><span class="p">,</span> <span class="n">sales</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:blue"</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Vijayawada"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">months</span><span class="p">,</span> <span class="n">sales_gnt</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:orange"</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"s"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+         <span class="n">label</span><span class="o">=</span><span class="s2">"Guntur"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Monthly Sales of Two Branches"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Month"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Sales (Rs. lakh)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Chart 2: Bar chart</span>
+<span class="n">branches</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CSE"</span><span class="p">,</span> <span class="s2">"ECE"</span><span class="p">,</span> <span class="s2">"EEE"</span><span class="p">,</span> <span class="s2">"MECH"</span><span class="p">,</span> <span class="s2">"CIVIL"</span><span class="p">]</span>
+<span class="n">students</span> <span class="o">=</span> <span class="p">[</span><span class="mi">180</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">60</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">branches</span><span class="p">,</span> <span class="n">students</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"seagreen"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Students in Each Branch"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Branch"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Number of students"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">students</span><span class="p">):</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">value</span> <span class="o">+</span> <span class="mi">3</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Chart 3: Histogram</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">35</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">51</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">73</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span>
+         <span class="mi">78</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">82</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">95</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">marks</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="p">[</span><span class="mi">30</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">105</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"slateblue"</span><span class="p">,</span>
+         <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Distribution of Marks"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Marks"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Number of students"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Chart 4: Scatter plot</span>
+<span class="n">hours</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">83</span><span class="p">,</span> <span class="mi">90</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Study Hours and Marks"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Study hours per week"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Marks"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Chart 5: Pie chart</span>
+<span class="n">expenses</span> <span class="o">=</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+<span class="n">heads</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Food"</span><span class="p">,</span> <span class="s2">"Rent"</span><span class="p">,</span> <span class="s2">"Travel"</span><span class="p">,</span> <span class="s2">"Books"</span><span class="p">,</span> <span class="s2">"Others"</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">pie</span><span class="p">(</span><span class="n">expenses</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">heads</span><span class="p">,</span> <span class="n">autopct</span><span class="o">=</span><span class="s2">"</span><span class="si">%1.1f%%</span><span class="s2">"</span><span class="p">,</span> <span class="n">startangle</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span>
+        <span class="n">explode</span><span class="o">=</span><span class="p">[</span><span class="mf">0.08</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Monthly Expenses of a Student"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Chart 6: Two charts in one figure, saved as an image file</span>
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">months</span><span class="p">,</span> <span class="n">sales</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Line Plot"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">months</span><span class="p">,</span> <span class="n">sales</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"orange"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Bar Chart"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"Vijayawada Sales in Two Forms"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"sales_charts.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Chart saved as sales_charts.png"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre>
+ <textarea class="src" hidden>import matplotlib.pyplot as plt
+
+months = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;]
+sales = [42, 48, 45, 53, 60, 58]          # Rs. lakh, Vijayawada branch
+sales_gnt = [35, 39, 41, 40, 47, 50]      # Rs. lakh, Guntur branch
+
+# Chart 1: Line plot with a title, labels, legend, markers and a grid
+plt.figure(figsize=(7, 4))
+plt.plot(months, sales, color=&quot;tab:blue&quot;, marker=&quot;o&quot;, label=&quot;Vijayawada&quot;)
+plt.plot(months, sales_gnt, color=&quot;tab:orange&quot;, marker=&quot;s&quot;, linestyle=&quot;--&quot;,
+         label=&quot;Guntur&quot;)
+plt.title(&quot;Monthly Sales of Two Branches&quot;)
+plt.xlabel(&quot;Month&quot;)
+plt.ylabel(&quot;Sales (Rs. lakh)&quot;)
+plt.legend()
+plt.grid(True, alpha=0.4)
+plt.show()
+
+# Chart 2: Bar chart
+branches = [&quot;CSE&quot;, &quot;ECE&quot;, &quot;EEE&quot;, &quot;MECH&quot;, &quot;CIVIL&quot;]
+students = [180, 120, 60, 90, 60]
+plt.figure(figsize=(7, 4))
+plt.bar(branches, students, color=&quot;seagreen&quot;)
+plt.ylim(0, 200)
+plt.title(&quot;Students in Each Branch&quot;)
+plt.xlabel(&quot;Branch&quot;)
+plt.ylabel(&quot;Number of students&quot;)
+for i, value in enumerate(students):
+    plt.text(i, value + 3, str(value), ha=&quot;center&quot;)
+plt.show()
+
+# Chart 3: Histogram
+marks = [35, 42, 48, 51, 55, 58, 61, 62, 64, 67, 68, 70, 72, 73, 75,
+         78, 80, 82, 85, 88, 91, 95]
+plt.figure(figsize=(7, 4))
+plt.hist(marks, bins=[30, 45, 60, 75, 90, 105], color=&quot;slateblue&quot;,
+         edgecolor=&quot;black&quot;)
+plt.title(&quot;Distribution of Marks&quot;)
+plt.xlabel(&quot;Marks&quot;)
+plt.ylabel(&quot;Number of students&quot;)
+plt.show()
+
+# Chart 4: Scatter plot
+hours = [2, 3, 4, 5, 5, 6, 7, 8, 9, 10]
+scores = [45, 50, 56, 60, 64, 66, 72, 78, 83, 90]
+plt.figure(figsize=(7, 4))
+plt.scatter(hours, scores, color=&quot;crimson&quot;)
+plt.title(&quot;Study Hours and Marks&quot;)
+plt.xlabel(&quot;Study hours per week&quot;)
+plt.ylabel(&quot;Marks&quot;)
+plt.show()
+
+# Chart 5: Pie chart
+expenses = [45, 20, 15, 12, 8]
+heads = [&quot;Food&quot;, &quot;Rent&quot;, &quot;Travel&quot;, &quot;Books&quot;, &quot;Others&quot;]
+plt.figure(figsize=(5, 5))
+plt.pie(expenses, labels=heads, autopct=&quot;%1.1f%%&quot;, startangle=90,
+        explode=[0.08, 0, 0, 0, 0])
+plt.title(&quot;Monthly Expenses of a Student&quot;)
+plt.show()
+
+# Chart 6: Two charts in one figure, saved as an image file
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
+ax1.plot(months, sales, marker=&quot;o&quot;)
+ax1.set_title(&quot;Line Plot&quot;)
+ax2.bar(months, sales, color=&quot;orange&quot;)
+ax2.set_title(&quot;Bar Chart&quot;)
+fig.suptitle(&quot;Vijayawada Sales in Two Forms&quot;)
+plt.tight_layout()
+plt.savefig(&quot;sales_charts.png&quot;, dpi=100)
+print(&quot;Chart saved as sales_charts.png&quot;)
+plt.show()</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab18.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Chart saved as sales_charts.png</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Chart 1 draws two lines on the same axes with plt.plot(). marker, linestyle and color change their look, label and plt.legend() show which line is which, and plt.grid() adds light grid lines.</li><li>Chart 2 draws vertical bars with plt.bar(). plt.ylim() leaves space above the tallest bar, and plt.text() writes each count above its bar.</li><li>Chart 3 draws a histogram with plt.hist(). The bins 30–45, 45–60 and so on group the marks, and edgecolor separates the bars. The tallest bar shows that most students scored 60–75.</li><li>Chart 4 draws a scatter plot with plt.scatter(). The points rise from left to right, showing that marks increase with study hours.</li><li>Chart 5 draws a pie chart. autopct prints the percentage of each slice, startangle=90 starts at the top and explode pulls the Food slice out.</li><li>Chart 6 uses plt.subplots(1, 2) to draw a line plot and a bar chart side by side in one figure, and plt.savefig() saves the figure as a PNG file before plt.show() displays it.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import matplotlib.pyplot as plt
+
+months = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;]
+sales = [42, 48, 45, 53, 60, 58]          # Rs. lakh, Vijayawada branch
+sales_gnt = [35, 39, 41, 40, 47, 50]      # Rs. lakh, Guntur branch
+
+# Chart 1: Line plot with a title, labels, legend, markers and a grid
+plt.figure(figsize=(7, 4))
+plt.plot(months, sales, color=&quot;tab:blue&quot;, marker=&quot;o&quot;, label=&quot;Vijayawada&quot;)
+plt.plot(months, sales_gnt, color=&quot;tab:orange&quot;, marker=&quot;s&quot;, linestyle=&quot;--&quot;,
+         label=&quot;Guntur&quot;)
+plt.title(&quot;Monthly Sales of Two Branches&quot;)
+plt.xlabel(&quot;Month&quot;)
+plt.ylabel(&quot;Sales (Rs. lakh)&quot;)
+plt.legend()
+plt.grid(True, alpha=0.4)
+plt.show()
+
+# Chart 2: Bar chart
+branches = [&quot;CSE&quot;, &quot;ECE&quot;, &quot;EEE&quot;, &quot;MECH&quot;, &quot;CIVIL&quot;]
+students = [180, 120, 60, 90, 60]
+plt.figure(figsize=(7, 4))
+plt.bar(branches, students, color=&quot;seagreen&quot;)
+plt.ylim(0, 200)
+plt.title(&quot;Students in Each Branch&quot;)
+plt.xlabel(&quot;Branch&quot;)
+plt.ylabel(&quot;Number of students&quot;)
+for i, value in enumerate(students):
+    plt.text(i, value + 3, str(value), ha=&quot;center&quot;)
+plt.show()
+
+# Chart 3: Histogram
+marks = [35, 42, 48, 51, 55, 58, 61, 62, 64, 67, 68, 70, 72, 73, 75,
+         78, 80, 82, 85, 88, 91, 95]
+plt.figure(figsize=(7, 4))
+plt.hist(marks, bins=[30, 45, 60, 75, 90, 105], color=&quot;slateblue&quot;,
+         edgecolor=&quot;black&quot;)
+plt.title(&quot;Distribution of Marks&quot;)
+plt.xlabel(&quot;Marks&quot;)
+plt.ylabel(&quot;Number of students&quot;)
+plt.show()
+
+# Chart 4: Scatter plot
+hours = [2, 3, 4, 5, 5, 6, 7, 8, 9, 10]
+scores = [45, 50, 56, 60, 64, 66, 72, 78, 83, 90]
+plt.figure(figsize=(7, 4))
+plt.scatter(hours, scores, color=&quot;crimson&quot;)
+plt.title(&quot;Study Hours and Marks&quot;)
+plt.xlabel(&quot;Study hours per week&quot;)
+plt.ylabel(&quot;Marks&quot;)
+plt.show()
+
+# Chart 5: Pie chart
+expenses = [45, 20, 15, 12, 8]
+heads = [&quot;Food&quot;, &quot;Rent&quot;, &quot;Travel&quot;, &quot;Books&quot;, &quot;Others&quot;]
+plt.figure(figsize=(5, 5))
+plt.pie(expenses, labels=heads, autopct=&quot;%1.1f%%&quot;, startangle=90,
+        explode=[0.08, 0, 0, 0, 0])
+plt.title(&quot;Monthly Expenses of a Student&quot;)
+plt.show()
+
+# Chart 6: Two charts in one figure, saved as an image file
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
+ax1.plot(months, sales, marker=&quot;o&quot;)
+ax1.set_title(&quot;Line Plot&quot;)
+ax2.bar(months, sales, color=&quot;orange&quot;)
+ax2.set_title(&quot;Bar Chart&quot;)
+fig.suptitle(&quot;Vijayawada Sales in Two Forms&quot;)
+plt.tight_layout()
+plt.savefig(&quot;sales_charts.png&quot;, dpi=100)
+print(&quot;Chart saved as sales_charts.png&quot;)
+plt.show()</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical18</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab18.py</code> with <b>Download</b> and run <code>py -3.15 lab18.py</code> in Command Prompt.</li><li>In a notebook each chart appears below the cell; when the program is run as a .py file, each chart opens in its own window, and the next one appears after the window is closed. The file sales_charts.png is saved in the same folder.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. Which function draws a line plot?</summary><p>plt.plot(x, y).</p></details><details class="qa"><summary>Q2. What is the difference between a bar chart and a histogram?</summary><p>A bar chart compares separate categories; a histogram shows how numeric values are distributed over ranges (bins).</p></details><details class="qa"><summary>Q3. What does autopct=&#x27;%1.1f%%&#x27; do in a pie chart?</summary><p>It writes the percentage of each slice with one decimal place.</p></details><details class="qa"><summary>Q4. Why must plt.savefig() be called before plt.show()?</summary><p>plt.show() displays and then clears the figure, so a later savefig() would save an empty image.</p></details><details class="qa"><summary>Q5. What does plt.subplots(1, 2) return?</summary><p>A figure and two axes arranged in one row and two columns.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab17.html"><small>&larr; Previous</small>Practical 17</a><span></span></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

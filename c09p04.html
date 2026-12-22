@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 9.4: Merge DataFrames with Overlapping Column Names | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 9.4 of Python for Data Analysis and Visualization: Program to Merge DataFrames with Overlapping Column Names">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch09.html">Chapter 9</a> &rsaquo; Program 9.4</p>
+<p class="kicker">Chapter 9 &middot; Combining Datasets &middot; Program 4 of 9</p>
+<h1><span class="num">Program 9.4</span> Merge DataFrames with Overlapping Column Names</h1>
+<p class="sec">Section 9.2.1 Merging on Common Columns &middot; 4. Overlapping Column Names and Suffixes</p>
+<section><h2>About this program</h2><p>Two DataFrames may contain a column with the same name that is not the key. Both columns are kept in the merged result, and pandas tells them apart by adding a suffix, a short text attached to the end of a column name. The default suffixes are _x for the column from the left DataFrame and _y for the column from the right DataFrame. The argument suffixes= receives a tuple of two more meaningful suffixes.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c09p04.py">
+ <div class="codehead"><span class="fname">c09p04.py <small>11 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c09p04.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">internal</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"roll"</span><span class="p">:</span> <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">103</span><span class="p">],</span>
+                         <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">18</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">15</span><span class="p">]})</span>
+<span class="n">external</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"roll"</span><span class="p">:</span> <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">103</span><span class="p">],</span>
+                         <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">56</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">48</span><span class="p">]})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">internal</span><span class="p">,</span> <span class="n">external</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"roll"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">internal</span><span class="p">,</span> <span class="n">external</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"roll"</span><span class="p">,</span>
+               <span class="n">suffixes</span><span class="o">=</span><span class="p">(</span><span class="s2">"_int"</span><span class="p">,</span> <span class="s2">"_ext"</span><span class="p">)))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+internal = pd.DataFrame({&quot;roll&quot;: [101, 102, 103],
+                         &quot;marks&quot;: [18, 22, 15]})
+external = pd.DataFrame({&quot;roll&quot;: [101, 102, 103],
+                         &quot;marks&quot;: [56, 61, 48]})
+
+print(pd.merge(internal, external, on=&quot;roll&quot;))
+print()
+print(pd.merge(internal, external, on=&quot;roll&quot;,
+               suffixes=(&quot;_int&quot;, &quot;_ext&quot;)))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c09p04.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>   roll  marks_x  marks_y
+0   101       18       56
+1   102       22       61
+2   103       15       48
+
+   roll  marks_int  marks_ext
+0   101         18         56
+1   102         22         61
+2   103         15         48</pre></details></section>
+<section><h2>How the program works</h2><p>Both DataFrames have the column marks, so the first result names the internal marks marks_x and the external marks marks_y. No suffix is added to the key column roll, since it appears only once in the result.</p><p>Every merge in this subsection found a partner for every key value. Real tables are seldom so complete: a student may not have paid the fee yet, or a fee may be received from a roll number that has not been entered in the students table. The rows kept in such cases are decided by the type of join.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+internal = pd.DataFrame({&quot;roll&quot;: [101, 102, 103],
+                         &quot;marks&quot;: [18, 22, 15]})
+external = pd.DataFrame({&quot;roll&quot;: [101, 102, 103],
+                         &quot;marks&quot;: [56, 61, 48]})
+
+print(pd.merge(internal, external, on=&quot;roll&quot;))
+print()
+print(pd.merge(internal, external, on=&quot;roll&quot;,
+               suffixes=(&quot;_int&quot;, &quot;_ext&quot;)))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c09p03.html"><small>&larr; Previous</small>Program 9.3</a><a class="pn next" href="c09p05.html"><small>Next &rarr;</small>Program 9.5</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

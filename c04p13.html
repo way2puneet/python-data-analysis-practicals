@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.13: Select Rows and Columns by Label with loc | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 4.13 of Python for Data Analysis and Visualization: Program to Select Rows and Columns by Label with loc">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch04.html">Chapter 4</a> &rsaquo; Program 4.13</p>
+<p class="kicker">Chapter 4 &middot; Pandas Data Structures and Selection &middot; Program 13 of 17</p>
+<h1><span class="num">Program 4.13</span> Select Rows and Columns by Label with loc</h1>
+<p class="sec">Section 4.6.2 Selecting by Label with loc</p>
+<section><h2>About this program</h2><p>The loc indexer selects rows and columns of a DataFrame by their labels. Its general form is df.loc[rows, columns], where the part before the comma names the rows and the part after the comma names the columns. Each part may be a single label, a list of labels or a slice of labels. A single row label returns that row as a Series, and a list of row labels returns a DataFrame.</p><p>A label slice is written with a colon between two labels, as in &quot;R02&quot;:&quot;R04&quot;, and selects all the rows from the first label to the second label in the order of the index. Unlike a list slice, a label slice includes the end label. Rows and columns can be selected together by giving both parts, and a single value is selected by giving one row label and one column label. Program 4.13 shows these forms.</p></section>
+<div class="note"><b>Run order:</b> this program uses the data created by <a href="c04p11.html">Program 4.11</a>. In Jupyter Notebook, run Program 4.11 first in the same notebook. The Run button on this page does that for you automatically.</div>
+<section><h2>Program</h2><div class="code" data-file="c04p13.py">
+ <div class="codehead"><span class="fname">c04p13.py <small>6 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c04p13.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="c1"># students is the DataFrame created in Program 4.11</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"R03"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="s2">"R01"</span><span class="p">,</span> <span class="s2">"R04"</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"R02"</span><span class="p">:</span><span class="s2">"R04"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s2">"degree"</span><span class="p">:</span><span class="s2">"fee"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks of R05:"</span><span class="p">,</span> <span class="n">students</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"R05"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">])</span>
+</code></pre>
+ <textarea class="src" hidden># students is the DataFrame created in Program 4.11
+print(students.loc[&quot;R03&quot;])
+print(students.loc[[&quot;R01&quot;, &quot;R04&quot;]])
+print(students.loc[&quot;R02&quot;:&quot;R04&quot;, [&quot;name&quot;, &quot;marks&quot;]])
+print(students.loc[:, &quot;degree&quot;:&quot;fee&quot;])
+print(&quot;Marks of R05:&quot;, students.loc[&quot;R05&quot;, &quot;marks&quot;])</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c04p13.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>name              Arjun
+city      Visakhapatnam
+degree              BSc
+marks                62
+fee               42000
+Name: R03, dtype: object
+      name           city degree  marks    fee
+R01   Ravi  Visakhapatnam    BSc     78  42000
+R04  Meena         Guntur     BA     91  30000
+      name  marks
+R02   Sita     85
+R03  Arjun     62
+R04  Meena     91
+    degree  marks    fee
+R01    BSc     78  42000
+R02   BCom     85  38000
+R03    BSc     62  42000
+R04     BA     91  30000
+R05    BSc     55  42000
+R06   BCom     88  38000
+Marks of R05: 55</pre></details></section>
+<section><h2>How the program works</h2><p>A single label returns one row as a Series, printed vertically, whereas a list of labels returns a DataFrame. The slice &quot;R02&quot;:&quot;R04&quot; returns three rows, which shows that the end label R04 is included, and the list after the comma keeps only two columns. The last selection picks the single value at row R05 and column marks.</p></section>
+<section class="runner" id="run" data-deps="[&quot;import pandas as pd\n\ndata = {\&quot;name\&quot;: [\&quot;Ravi\&quot;, \&quot;Sita\&quot;, \&quot;Arjun\&quot;, \&quot;Meena\&quot;, \&quot;Kiran\&quot;, \&quot;Divya\&quot;],\n        \&quot;city\&quot;: [\&quot;Visakhapatnam\&quot;, \&quot;Vijayawada\&quot;, \&quot;Visakhapatnam\&quot;,\n                 \&quot;Guntur\&quot;, \&quot;Kakinada\&quot;, \&quot;Visakhapatnam\&quot;],\n        \&quot;degree\&quot;: [\&quot;BSc\&quot;, \&quot;BCom\&quot;, \&quot;BSc\&quot;, \&quot;BA\&quot;, \&quot;BSc\&quot;, \&quot;BCom\&quot;],\n        \&quot;marks\&quot;: [78, 85, 62, 91, 55, 88],\n        \&quot;fee\&quot;: [42000, 38000, 42000, 30000, 42000, 38000]}\nrolls = [\&quot;R01\&quot;, \&quot;R02\&quot;, \&quot;R03\&quot;, \&quot;R04\&quot;, \&quot;R05\&quot;, \&quot;R06\&quot;]\nstudents = pd.DataFrame(data, index=rolls)\nprint(students)&quot;]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code"># students is the DataFrame created in Program 4.11
+print(students.loc[&quot;R03&quot;])
+print(students.loc[[&quot;R01&quot;, &quot;R04&quot;]])
+print(students.loc[&quot;R02&quot;:&quot;R04&quot;, [&quot;name&quot;, &quot;marks&quot;]])
+print(students.loc[:, &quot;degree&quot;:&quot;fee&quot;])
+print(&quot;Marks of R05:&quot;, students.loc[&quot;R05&quot;, &quot;marks&quot;])</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Run <a href="c04p11.html">Program 4.11</a> in an earlier cell of the same notebook first.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol></section>
+<nav class="prevnext"><a class="pn prev" href="c04p12.html"><small>&larr; Previous</small>Program 4.12</a><a class="pn next" href="c04p14.html"><small>Next &rarr;</small>Program 4.14</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

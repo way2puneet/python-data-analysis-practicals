@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 7.13: Apply a Function to the Columns and Rows of a DataFrame | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 7.13 of Python for Data Analysis and Visualization: Program to Apply a Function to the Columns and Rows of a DataFrame">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch07.html">Chapter 7</a> &rsaquo; Program 7.13</p>
+<p class="kicker">Chapter 7 &middot; Data Cleaning &middot; Program 13 of 13</p>
+<h1><span class="num">Program 7.13</span> Apply a Function to the Columns and Rows of a DataFrame</h1>
+<p class="sec">Section 7.8.2 Transforming Data Using Functions</p>
+<section><h2>About this program</h2><p>The function grade() returns Distinction for Ravi (92) and Divya (78), Pass for Sita (67) and Arun (45), and Fail for Kiran (30), and the resulting Series has the dtype str because every returned value is text. The last result, produced by apply() with the same function grade(), is identical to the first.</p><p>Called on a DataFrame, apply() passes each column, one at a time, to the function as a Series and collects the results. With axis=1, it passes each row instead, so a calculation can combine several columns of the same row. Program 7.13 finds the range of marks (highest minus lowest) in each subject and the total and average marks of each student.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c07p13.py">
+ <div class="codehead"><span class="fname">c07p13.py <small>12 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c07p13.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">marks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"maths"</span><span class="p">:</span> <span class="p">[</span><span class="mi">92</span><span class="p">,</span> <span class="mi">67</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">78</span><span class="p">],</span>
+                      <span class="s2">"stats"</span><span class="p">:</span> <span class="p">[</span><span class="mi">85</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">90</span><span class="p">],</span>
+                      <span class="s2">"python"</span><span class="p">:</span> <span class="p">[</span><span class="mi">88</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">95</span><span class="p">]},</span>
+                     <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arun"</span><span class="p">,</span> <span class="s2">"Divya"</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">col</span><span class="p">:</span> <span class="n">col</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">col</span><span class="o">.</span><span class="n">min</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="n">row</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+marks = pd.DataFrame({&quot;maths&quot;: [92, 67, 45, 78],
+                      &quot;stats&quot;: [85, 72, 58, 90],
+                      &quot;python&quot;: [88, 60, 52, 95]},
+                     index=[&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arun&quot;, &quot;Divya&quot;])
+
+print(marks.apply(lambda col: col.max() - col.min()))
+print()
+print(marks.apply(lambda row: row.sum(), axis=1))
+print()
+print(marks.apply(lambda row: row.mean(), axis=1).round(2))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c07p13.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>maths     47
+stats     32
+python    43
+dtype: int64
+
+Ravi     265
+Sita     199
+Arun     155
+Divya    263
+dtype: int64
+
+Ravi     88.33
+Sita     66.33
+Arun     51.67
+Divya    87.67
+dtype: float64</pre></details></section>
+<section><h2>How the program works</h2><p>In the first result, the lambda receives each subject column, so 92 − 45 = 47 is the range of maths. With axis=1, the lambda receives each student&#x27;s row, so 92 + 85 + 88 = 265 is the total of Ravi, and his average is 265 / 3 = 88.33.</p><p>A third method, DataFrame.map(), applies a function to every single value of a DataFrame and returns a DataFrame of the same shape. It is the element-wise method of a DataFrame, used for tasks such as rounding every value or formatting every value as text. For example, if prices is a DataFrame of prices, prices.map(round) rounds every price in it.</p><p>The three methods differ in the object they work on and in what they pass to the function, as compared in Table 7.4.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+marks = pd.DataFrame({&quot;maths&quot;: [92, 67, 45, 78],
+                      &quot;stats&quot;: [85, 72, 58, 90],
+                      &quot;python&quot;: [88, 60, 52, 95]},
+                     index=[&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arun&quot;, &quot;Divya&quot;])
+
+print(marks.apply(lambda col: col.max() - col.min()))
+print()
+print(marks.apply(lambda row: row.sum(), axis=1))
+print()
+print(marks.apply(lambda row: row.mean(), axis=1).round(2))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c07p12.html"><small>&larr; Previous</small>Program 7.12</a><a class="pn next" href="c08p01.html"><small>Next &rarr;</small>Program 8.1</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

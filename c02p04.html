@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 2.4: Compare Marks with a Pass Mark and between Two Tests | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 2.4 of Python for Data Analysis and Visualization: Program to Compare Marks with a Pass Mark and between Two Tests">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch02.html">Chapter 2</a> &rsaquo; Program 2.4</p>
+<p class="kicker">Chapter 2 &middot; Array Operations and Indexing &middot; Program 4 of 17</p>
+<h1><span class="num">Program 2.4</span> Compare Marks with a Pass Mark and between Two Tests</h1>
+<p class="sec">Section 2.2 Arithmetic with Arrays &middot; 3. Comparison Operators</p>
+<section><h2>About this program</h2><p>A comparison can be made between an array and a scalar, such as a pass mark of 40, or between two arrays of the same shape, such as the marks of the same students in two tests. Program 2.4 shows both forms.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c02p04.py">
+ <div class="codehead"><span class="fname">c02p04.py <small>12 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c02p04.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">marks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">78</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">29</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span> <span class="o">&lt;</span> <span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span> <span class="o">==</span> <span class="mi">40</span><span class="p">)</span>
+
+<span class="n">test1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">55</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">66</span><span class="p">])</span>
+<span class="n">test2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">58</span><span class="p">,</span> <span class="mi">57</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">70</span><span class="p">])</span>
+<span class="n">improved</span> <span class="o">=</span> <span class="n">test2</span> <span class="o">&gt;</span> <span class="n">test1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">improved</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">improved</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+marks = np.array([78, 35, 62, 40, 29])
+print(marks &gt;= 40)
+print(marks &lt; 40)
+print(marks == 40)
+
+test1 = np.array([55, 60, 72, 48, 66])
+test2 = np.array([58, 57, 80, 48, 70])
+improved = test2 &gt; test1
+print(improved)
+print(improved.dtype)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c02p04.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>[ True False  True  True False]
+[False  True False False  True]
+[False False False  True False]
+[ True False  True False  True]
+bool</pre></details></section>
+<section><h2>How the program works</h2><p>In the comparison of the two tests, the result is True where the second test is higher (58 &gt; 55, 80 &gt; 72 and 70 &gt; 66) and False for 57, which is lower than 60, and for 48, which is equal to 48. Printing improved.dtype confirms that the result has the dtype bool.</p><p>Arithmetic and comparison act on all the elements of an array together. Many tasks, however, need only some of the elements, and they are taken out of an array by indexing and slicing.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+marks = np.array([78, 35, 62, 40, 29])
+print(marks &gt;= 40)
+print(marks &lt; 40)
+print(marks == 40)
+
+test1 = np.array([55, 60, 72, 48, 66])
+test2 = np.array([58, 57, 80, 48, 70])
+improved = test2 &gt; test1
+print(improved)
+print(improved.dtype)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c02p03.html"><small>&larr; Previous</small>Program 2.3</a><a class="pn next" href="c02p05.html"><small>Next &rarr;</small>Program 2.5</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

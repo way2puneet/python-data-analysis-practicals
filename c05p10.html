@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.10: Select Unique and Duplicated Labels of a DataFrame | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 5.10 of Python for Data Analysis and Visualization: Program to Select Unique and Duplicated Labels of a DataFrame">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch05.html">Chapter 5</a> &rsaquo; Program 5.10</p>
+<p class="kicker">Chapter 5 &middot; Pandas Data Operations &middot; Program 10 of 11</p>
+<h1><span class="num">Program 5.10</span> Select Unique and Duplicated Labels of a DataFrame</h1>
+<p class="sec">Section 5.5 Handling Duplicate Indexes &middot; 2. Selecting a Duplicated Label</p>
+<section><h2>About this program</h2><p>Selecting a unique label of a Series returns a single value, called a scalar, whereas selecting a duplicated label returns a Series that holds all the rows with that label.</p><p>A DataFrame behaves in the same manner. Selecting a unique row label with loc returns that row as a Series, whereas selecting a duplicated label returns a DataFrame. Program 5.10 shows this with the stock records of a grocery store in Kakinada, identified by batch codes.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c05p10.py">
+ <div class="codehead"><span class="fname">c05p10.py <small>9 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c05p10.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">stock</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"item"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Rice"</span><span class="p">,</span> <span class="s2">"Sugar"</span><span class="p">,</span> <span class="s2">"Rice"</span><span class="p">,</span> <span class="s2">"Oil"</span><span class="p">],</span>
+                      <span class="s2">"qty"</span><span class="p">:</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">20</span><span class="p">]},</span>
+                     <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"B101"</span><span class="p">,</span> <span class="s2">"B102"</span><span class="p">,</span> <span class="s2">"B101"</span><span class="p">,</span> <span class="s2">"B103"</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">stock</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"B102"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stock</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"B101"</span><span class="p">])</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+stock = pd.DataFrame({&quot;item&quot;: [&quot;Rice&quot;, &quot;Sugar&quot;, &quot;Rice&quot;, &quot;Oil&quot;],
+                      &quot;qty&quot;: [50, 30, 45, 20]},
+                     index=[&quot;B101&quot;, &quot;B102&quot;, &quot;B101&quot;, &quot;B103&quot;])
+
+print(stock.loc[&quot;B102&quot;])
+print()
+print(stock.loc[&quot;B101&quot;])</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c05p10.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>item    Sugar
+qty        30
+Name: B102, dtype: object
+
+      item  qty
+B101  Rice   50
+B101  Rice   45</pre></details></section>
+<section><h2>How the program works</h2><p>The code B101 appears twice, so stock.loc[&quot;B101&quot;] returns a DataFrame of two rows. A program that expects one value or one row may therefore fail or give a wrong result when the label it selects is duplicated.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+stock = pd.DataFrame({&quot;item&quot;: [&quot;Rice&quot;, &quot;Sugar&quot;, &quot;Rice&quot;, &quot;Oil&quot;],
+                      &quot;qty&quot;: [50, 30, 45, 20]},
+                     index=[&quot;B101&quot;, &quot;B102&quot;, &quot;B101&quot;, &quot;B103&quot;])
+
+print(stock.loc[&quot;B102&quot;])
+print()
+print(stock.loc[&quot;B101&quot;])</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c05p09.html"><small>&larr; Previous</small>Program 5.9</a><a class="pn next" href="c05p11.html"><small>Next &rarr;</small>Program 5.11</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

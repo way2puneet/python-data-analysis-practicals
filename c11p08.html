@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 11.8: Set Colours, Markers, Line Styles and a Format String | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 11.8 of Python for Data Analysis and Visualization: Program to Set Colours, Markers, Line Styles and a Format String">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch11.html">Chapter 11</a> &rsaquo; Program 11.8</p>
+<p class="kicker">Chapter 11 &middot; Data Visualization with Matplotlib &middot; Program 8 of 12</p>
+<h1><span class="num">Program 11.8</span> Set Colours, Markers, Line Styles and a Format String</h1>
+<p class="sec">Section 11.4 Customization &middot; 2. Colours, Markers and Line Styles</p>
+<section><h2>About this program</h2><p>A format string is a short string that sets the colour, the marker and the line style of a line in one argument, written immediately after the data in plt.plot(). It is generally written in the order colour, marker and line style, and any of the three parts may be left out. For example, &quot;ro--&quot; draws red circles joined by a dashed line, &quot;bs-&quot; draws blue squares joined by a solid line, and &quot;g^:&quot; draws green triangles joined by a dotted line.</p><p>Two further functions control the axes themselves. The function plt.xticks() sets the positions at which ticks and tick labels appear on the x-axis, and plt.ylim(bottom, top) fixes the range of the y-axis instead of letting Matplotlib choose it from the data. For example, plt.ylim(0, 100) suits a chart of marks out of 100. Program 11.8 draws the maximum temperature of three cities over one week; the line of Kurnool is set with a format string.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c11p08.py">
+ <div class="codehead"><span class="fname">c11p08.py <small>17 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c11p08.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">days</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Tue"</span><span class="p">,</span> <span class="s2">"Wed"</span><span class="p">,</span> <span class="s2">"Thu"</span><span class="p">,</span> <span class="s2">"Fri"</span><span class="p">,</span> <span class="s2">"Sat"</span><span class="p">,</span> <span class="s2">"Sun"</span><span class="p">]</span>
+<span class="n">vizag</span> <span class="o">=</span> <span class="p">[</span><span class="mi">31</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">33</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">31</span><span class="p">]</span>
+<span class="n">tirupati</span> <span class="o">=</span> <span class="p">[</span><span class="mi">34</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">37</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">33</span><span class="p">]</span>
+<span class="n">kurnool</span> <span class="o">=</span> <span class="p">[</span><span class="mi">37</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">39</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">38</span><span class="p">,</span> <span class="mi">37</span><span class="p">,</span> <span class="mi">36</span><span class="p">]</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">vizag</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span>
+         <span class="n">linestyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Visakhapatnam"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">tirupati</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"green"</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"s"</span><span class="p">,</span>
+         <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Tirupati"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">kurnool</span><span class="p">,</span> <span class="s2">"r^:"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Kurnool"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Maximum Temperature in One Week"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Day"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Temperature (°C)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre>
+ <textarea class="src" hidden>import matplotlib.pyplot as plt
+
+days = [&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;]
+vizag = [31, 32, 32, 33, 31, 30, 31]
+tirupati = [34, 35, 37, 36, 35, 34, 33]
+kurnool = [37, 38, 39, 40, 38, 37, 36]
+
+plt.plot(days, vizag, color=&quot;blue&quot;, marker=&quot;o&quot;,
+         linestyle=&quot;-&quot;, label=&quot;Visakhapatnam&quot;)
+plt.plot(days, tirupati, color=&quot;green&quot;, marker=&quot;s&quot;,
+         linestyle=&quot;--&quot;, label=&quot;Tirupati&quot;)
+plt.plot(days, kurnool, &quot;r^:&quot;, linewidth=3, label=&quot;Kurnool&quot;)
+plt.title(&quot;Maximum Temperature in One Week&quot;)
+plt.xlabel(&quot;Day&quot;)
+plt.ylabel(&quot;Temperature (°C)&quot;)
+plt.legend()
+plt.show()</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c11p08.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure></section>
+<section><h2>How the program works</h2><p>In Fig. 11.10, the temperatures of Visakhapatnam are drawn as a blue solid line with circles, and those of Tirupati as a green dashed line with squares. The format string &quot;r^:&quot; draws the line of Kurnool as a red dotted line with triangles, and linewidth=3 makes it twice as thick as the default line.</p><p>Customization changes the elements of a chart one by one, and every chart so far has kept the default size, a plain white background and no grid. The overall appearance of the whole figure is controlled by styling.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import matplotlib.pyplot as plt
+
+days = [&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;]
+vizag = [31, 32, 32, 33, 31, 30, 31]
+tirupati = [34, 35, 37, 36, 35, 34, 33]
+kurnool = [37, 38, 39, 40, 38, 37, 36]
+
+plt.plot(days, vizag, color=&quot;blue&quot;, marker=&quot;o&quot;,
+         linestyle=&quot;-&quot;, label=&quot;Visakhapatnam&quot;)
+plt.plot(days, tirupati, color=&quot;green&quot;, marker=&quot;s&quot;,
+         linestyle=&quot;--&quot;, label=&quot;Tirupati&quot;)
+plt.plot(days, kurnool, &quot;r^:&quot;, linewidth=3, label=&quot;Kurnool&quot;)
+plt.title(&quot;Maximum Temperature in One Week&quot;)
+plt.xlabel(&quot;Day&quot;)
+plt.ylabel(&quot;Temperature (°C)&quot;)
+plt.legend()
+plt.show()</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: matplotlib. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c11p07.html"><small>&larr; Previous</small>Program 11.7</a><a class="pn next" href="c11p09.html"><small>Next &rarr;</small>Program 11.9</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 3.7: Find the Variance and Standard Deviation of Marks | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 3.7 of Python for Data Analysis and Visualization: Program to Find the Variance and Standard Deviation of Marks">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch03.html">Chapter 3</a> &rsaquo; Program 3.7</p>
+<p class="kicker">Chapter 3 &middot; NumPy Functions and Random Numbers &middot; Program 7 of 12</p>
+<h1><span class="num">Program 3.7</span> Find the Variance and Standard Deviation of Marks</h1>
+<p class="sec">Section 3.3 Basic Mathematical and Statistical Functions &middot; 2. Variance and Standard Deviation</p>
+<section><h2>About this program</h2><p>The mean is 350 ÷ 5 = 70, the variance is 10 ÷ 5 = 2, and the standard deviation is the square root of 2, about 1.4142. For Bindu, the deviations are -20, 20, -10, 15 and -5, and the squared deviations 400, 400, 100, 225 and 25 add up to 1150, so her variance is 1150 ÷ 5 = 230 and her standard deviation is about 15.17.</p><p>By default, np.var() and np.std() divide by n, the number of values. This is the population formula, used when the values form the whole group of interest, and it corresponds to the argument ddof=0 (delta degrees of freedom). When the values are only a sample taken from a larger group, the divisor n − 1 is generally used instead, and it is requested with ddof=1. Program 3.7 calculates these measures for both students.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c03p07.py">
+ <div class="codehead"><span class="fname">c03p07.py <small>10 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c03p07.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Marks of two students in five unit tests</span>
+<span class="n">anil</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">70</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="mi">71</span><span class="p">,</span> <span class="mi">69</span><span class="p">])</span>
+<span class="n">bindu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">50</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">65</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mean:    "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">anil</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">bindu</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Variance:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">anil</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">bindu</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Std dev: "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">anil</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">bindu</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sample variance of Anil:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">anil</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+# Marks of two students in five unit tests
+anil = np.array([70, 72, 68, 71, 69])
+bindu = np.array([50, 90, 60, 85, 65])
+
+print(&quot;Mean:    &quot;, np.mean(anil), np.mean(bindu))
+print(&quot;Variance:&quot;, np.var(anil), np.var(bindu))
+print(&quot;Std dev: &quot;, np.std(anil), np.std(bindu))
+print(&quot;Sample variance of Anil:&quot;, np.var(anil, ddof=1))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c03p07.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>Mean:     70.0 70.0
+Variance: 2.0 230.0
+Std dev:  1.4142135623730951 15.165750888103101
+Sample variance of Anil: 2.5</pre></details></section>
+<section><h2>How the program works</h2><p>Bindu&#x27;s standard deviation is about ten times Anil&#x27;s, which shows in numbers that her marks are far more scattered, although the two means are equal. The sample variance of Anil is printed as 2.5, which is 10 ÷ 4, because ddof=1 makes the divisor n − 1 = 4 instead of 5.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+# Marks of two students in five unit tests
+anil = np.array([70, 72, 68, 71, 69])
+bindu = np.array([50, 90, 60, 85, 65])
+
+print(&quot;Mean:    &quot;, np.mean(anil), np.mean(bindu))
+print(&quot;Variance:&quot;, np.var(anil), np.var(bindu))
+print(&quot;Std dev: &quot;, np.std(anil), np.std(bindu))
+print(&quot;Sample variance of Anil:&quot;, np.var(anil, ddof=1))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: numpy. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c03p06.html"><small>&larr; Previous</small>Program 3.6</a><a class="pn next" href="c03p08.html"><small>Next &rarr;</small>Program 3.8</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 1: Create and Manipulate NumPy ndarrays; Explore Data Types | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 1: Create and Manipulate NumPy ndarrays; Explore Data Types">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 1</p>
+<p class="kicker lab">Lab Practical 1 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 1</span> Create and Manipulate NumPy ndarrays; Explore Data Types</h1>
+<p class="sec">Chapter 1: NumPy Arrays &middot; Based on Programs <a href="c01p03.html">1.3</a>, <a href="c01p04.html">1.4</a>, <a href="c01p05.html">1.5</a>, <a href="c01p06.html">1.6</a>, <a href="c01p07.html">1.7</a>, <a href="c01p08.html">1.8</a>, <a href="c01p09.html">1.9</a>, <a href="c01p10.html">1.10</a></p>
+<section><h2>Aim</h2><p>To create one-, two- and three-dimensional NumPy arrays, display their attributes, create arrays with NumPy functions, change their shape and explore their data types.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab01.py">
+ <div class="codehead"><span class="fname">lab01.py <small>51 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab01.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Step 1: Create arrays of different dimensions</span>
+<span class="n">marks_1d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">70</span><span class="p">])</span>
+<span class="n">marks_2d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">],</span>
+                     <span class="p">[</span><span class="mi">91</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">88</span><span class="p">]])</span>
+<span class="n">marks_3d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">],</span> <span class="p">[</span><span class="mi">62</span><span class="p">,</span> <span class="mi">91</span><span class="p">]],</span>
+                     <span class="p">[[</span><span class="mi">70</span><span class="p">,</span> <span class="mi">88</span><span class="p">],</span> <span class="p">[</span><span class="mi">55</span><span class="p">,</span> <span class="mi">67</span><span class="p">]]])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"1-D array:"</span><span class="p">,</span> <span class="n">marks_1d</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2-D array:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks_2d</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"3-D array:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks_3d</span><span class="p">)</span>
+
+<span class="c1"># Step 2: Display the attributes of each array</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Attributes  ndim  shape      size  dtype  itemsize"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">arr</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"1-D"</span><span class="p">,</span> <span class="n">marks_1d</span><span class="p">),</span> <span class="p">(</span><span class="s2">"2-D"</span><span class="p">,</span> <span class="n">marks_2d</span><span class="p">),</span> <span class="p">(</span><span class="s2">"3-D"</span><span class="p">,</span> <span class="n">marks_3d</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;11</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">arr</span><span class="o">.</span><span class="n">ndim</span><span class="si">:</span><span class="s2">&lt;5</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">arr</span><span class="o">.</span><span class="n">size</span><span class="si">:</span><span class="s2">&lt;5</span><span class="si">}</span><span class="s2"> "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="si">:</span><span class="s2">&lt;6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">arr</span><span class="o">.</span><span class="n">itemsize</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Step 3: Create arrays with NumPy functions</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">zeros :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ones  :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"full  :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"arange:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"linspace:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Identity matrix:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">))</span>
+
+<span class="c1"># Step 4: Manipulate the shape of an array</span>
+<span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Reshaped to 3 x 4:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Reshaped to 2 x 2 x 3:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Flattened again:"</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+
+<span class="c1"># Step 5: Explore data types</span>
+<span class="n">cities</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Visakhapatnam"</span><span class="p">])</span>
+<span class="n">passed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">])</span>
+<span class="n">heights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">152.5</span><span class="p">,</span> <span class="mf">160.0</span><span class="p">,</span> <span class="mf">148.75</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">arr</span> <span class="ow">in</span> <span class="p">(</span><span class="n">marks_1d</span><span class="p">,</span> <span class="n">heights</span><span class="p">,</span> <span class="n">passed</span><span class="p">,</span> <span class="n">cities</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">arr</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+
+<span class="n">prices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">12.8</span><span class="p">,</span> <span class="mf">45.5</span><span class="p">,</span> <span class="mf">7.2</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Set with dtype   :"</span><span class="p">,</span> <span class="n">prices</span><span class="p">,</span> <span class="n">prices</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Converted to int :"</span><span class="p">,</span> <span class="n">prices</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Text to numbers  :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="s2">"101"</span><span class="p">,</span> <span class="s2">"205"</span><span class="p">,</span> <span class="s2">"350"</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Numbers to bool  :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+
+# Step 1: Create arrays of different dimensions
+marks_1d = np.array([78, 85, 62, 91, 70])
+marks_2d = np.array([[78, 85, 62],
+                     [91, 70, 88]])
+marks_3d = np.array([[[78, 85], [62, 91]],
+                     [[70, 88], [55, 67]]])
+
+print(&quot;1-D array:&quot;, marks_1d)
+print(&quot;2-D array:&quot;)
+print(marks_2d)
+print(&quot;3-D array:&quot;)
+print(marks_3d)
+
+# Step 2: Display the attributes of each array
+print(&quot;\nAttributes  ndim  shape      size  dtype  itemsize&quot;)
+for name, arr in [(&quot;1-D&quot;, marks_1d), (&quot;2-D&quot;, marks_2d), (&quot;3-D&quot;, marks_3d)]:
+    print(f&quot;{name:&lt;11} {arr.ndim:&lt;5} {str(arr.shape):&lt;10} {arr.size:&lt;5} &quot;
+          f&quot;{str(arr.dtype):&lt;6} {arr.itemsize}&quot;)
+
+# Step 3: Create arrays with NumPy functions
+print(&quot;\nzeros :&quot;, np.zeros(4))
+print(&quot;ones  :&quot;, np.ones(3, dtype=int))
+print(&quot;full  :&quot;, np.full(3, 50))
+print(&quot;arange:&quot;, np.arange(10, 31, 5))
+print(&quot;linspace:&quot;, np.linspace(0, 1, 5))
+print(&quot;Identity matrix:&quot;)
+print(np.eye(3, dtype=int))
+
+# Step 4: Manipulate the shape of an array
+values = np.arange(1, 13)
+table = values.reshape(3, 4)
+print(&quot;\nReshaped to 3 x 4:&quot;)
+print(table)
+print(&quot;Reshaped to 2 x 2 x 3:&quot;)
+print(values.reshape(2, 2, -1))
+print(&quot;Flattened again:&quot;, table.ravel())
+
+# Step 5: Explore data types
+cities = np.array([&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Visakhapatnam&quot;])
+passed = np.array([True, False, True])
+heights = np.array([152.5, 160.0, 148.75])
+for arr in (marks_1d, heights, passed, cities):
+    print(arr, &quot;-&gt;&quot;, arr.dtype)
+
+prices = np.array([12.8, 45.5, 7.2], dtype=np.float32)
+print(&quot;\nSet with dtype   :&quot;, prices, prices.dtype)
+print(&quot;Converted to int :&quot;, prices.astype(np.int32))
+print(&quot;Text to numbers  :&quot;, np.array([&quot;101&quot;, &quot;205&quot;, &quot;350&quot;]).astype(int))
+print(&quot;Numbers to bool  :&quot;, np.array([0, 3, 0, 7]).astype(bool))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab01.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>1-D array: [78 85 62 91 70]
+2-D array:
+[[78 85 62]
+ [91 70 88]]
+3-D array:
+[[[78 85]
+  [62 91]]
+
+ [[70 88]
+  [55 67]]]
+
+Attributes  ndim  shape      size  dtype  itemsize
+1-D         1     (5,)       5     int64  8
+2-D         2     (2, 3)     6     int64  8
+3-D         3     (2, 2, 2)  8     int64  8
+
+zeros : [0. 0. 0. 0.]
+ones  : [1 1 1]
+full  : [50 50 50]
+arange: [10 15 20 25 30]
+linspace: [0.   0.25 0.5  0.75 1.  ]
+Identity matrix:
+[[1 0 0]
+ [0 1 0]
+ [0 0 1]]
+
+Reshaped to 3 x 4:
+[[ 1  2  3  4]
+ [ 5  6  7  8]
+ [ 9 10 11 12]]
+Reshaped to 2 x 2 x 3:
+[[[ 1  2  3]
+  [ 4  5  6]]
+
+ [[ 7  8  9]
+  [10 11 12]]]
+Flattened again: [ 1  2  3  4  5  6  7  8  9 10 11 12]
+[78 85 62 91 70] -&gt; int64
+[152.5  160.   148.75] -&gt; float64
+[ True False  True] -&gt; bool
+[&#x27;Guntur&#x27; &#x27;Nellore&#x27; &#x27;Visakhapatnam&#x27;] -&gt; &lt;U13
+
+Set with dtype   : [12.8 45.5  7.2] float32
+Converted to int : [12 45  7]
+Text to numbers  : [101 205 350]
+Numbers to bool  : [False  True False  True]</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 builds arrays from a list, a list of lists and a list of lists of lists. The number of nested brackets decides the number of dimensions.</li><li>Step 2 prints the attributes ndim (number of dimensions), shape (size along each axis), size (total elements), dtype (type of every element) and itemsize (bytes per element) of each array in one neat table.</li><li>Step 3 uses zeros(), ones(), full(), arange(), linspace() and eye(). zeros() gives floats (0.) by default, while dtype=int makes ones() give integers.</li><li>Step 4 arranges the 12 values 1 to 12 as 3 × 4 and as 2 × 2 × 3 with reshape(). The −1 asks NumPy to work out that size. ravel() flattens the table back into one row.</li><li>Step 5 shows the default dtypes: int64 for whole numbers, float64 for decimals, bool for True/False and &lt;U13 for text (the longest city, Visakhapatnam, has 13 letters). astype() converts types: 12.8 becomes 12 because the decimal part is dropped, and 0 becomes False while every other number becomes True.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+
+# Step 1: Create arrays of different dimensions
+marks_1d = np.array([78, 85, 62, 91, 70])
+marks_2d = np.array([[78, 85, 62],
+                     [91, 70, 88]])
+marks_3d = np.array([[[78, 85], [62, 91]],
+                     [[70, 88], [55, 67]]])
+
+print(&quot;1-D array:&quot;, marks_1d)
+print(&quot;2-D array:&quot;)
+print(marks_2d)
+print(&quot;3-D array:&quot;)
+print(marks_3d)
+
+# Step 2: Display the attributes of each array
+print(&quot;\nAttributes  ndim  shape      size  dtype  itemsize&quot;)
+for name, arr in [(&quot;1-D&quot;, marks_1d), (&quot;2-D&quot;, marks_2d), (&quot;3-D&quot;, marks_3d)]:
+    print(f&quot;{name:&lt;11} {arr.ndim:&lt;5} {str(arr.shape):&lt;10} {arr.size:&lt;5} &quot;
+          f&quot;{str(arr.dtype):&lt;6} {arr.itemsize}&quot;)
+
+# Step 3: Create arrays with NumPy functions
+print(&quot;\nzeros :&quot;, np.zeros(4))
+print(&quot;ones  :&quot;, np.ones(3, dtype=int))
+print(&quot;full  :&quot;, np.full(3, 50))
+print(&quot;arange:&quot;, np.arange(10, 31, 5))
+print(&quot;linspace:&quot;, np.linspace(0, 1, 5))
+print(&quot;Identity matrix:&quot;)
+print(np.eye(3, dtype=int))
+
+# Step 4: Manipulate the shape of an array
+values = np.arange(1, 13)
+table = values.reshape(3, 4)
+print(&quot;\nReshaped to 3 x 4:&quot;)
+print(table)
+print(&quot;Reshaped to 2 x 2 x 3:&quot;)
+print(values.reshape(2, 2, -1))
+print(&quot;Flattened again:&quot;, table.ravel())
+
+# Step 5: Explore data types
+cities = np.array([&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Visakhapatnam&quot;])
+passed = np.array([True, False, True])
+heights = np.array([152.5, 160.0, 148.75])
+for arr in (marks_1d, heights, passed, cities):
+    print(arr, &quot;-&gt;&quot;, arr.dtype)
+
+prices = np.array([12.8, 45.5, 7.2], dtype=np.float32)
+print(&quot;\nSet with dtype   :&quot;, prices, prices.dtype)
+print(&quot;Converted to int :&quot;, prices.astype(np.int32))
+print(&quot;Text to numbers  :&quot;, np.array([&quot;101&quot;, &quot;205&quot;, &quot;350&quot;]).astype(int))
+print(&quot;Numbers to bool  :&quot;, np.array([0, 3, 0, 7]).astype(bool))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical01</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab01.py</code> with <b>Download</b> and run <code>py -3.15 lab01.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What is an ndarray?</summary><p>An ndarray is NumPy&#x27;s N-dimensional array: a fixed-size container in which all elements have the same data type.</p></details><details class="qa"><summary>Q2. What is the difference between shape and size?</summary><p>shape gives the number of elements along each axis, such as (2, 3); size gives the total number of elements, here 6.</p></details><details class="qa"><summary>Q3. Why does np.zeros(4) print 0. instead of 0?</summary><p>The default dtype of zeros() is float64, so each zero is a floating-point value.</p></details><details class="qa"><summary>Q4. What does −1 mean in reshape(2, 2, -1)?</summary><p>NumPy calculates that dimension from the size of the array; 12 ÷ (2 × 2) = 3.</p></details><details class="qa"><summary>Q5. Does astype() change the original array?</summary><p>No. astype() always returns a new array, so the result must be stored in a variable.</p></details></section>
+<nav class="prevnext"><span></span><a class="pn next" href="lab02.html"><small>Next &rarr;</small>Practical 2</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

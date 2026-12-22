@@ -1,0 +1,12 @@
+import pandas as pd
+
+bills = pd.DataFrame({"city": ["Guntur", "Tirupati", "Guntur",
+                               "Vijayawada", "Tirupati", "Vijayawada",
+                               "Guntur", "Vijayawada"],
+                      "amount": [1800, 2400, 1500, 2100,
+                                 1200, 3200, 900, 1600]})
+
+groups = bills.groupby("city")
+print(groups["amount"].sum())
+print()
+print(groups["amount"].mean())

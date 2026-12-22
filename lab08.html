@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 8: Sort, Rank, Drop Entries and Handle Duplicate Indexes in Pandas | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 8: Sort, Rank, Drop Entries and Handle Duplicate Indexes in Pandas">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 8</p>
+<p class="kicker lab">Lab Practical 8 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 8</span> Sort, Rank, Drop Entries and Handle Duplicate Indexes in Pandas</h1>
+<p class="sec">Chapter 5: Pandas Data Operations &middot; Based on Programs <a href="c05p05.html">5.5</a>, <a href="c05p06.html">5.6</a>, <a href="c05p07.html">5.7</a>, <a href="c05p08.html">5.8</a>, <a href="c05p09.html">5.9</a>, <a href="c05p10.html">5.10</a>, <a href="c05p11.html">5.11</a></p>
+<section><h2>Aim</h2><p>To sort a DataFrame by index and by values, rank values with different tie methods, drop rows and columns, and find, select and remove duplicate index labels.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab08.py">
+ <div class="codehead"><span class="fname">lab08.py <small>53 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab08.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">,</span> <span class="s2">"Kiran"</span><span class="p">,</span> <span class="s2">"Divya"</span><span class="p">],</span>
+                         <span class="s2">"course"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BCom"</span><span class="p">,</span> <span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BA"</span><span class="p">,</span> <span class="s2">"BCom"</span><span class="p">,</span> <span class="s2">"BSc"</span><span class="p">],</span>
+                         <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">78</span><span class="p">]},</span>
+                        <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"R04"</span><span class="p">,</span> <span class="s2">"R02"</span><span class="p">,</span> <span class="s2">"R06"</span><span class="p">,</span> <span class="s2">"R01"</span><span class="p">,</span> <span class="s2">"R05"</span><span class="p">,</span> <span class="s2">"R03"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+
+<span class="c1"># Step 1: Sort by the index and by the column names</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Sorted by index:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">sort_index</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Sorted by index in descending order:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Columns sorted by name:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+
+<span class="c1"># Step 2: Sort by values</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Sorted by marks (highest first):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"marks"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Sorted by course, then by marks:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"course"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">]))</span>
+
+<span class="c1"># Step 3: Rank values with different methods for ties</span>
+<span class="n">students</span><span class="p">[</span><span class="s2">"rank_avg"</span><span class="p">]</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">students</span><span class="p">[</span><span class="s2">"rank_min"</span><span class="p">]</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"min"</span><span class="p">)</span>
+<span class="n">students</span><span class="p">[</span><span class="s2">"rank_dense"</span><span class="p">]</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"dense"</span><span class="p">)</span>
+<span class="n">students</span><span class="p">[</span><span class="s2">"rank_first"</span><span class="p">]</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"first"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Ranks of marks:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+<span class="n">students</span> <span class="o">=</span> <span class="n">students</span><span class="p">[[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"course"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">]]</span>
+
+<span class="c1"># Step 4: Drop entries (rows and columns)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">After dropping rows R02 and R05:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">"R02"</span><span class="p">,</span> <span class="s2">"R05"</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">After dropping the column course:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"course"</span><span class="p">))</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Series after dropping 'c':"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"c"</span><span class="p">))</span>
+
+<span class="c1"># Step 5: Handle duplicate index labels</span>
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">520</span><span class="p">,</span> <span class="mi">480</span><span class="p">,</span> <span class="mi">610</span><span class="p">,</span> <span class="mi">390</span><span class="p">,</span> <span class="mi">455</span><span class="p">],</span>
+                  <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Ongole"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Sales with repeated labels:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Index is unique:"</span><span class="p">,</span> <span class="n">sales</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">is_unique</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">All entries of Guntur:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="s2">"Guntur"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Duplicated labels:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">sales</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Keep the first entry of each label:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="p">[</span><span class="o">~</span><span class="n">sales</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s2">"first"</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Total for each label (groupby level 0):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;, &quot;Kiran&quot;, &quot;Divya&quot;],
+                         &quot;course&quot;: [&quot;BSc&quot;, &quot;BCom&quot;, &quot;BSc&quot;, &quot;BA&quot;, &quot;BCom&quot;, &quot;BSc&quot;],
+                         &quot;marks&quot;: [78, 85, 62, 85, 70, 78]},
+                        index=[&quot;R04&quot;, &quot;R02&quot;, &quot;R06&quot;, &quot;R01&quot;, &quot;R05&quot;, &quot;R03&quot;])
+print(students)
+
+# Step 1: Sort by the index and by the column names
+print(&quot;\nSorted by index:&quot;)
+print(students.sort_index())
+print(&quot;\nSorted by index in descending order:&quot;)
+print(students.sort_index(ascending=False))
+print(&quot;\nColumns sorted by name:&quot;)
+print(students.sort_index(axis=1))
+
+# Step 2: Sort by values
+print(&quot;\nSorted by marks (highest first):&quot;)
+print(students.sort_values(&quot;marks&quot;, ascending=False))
+print(&quot;\nSorted by course, then by marks:&quot;)
+print(students.sort_values([&quot;course&quot;, &quot;marks&quot;], ascending=[True, False]))
+
+# Step 3: Rank values with different methods for ties
+students[&quot;rank_avg&quot;] = students[&quot;marks&quot;].rank(ascending=False)
+students[&quot;rank_min&quot;] = students[&quot;marks&quot;].rank(ascending=False, method=&quot;min&quot;)
+students[&quot;rank_dense&quot;] = students[&quot;marks&quot;].rank(ascending=False, method=&quot;dense&quot;)
+students[&quot;rank_first&quot;] = students[&quot;marks&quot;].rank(ascending=False, method=&quot;first&quot;)
+print(&quot;\nRanks of marks:&quot;)
+print(students)
+students = students[[&quot;name&quot;, &quot;course&quot;, &quot;marks&quot;]]
+
+# Step 4: Drop entries (rows and columns)
+print(&quot;\nAfter dropping rows R02 and R05:&quot;)
+print(students.drop([&quot;R02&quot;, &quot;R05&quot;]))
+print(&quot;\nAfter dropping the column course:&quot;)
+print(students.drop(columns=&quot;course&quot;))
+s = pd.Series([10, 20, 30, 40], index=[&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;])
+print(&quot;\nSeries after dropping &#x27;c&#x27;:&quot;)
+print(s.drop(&quot;c&quot;))
+
+# Step 5: Handle duplicate index labels
+sales = pd.Series([520, 480, 610, 390, 455],
+                  index=[&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Ongole&quot;, &quot;Nellore&quot;])
+print(&quot;\nSales with repeated labels:&quot;)
+print(sales)
+print(&quot;Index is unique:&quot;, sales.index.is_unique)
+print(&quot;\nAll entries of Guntur:&quot;)
+print(sales[&quot;Guntur&quot;])
+print(&quot;\nDuplicated labels:&quot;, list(sales.index[sales.index.duplicated()]))
+print(&quot;\nKeep the first entry of each label:&quot;)
+print(sales[~sales.index.duplicated(keep=&quot;first&quot;)])
+print(&quot;\nTotal for each label (groupby level 0):&quot;)
+print(sales.groupby(level=0).sum())</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab08.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>      name course  marks
+R04   Ravi    BSc     78
+R02   Sita   BCom     85
+R06  Arjun    BSc     62
+R01  Meena     BA     85
+R05  Kiran   BCom     70
+R03  Divya    BSc     78
+
+Sorted by index:
+      name course  marks
+R01  Meena     BA     85
+R02   Sita   BCom     85
+R03  Divya    BSc     78
+R04   Ravi    BSc     78
+R05  Kiran   BCom     70
+R06  Arjun    BSc     62
+
+Sorted by index in descending order:
+      name course  marks
+R06  Arjun    BSc     62
+R05  Kiran   BCom     70
+R04   Ravi    BSc     78
+R03  Divya    BSc     78
+R02   Sita   BCom     85
+R01  Meena     BA     85
+
+Columns sorted by name:
+    course  marks   name
+R04    BSc     78   Ravi
+R02   BCom     85   Sita
+R06    BSc     62  Arjun
+R01     BA     85  Meena
+R05   BCom     70  Kiran
+R03    BSc     78  Divya
+
+Sorted by marks (highest first):
+      name course  marks
+R02   Sita   BCom     85
+R01  Meena     BA     85
+R04   Ravi    BSc     78
+R03  Divya    BSc     78
+R05  Kiran   BCom     70
+R06  Arjun    BSc     62
+
+Sorted by course, then by marks:
+      name course  marks
+R01  Meena     BA     85
+R02   Sita   BCom     85
+R05  Kiran   BCom     70
+R04   Ravi    BSc     78
+R03  Divya    BSc     78
+R06  Arjun    BSc     62
+
+Ranks of marks:
+      name course  marks  rank_avg  rank_min  rank_dense  rank_first
+R04   Ravi    BSc     78       3.5       3.0         2.0         3.0
+R02   Sita   BCom     85       1.5       1.0         1.0         1.0
+R06  Arjun    BSc     62       6.0       6.0         4.0         6.0
+R01  Meena     BA     85       1.5       1.0         1.0         2.0
+R05  Kiran   BCom     70       5.0       5.0         3.0         5.0
+R03  Divya    BSc     78       3.5       3.0         2.0         4.0
+
+After dropping rows R02 and R05:
+      name course  marks
+R04   Ravi    BSc     78
+R06  Arjun    BSc     62
+R01  Meena     BA     85
+R03  Divya    BSc     78
+
+After dropping the column course:
+      name  marks
+R04   Ravi     78
+R02   Sita     85
+R06  Arjun     62
+R01  Meena     85
+R05  Kiran     70
+R03  Divya     78
+
+Series after dropping &#x27;c&#x27;:
+a    10
+b    20
+d    40
+dtype: int64
+
+Sales with repeated labels:
+Guntur     520
+Nellore    480
+Guntur     610
+Ongole     390
+Nellore    455
+dtype: int64
+Index is unique: False
+
+All entries of Guntur:
+Guntur    520
+Guntur    610
+dtype: int64
+
+Duplicated labels: [&#x27;Guntur&#x27;, &#x27;Nellore&#x27;]
+
+Keep the first entry of each label:
+Guntur     520
+Nellore    480
+Ongole     390
+dtype: int64
+
+Total for each label (groupby level 0):
+Guntur     1130
+Nellore     935
+Ongole      390
+dtype: int64</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 sorts the rows by their labels with sort_index(), in ascending and descending order, and sorts the column names with axis=1.</li><li>Step 2 sorts by the values of one column, and then by two columns: course in ascending order and, within each course, marks in descending order.</li><li>Step 3 ranks the marks from the highest. Sita and Meena both have 85: the default method &#x27;average&#x27; gives both 1.5, &#x27;min&#x27; gives both 1, &#x27;dense&#x27; gives both 1 and continues with 2, and &#x27;first&#x27; gives 1 and 2 in the order they appear.</li><li>Step 4 removes rows by label with drop() and a column with drop(columns=...). drop() returns a new object and leaves the original unchanged.</li><li>Step 5 handles repeated labels. is_unique is False, sales[&#x27;Guntur&#x27;] returns both Guntur entries, duplicated() marks the second and later copies, ~duplicated() keeps the first of each label, and groupby(level=0).sum() combines them into one total per label.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;, &quot;Meena&quot;, &quot;Kiran&quot;, &quot;Divya&quot;],
+                         &quot;course&quot;: [&quot;BSc&quot;, &quot;BCom&quot;, &quot;BSc&quot;, &quot;BA&quot;, &quot;BCom&quot;, &quot;BSc&quot;],
+                         &quot;marks&quot;: [78, 85, 62, 85, 70, 78]},
+                        index=[&quot;R04&quot;, &quot;R02&quot;, &quot;R06&quot;, &quot;R01&quot;, &quot;R05&quot;, &quot;R03&quot;])
+print(students)
+
+# Step 1: Sort by the index and by the column names
+print(&quot;\nSorted by index:&quot;)
+print(students.sort_index())
+print(&quot;\nSorted by index in descending order:&quot;)
+print(students.sort_index(ascending=False))
+print(&quot;\nColumns sorted by name:&quot;)
+print(students.sort_index(axis=1))
+
+# Step 2: Sort by values
+print(&quot;\nSorted by marks (highest first):&quot;)
+print(students.sort_values(&quot;marks&quot;, ascending=False))
+print(&quot;\nSorted by course, then by marks:&quot;)
+print(students.sort_values([&quot;course&quot;, &quot;marks&quot;], ascending=[True, False]))
+
+# Step 3: Rank values with different methods for ties
+students[&quot;rank_avg&quot;] = students[&quot;marks&quot;].rank(ascending=False)
+students[&quot;rank_min&quot;] = students[&quot;marks&quot;].rank(ascending=False, method=&quot;min&quot;)
+students[&quot;rank_dense&quot;] = students[&quot;marks&quot;].rank(ascending=False, method=&quot;dense&quot;)
+students[&quot;rank_first&quot;] = students[&quot;marks&quot;].rank(ascending=False, method=&quot;first&quot;)
+print(&quot;\nRanks of marks:&quot;)
+print(students)
+students = students[[&quot;name&quot;, &quot;course&quot;, &quot;marks&quot;]]
+
+# Step 4: Drop entries (rows and columns)
+print(&quot;\nAfter dropping rows R02 and R05:&quot;)
+print(students.drop([&quot;R02&quot;, &quot;R05&quot;]))
+print(&quot;\nAfter dropping the column course:&quot;)
+print(students.drop(columns=&quot;course&quot;))
+s = pd.Series([10, 20, 30, 40], index=[&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;])
+print(&quot;\nSeries after dropping &#x27;c&#x27;:&quot;)
+print(s.drop(&quot;c&quot;))
+
+# Step 5: Handle duplicate index labels
+sales = pd.Series([520, 480, 610, 390, 455],
+                  index=[&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Ongole&quot;, &quot;Nellore&quot;])
+print(&quot;\nSales with repeated labels:&quot;)
+print(sales)
+print(&quot;Index is unique:&quot;, sales.index.is_unique)
+print(&quot;\nAll entries of Guntur:&quot;)
+print(sales[&quot;Guntur&quot;])
+print(&quot;\nDuplicated labels:&quot;, list(sales.index[sales.index.duplicated()]))
+print(&quot;\nKeep the first entry of each label:&quot;)
+print(sales[~sales.index.duplicated(keep=&quot;first&quot;)])
+print(&quot;\nTotal for each label (groupby level 0):&quot;)
+print(sales.groupby(level=0).sum())</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical08</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab08.py</code> with <b>Download</b> and run <code>py -3.15 lab08.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What is the difference between sort_index() and sort_values()?</summary><p>sort_index() sorts by the row (or column) labels; sort_values() sorts by the values of one or more columns.</p></details><details class="qa"><summary>Q2. What rank does method=&#x27;dense&#x27; give after a tie?</summary><p>The next whole number, without any gap, such as 1, 1, 2.</p></details><details class="qa"><summary>Q3. Does drop() change the original DataFrame?</summary><p>No. It returns a new DataFrame unless the result is stored back.</p></details><details class="qa"><summary>Q4. How do you check whether an index has duplicate labels?</summary><p>With the attribute index.is_unique, which is False when a label repeats.</p></details><details class="qa"><summary>Q5. What does keep=&#x27;first&#x27; mean in duplicated()?</summary><p>The first occurrence is not marked; only the later repeats are marked True.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab07.html"><small>&larr; Previous</small>Practical 7</a><a class="pn next" href="lab09.html"><small>Next &rarr;</small>Practical 9</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

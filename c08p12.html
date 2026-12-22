@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 8.12: Extract the Parts of Vehicle Numbers with str.extract() | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 8.12 of Python for Data Analysis and Visualization: Program to Extract the Parts of Vehicle Numbers with str.extract()">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch08.html">Chapter 8</a> &rsaquo; Program 8.12</p>
+<p class="kicker">Chapter 8 &middot; String Operations and Feature Engineering &middot; Program 12 of 18</p>
+<h1><span class="num">Program 8.12</span> Extract the Parts of Vehicle Numbers with str.extract()</h1>
+<p class="sec">Section 8.4 Vectorized String Functions &middot; 2. Extracting Text with Patterns</p>
+<section><h2>About this program</h2><p>Program 8.12 extracts the parts of three vehicle numbers, first with numbered groups and then with named groups, and stores the district code as a new column.</p></section>
+<section><h2>Program</h2><div class="code" data-file="c08p12.py">
+ <div class="codehead"><span class="fname">c08p12.py <small>16 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c08p12.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">vehicles</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"number"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"AP 31 BK 4521"</span><span class="p">,</span> <span class="s2">"AP 39 C 1234"</span><span class="p">,</span>
+                                    <span class="s2">"AP 16 EA 7788"</span><span class="p">]})</span>
+
+<span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"([A-Z]</span><span class="si">{2}</span><span class="s2">) (\d</span><span class="si">{2}</span><span class="s2">) ([A-Z]{1,2}) (\d</span><span class="si">{4}</span><span class="s2">)"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vehicles</span><span class="p">[</span><span class="s2">"number"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">pattern</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"(?P&lt;state&gt;[A-Z]</span><span class="si">{2}</span><span class="s2">) (?P&lt;district&gt;\d</span><span class="si">{2}</span><span class="s2">)"</span>
+<span class="n">parts</span> <span class="o">=</span> <span class="n">vehicles</span><span class="p">[</span><span class="s2">"number"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="n">vehicles</span><span class="p">[</span><span class="s2">"district"</span><span class="p">]</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="s2">"district"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vehicles</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+vehicles = pd.DataFrame({&quot;number&quot;: [&quot;AP 31 BK 4521&quot;, &quot;AP 39 C 1234&quot;,
+                                    &quot;AP 16 EA 7788&quot;]})
+
+pattern = r&quot;([A-Z]{2}) (\d{2}) ([A-Z]{1,2}) (\d{4})&quot;
+print(vehicles[&quot;number&quot;].str.extract(pattern))
+print()
+
+pattern = r&quot;(?P&lt;state&gt;[A-Z]{2}) (?P&lt;district&gt;\d{2})&quot;
+parts = vehicles[&quot;number&quot;].str.extract(pattern)
+print(parts)
+print()
+
+vehicles[&quot;district&quot;] = parts[&quot;district&quot;].astype(int)
+print(vehicles)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c08p12.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>    0   1   2     3
+0  AP  31  BK  4521
+1  AP  39   C  1234
+2  AP  16  EA  7788
+
+  state district
+0    AP       31
+1    AP       39
+2    AP       16
+
+          number  district
+0  AP 31 BK 4521        31
+1   AP 39 C 1234        39
+2  AP 16 EA 7788        16</pre></details></section>
+<section><h2>How the program works</h2><p>The groups of the second pattern are named state and district, so the table has these two names as its column headings. The extracted values are text, so astype(int) converts the district codes into the integers 31, 39 and 16 before they are stored in the new column district of vehicles.</p></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+vehicles = pd.DataFrame({&quot;number&quot;: [&quot;AP 31 BK 4521&quot;, &quot;AP 39 C 1234&quot;,
+                                    &quot;AP 16 EA 7788&quot;]})
+
+pattern = r&quot;([A-Z]{2}) (\d{2}) ([A-Z]{1,2}) (\d{4})&quot;
+print(vehicles[&quot;number&quot;].str.extract(pattern))
+print()
+
+pattern = r&quot;(?P&lt;state&gt;[A-Z]{2}) (?P&lt;district&gt;\d{2})&quot;
+parts = vehicles[&quot;number&quot;].str.extract(pattern)
+print(parts)
+print()
+
+vehicles[&quot;district&quot;] = parts[&quot;district&quot;].astype(int)
+print(vehicles)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol><p class="muted">Libraries used: pandas. See <a href="setup.html">Setup</a> to install them.</p></section>
+<nav class="prevnext"><a class="pn prev" href="c08p11.html"><small>&larr; Previous</small>Program 8.11</a><a class="pn next" href="c08p13.html"><small>Next &rarr;</small>Program 8.13</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

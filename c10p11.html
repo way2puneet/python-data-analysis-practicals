@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 10.11: Summarize Data by the Levels of an Index | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Program 10.11 of Python for Data Analysis and Visualization: Program to Summarize Data by the Levels of an Index">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="on">Chapters</a>
+<a href="index.html#labs" class="">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="ch10.html">Chapter 10</a> &rsaquo; Program 10.11</p>
+<p class="kicker">Chapter 10 &middot; Reshaping and Summary Statistics &middot; Program 11 of 11</p>
+<h1><span class="num">Program 10.11</span> Summarize Data by the Levels of an Index</h1>
+<p class="sec">Section 10.4.2 Summary Statistics by Level</p>
+<section><h2>About this program</h2><p>Such groups are formed with the argument level= of groupby(), in place of a column name. The level may be given by its number, as in groupby(level=0) for the outer level, or by its name, as in groupby(level=&quot;city&quot;).</p><p>A DataFrame with a hierarchical index is summarized by level in the same way, and the summary function is applied to every column. The method agg() may also be used after grouping by level. Program 10.11 summarizes the column sales of the DataFrame store of <a href="c10p02.html">Program 10.2</a> by both levels, and the whole DataFrame by the level city.</p></section>
+<div class="note"><b>Run order:</b> this program uses the data created by <a href="c10p02.html">Program 10.2</a>. In Jupyter Notebook, run Program 10.2 first in the same notebook. The Run button on this page does that for you automatically.</div>
+<section><h2>Program</h2><div class="code" data-file="c10p11.py">
+ <div class="codehead"><span class="fname">c10p11.py <small>6 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/c10p11.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="c1"># store is the DataFrame created in Program 10.2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">store</span><span class="p">[</span><span class="s2">"sales"</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">store</span><span class="p">[</span><span class="s2">"sales"</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"quarter"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">store</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"city"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">]))</span>
+</code></pre>
+ <textarea class="src" hidden># store is the DataFrame created in Program 10.2
+print(store[&quot;sales&quot;].groupby(level=0).sum())
+print()
+print(store[&quot;sales&quot;].groupby(level=&quot;quarter&quot;).mean())
+print()
+print(store.groupby(level=&quot;city&quot;).agg([&quot;min&quot;, &quot;max&quot;]))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/c10p11.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>city
+Tirupati      1260
+Vijayawada    1580
+Name: sales, dtype: int64
+
+quarter
+Q1    415.0
+Q2    465.0
+Q3    540.0
+Name: sales, dtype: float64
+
+           sales      expenses     
+             min  max      min  max
+city                               
+Tirupati     380  470      300  350
+Vijayawada   450  610      340  430</pre></details></section>
+<section><h2>How the program works</h2><p>The call groupby(level=0) groups the values by the outer level city, so the three quarters of Tirupati add up to 380 + 410 + 470 = 1260. With level=&quot;quarter&quot;, each quarter is the mean of the two stores, such as (380 + 450) / 2 = 415.0 for Q1. In the last table, agg() gives the smallest and the largest value of both columns for each store.</p><p>Older versions of pandas also allowed a level to be passed directly to a summary method, as in sales.sum(level=&quot;city&quot;), but this argument has been removed and now raises a TypeError.</p><p>Grouping by a column and grouping by a level produce the same kind of summary, and they differ only in where the group labels are taken from, as compared in Table 10.5.</p></section>
+<section class="runner" id="run" data-deps="[&quot;import pandas as pd\n\ndf = pd.DataFrame({\&quot;city\&quot;: [\&quot;Tirupati\&quot;, \&quot;Tirupati\&quot;, \&quot;Tirupati\&quot;,\n                            \&quot;Vijayawada\&quot;, \&quot;Vijayawada\&quot;, \&quot;Vijayawada\&quot;],\n                   \&quot;quarter\&quot;: [\&quot;Q1\&quot;, \&quot;Q2\&quot;, \&quot;Q3\&quot;, \&quot;Q1\&quot;, \&quot;Q2\&quot;, \&quot;Q3\&quot;],\n                   \&quot;sales\&quot;: [380, 410, 470, 450, 520, 610],\n                   \&quot;expenses\&quot;: [300, 320, 350, 340, 390, 430]})\n\nstore = df.set_index([\&quot;city\&quot;, \&quot;quarter\&quot;])\nprint(store)\nprint()\nprint(store.index.names)&quot;]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code"># store is the DataFrame created in Program 10.2
+print(store[&quot;sales&quot;].groupby(level=0).sum())
+print()
+print(store[&quot;sales&quot;].groupby(level=&quot;quarter&quot;).mean())
+print()
+print(store.groupby(level=&quot;city&quot;).agg([&quot;min&quot;, &quot;max&quot;]))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Running it in Jupyter Notebook</h2><ol><li>Start Jupyter Notebook from your working folder (for example <code>cd Documents\DataAnalysis</code> and then <code>py -3.15 -m notebook</code>).</li><li>Open a new notebook, or the chapter notebook, and click in an empty code cell.</li><li>Run <a href="c10p02.html">Program 10.2</a> in an earlier cell of the same notebook first.</li><li>Click <b>Copy Code</b> above and paste the program into the cell (Ctrl + V).</li><li>Press <b>Shift + Enter</b> to run the cell. The output appears directly below it.</li></ol></section>
+<nav class="prevnext"><a class="pn prev" href="c10p10.html"><small>&larr; Previous</small>Program 10.10</a><a class="pn next" href="c11p01.html"><small>Next &rarr;</small>Program 11.1</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

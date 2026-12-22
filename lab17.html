@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 17: Compute Summary Statistics Grouped by Levels or Categories | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 17: Compute Summary Statistics Grouped by Levels or Categories">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 17</p>
+<p class="kicker lab">Lab Practical 17 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 17</span> Compute Summary Statistics Grouped by Levels or Categories</h1>
+<p class="sec">Chapter 10: Reshaping and Summary Statistics &middot; Based on Programs <a href="c10p08.html">10.8</a>, <a href="c10p09.html">10.9</a>, <a href="c10p10.html">10.10</a>, <a href="c10p11.html">10.11</a></p>
+<section><h2>Aim</h2><p>To compute summary statistics of a DataFrame as a whole and for groups formed by one or two categorical columns or by the levels of a hierarchical index.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab17.py">
+ <div class="codehead"><span class="fname">lab17.py <small>49 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab17.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">bills</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Kurnool"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span>
+                               <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Kurnool"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">],</span>
+                      <span class="s2">"section"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Grocery"</span><span class="p">,</span> <span class="s2">"Dairy"</span><span class="p">,</span> <span class="s2">"Dairy"</span><span class="p">,</span> <span class="s2">"Grocery"</span><span class="p">,</span> <span class="s2">"Grocery"</span><span class="p">,</span>
+                                  <span class="s2">"Grocery"</span><span class="p">,</span> <span class="s2">"Dairy"</span><span class="p">,</span> <span class="s2">"Dairy"</span><span class="p">],</span>
+                      <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mi">850</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">250</span><span class="p">,</span> <span class="mi">620</span><span class="p">,</span> <span class="mi">540</span><span class="p">,</span> <span class="mi">410</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">360</span><span class="p">],</span>
+                      <span class="s2">"items"</span><span class="p">:</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bills</span><span class="p">)</span>
+
+<span class="c1"># Step 1: Summary statistics of the whole data</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Summary of the numeric columns:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bills</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1"># Step 2: Group by one category</span>
+<span class="n">by_city</span> <span class="o">=</span> <span class="n">bills</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"city"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Total amount of each city:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_city</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Average amount of each city:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_city</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Number of bills in each city:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_city</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+
+<span class="c1"># Step 3: Group by two categories</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Total amount by city and section:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bills</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"city"</span><span class="p">,</span> <span class="s2">"section"</span><span class="p">])[</span><span class="s2">"amount"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">The same result as a table (unstack):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bills</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"city"</span><span class="p">,</span> <span class="s2">"section"</span><span class="p">])[</span><span class="s2">"amount"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># Step 4: Several statistics at once with agg()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Several statistics of amount for each city:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_city</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"count"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Different statistics for different columns (named aggregation):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bills</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"section"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">total_amount</span><span class="o">=</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span>
+                                   <span class="n">average_items</span><span class="o">=</span><span class="p">(</span><span class="s2">"items"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+                                   <span class="n">bills</span><span class="o">=</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">)))</span>
+
+<span class="c1"># Step 5: Summary statistics by the levels of a hierarchical index</span>
+<span class="n">indexed</span> <span class="o">=</span> <span class="n">bills</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"city"</span><span class="p">,</span> <span class="s2">"section"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Total by the level city:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">indexed</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"city"</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Maximum by the level section:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">indexed</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"section"</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+
+<span class="c1"># Step 6: Add a group statistic to every row with transform()</span>
+<span class="n">bills</span><span class="p">[</span><span class="s2">"city_avg"</span><span class="p">]</span> <span class="o">=</span> <span class="n">by_city</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"mean"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">bills</span><span class="p">[</span><span class="s2">"above_avg"</span><span class="p">]</span> <span class="o">=</span> <span class="n">bills</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">bills</span><span class="p">[</span><span class="s2">"city_avg"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Each bill compared with the average of its city:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bills</span><span class="p">)</span>
+</code></pre>
+ <textarea class="src" hidden>import pandas as pd
+
+bills = pd.DataFrame({&quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Kurnool&quot;, &quot;Nellore&quot;,
+                               &quot;Guntur&quot;, &quot;Kurnool&quot;, &quot;Nellore&quot;],
+                      &quot;section&quot;: [&quot;Grocery&quot;, &quot;Dairy&quot;, &quot;Dairy&quot;, &quot;Grocery&quot;, &quot;Grocery&quot;,
+                                  &quot;Grocery&quot;, &quot;Dairy&quot;, &quot;Dairy&quot;],
+                      &quot;amount&quot;: [850, 300, 250, 620, 540, 410, 180, 360],
+                      &quot;items&quot;: [12, 4, 3, 9, 8, 6, 2, 5]})
+print(bills)
+
+# Step 1: Summary statistics of the whole data
+print(&quot;\nSummary of the numeric columns:&quot;)
+print(bills.describe().round(2))
+
+# Step 2: Group by one category
+by_city = bills.groupby(&quot;city&quot;)
+print(&quot;\nTotal amount of each city:&quot;)
+print(by_city[&quot;amount&quot;].sum())
+print(&quot;\nAverage amount of each city:&quot;)
+print(by_city[&quot;amount&quot;].mean().round(2))
+print(&quot;\nNumber of bills in each city:&quot;)
+print(by_city.size())
+
+# Step 3: Group by two categories
+print(&quot;\nTotal amount by city and section:&quot;)
+print(bills.groupby([&quot;city&quot;, &quot;section&quot;])[&quot;amount&quot;].sum())
+print(&quot;\nThe same result as a table (unstack):&quot;)
+print(bills.groupby([&quot;city&quot;, &quot;section&quot;])[&quot;amount&quot;].sum().unstack(fill_value=0))
+
+# Step 4: Several statistics at once with agg()
+print(&quot;\nSeveral statistics of amount for each city:&quot;)
+print(by_city[&quot;amount&quot;].agg([&quot;count&quot;, &quot;sum&quot;, &quot;mean&quot;, &quot;min&quot;, &quot;max&quot;]).round(2))
+print(&quot;\nDifferent statistics for different columns (named aggregation):&quot;)
+print(bills.groupby(&quot;section&quot;).agg(total_amount=(&quot;amount&quot;, &quot;sum&quot;),
+                                   average_items=(&quot;items&quot;, &quot;mean&quot;),
+                                   bills=(&quot;amount&quot;, &quot;count&quot;)))
+
+# Step 5: Summary statistics by the levels of a hierarchical index
+indexed = bills.set_index([&quot;city&quot;, &quot;section&quot;])
+print(&quot;\nTotal by the level city:&quot;)
+print(indexed[&quot;amount&quot;].groupby(level=&quot;city&quot;).sum())
+print(&quot;\nMaximum by the level section:&quot;)
+print(indexed[&quot;amount&quot;].groupby(level=&quot;section&quot;).max())
+
+# Step 6: Add a group statistic to every row with transform()
+bills[&quot;city_avg&quot;] = by_city[&quot;amount&quot;].transform(&quot;mean&quot;).round(2)
+bills[&quot;above_avg&quot;] = bills[&quot;amount&quot;] &gt; bills[&quot;city_avg&quot;]
+print(&quot;\nEach bill compared with the average of its city:&quot;)
+print(bills)</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab17.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>      city  section  amount  items
+0   Guntur  Grocery     850     12
+1  Nellore    Dairy     300      4
+2   Guntur    Dairy     250      3
+3  Kurnool  Grocery     620      9
+4  Nellore  Grocery     540      8
+5   Guntur  Grocery     410      6
+6  Kurnool    Dairy     180      2
+7  Nellore    Dairy     360      5
+
+Summary of the numeric columns:
+       amount  items
+count    8.00   8.00
+mean   438.75   6.12
+std    220.74   3.36
+min    180.00   2.00
+25%    287.50   3.75
+50%    385.00   5.50
+75%    560.00   8.25
+max    850.00  12.00
+
+Total amount of each city:
+city
+Guntur     1510
+Kurnool     800
+Nellore    1200
+Name: amount, dtype: int64
+
+Average amount of each city:
+city
+Guntur     503.33
+Kurnool    400.00
+Nellore    400.00
+Name: amount, dtype: float64
+
+Number of bills in each city:
+city
+Guntur     3
+Kurnool    2
+Nellore    3
+dtype: int64
+
+Total amount by city and section:
+city     section
+Guntur   Dairy       250
+         Grocery    1260
+Kurnool  Dairy       180
+         Grocery     620
+Nellore  Dairy       660
+         Grocery     540
+Name: amount, dtype: int64
+
+The same result as a table (unstack):
+section  Dairy  Grocery
+city                   
+Guntur     250     1260
+Kurnool    180      620
+Nellore    660      540
+
+Several statistics of amount for each city:
+         count   sum    mean  min  max
+city                                  
+Guntur       3  1510  503.33  250  850
+Kurnool      2   800  400.00  180  620
+Nellore      3  1200  400.00  300  540
+
+Different statistics for different columns (named aggregation):
+         total_amount  average_items  bills
+section                                    
+Dairy            1090           3.50      4
+Grocery          2420           8.75      4
+
+Total by the level city:
+city
+Guntur     1510
+Kurnool     800
+Nellore    1200
+Name: amount, dtype: int64
+
+Maximum by the level section:
+section
+Dairy      360
+Grocery    850
+Name: amount, dtype: int64
+
+Each bill compared with the average of its city:
+      city  section  amount  items  city_avg  above_avg
+0   Guntur  Grocery     850     12    503.33       True
+1  Nellore    Dairy     300      4    400.00      False
+2   Guntur    Dairy     250      3    503.33      False
+3  Kurnool  Grocery     620      9    400.00       True
+4  Nellore  Grocery     540      8    400.00       True
+5   Guntur  Grocery     410      6    503.33      False
+6  Kurnool    Dairy     180      2    400.00      False
+7  Nellore    Dairy     360      5    400.00      False</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 summarizes all numeric columns with describe().</li><li>Step 2 groups the bills by city with groupby(&#x27;city&#x27;). sum(), mean() and size() are then calculated separately for each city: Guntur has 3 bills with a total of ₹1510.</li><li>Step 3 groups by two columns, giving a Series with a two-level index (city, section); unstack() turns it into a city × section table.</li><li>Step 4 uses agg() with a list to calculate several statistics in one step, and named aggregation (new_name=(column, function)) to calculate different statistics for different columns.</li><li>Step 5 sets city and section as a hierarchical index and groups by one of its levels with groupby(level=...).</li><li>Step 6 uses transform(&#x27;mean&#x27;), which returns the group average on every row, so each bill can be compared with the average of its own city.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import pandas as pd
+
+bills = pd.DataFrame({&quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Kurnool&quot;, &quot;Nellore&quot;,
+                               &quot;Guntur&quot;, &quot;Kurnool&quot;, &quot;Nellore&quot;],
+                      &quot;section&quot;: [&quot;Grocery&quot;, &quot;Dairy&quot;, &quot;Dairy&quot;, &quot;Grocery&quot;, &quot;Grocery&quot;,
+                                  &quot;Grocery&quot;, &quot;Dairy&quot;, &quot;Dairy&quot;],
+                      &quot;amount&quot;: [850, 300, 250, 620, 540, 410, 180, 360],
+                      &quot;items&quot;: [12, 4, 3, 9, 8, 6, 2, 5]})
+print(bills)
+
+# Step 1: Summary statistics of the whole data
+print(&quot;\nSummary of the numeric columns:&quot;)
+print(bills.describe().round(2))
+
+# Step 2: Group by one category
+by_city = bills.groupby(&quot;city&quot;)
+print(&quot;\nTotal amount of each city:&quot;)
+print(by_city[&quot;amount&quot;].sum())
+print(&quot;\nAverage amount of each city:&quot;)
+print(by_city[&quot;amount&quot;].mean().round(2))
+print(&quot;\nNumber of bills in each city:&quot;)
+print(by_city.size())
+
+# Step 3: Group by two categories
+print(&quot;\nTotal amount by city and section:&quot;)
+print(bills.groupby([&quot;city&quot;, &quot;section&quot;])[&quot;amount&quot;].sum())
+print(&quot;\nThe same result as a table (unstack):&quot;)
+print(bills.groupby([&quot;city&quot;, &quot;section&quot;])[&quot;amount&quot;].sum().unstack(fill_value=0))
+
+# Step 4: Several statistics at once with agg()
+print(&quot;\nSeveral statistics of amount for each city:&quot;)
+print(by_city[&quot;amount&quot;].agg([&quot;count&quot;, &quot;sum&quot;, &quot;mean&quot;, &quot;min&quot;, &quot;max&quot;]).round(2))
+print(&quot;\nDifferent statistics for different columns (named aggregation):&quot;)
+print(bills.groupby(&quot;section&quot;).agg(total_amount=(&quot;amount&quot;, &quot;sum&quot;),
+                                   average_items=(&quot;items&quot;, &quot;mean&quot;),
+                                   bills=(&quot;amount&quot;, &quot;count&quot;)))
+
+# Step 5: Summary statistics by the levels of a hierarchical index
+indexed = bills.set_index([&quot;city&quot;, &quot;section&quot;])
+print(&quot;\nTotal by the level city:&quot;)
+print(indexed[&quot;amount&quot;].groupby(level=&quot;city&quot;).sum())
+print(&quot;\nMaximum by the level section:&quot;)
+print(indexed[&quot;amount&quot;].groupby(level=&quot;section&quot;).max())
+
+# Step 6: Add a group statistic to every row with transform()
+bills[&quot;city_avg&quot;] = by_city[&quot;amount&quot;].transform(&quot;mean&quot;).round(2)
+bills[&quot;above_avg&quot;] = bills[&quot;amount&quot;] &gt; bills[&quot;city_avg&quot;]
+print(&quot;\nEach bill compared with the average of its city:&quot;)
+print(bills)</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical17</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab17.py</code> with <b>Download</b> and run <code>py -3.15 lab17.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What does groupby() do?</summary><p>It splits the rows into groups by the values of a column, applies a function to each group and combines the results.</p></details><details class="qa"><summary>Q2. What is the difference between size() and count()?</summary><p>size() counts all rows of each group; count() counts only non-missing values.</p></details><details class="qa"><summary>Q3. How do you calculate several statistics in one step?</summary><p>With agg(), such as agg([&#x27;sum&#x27;, &#x27;mean&#x27;, &#x27;max&#x27;]).</p></details><details class="qa"><summary>Q4. How do you group by a level of a hierarchical index?</summary><p>With groupby(level=&#x27;city&#x27;) or groupby(level=0).</p></details><details class="qa"><summary>Q5. What is the difference between agg() and transform()?</summary><p>agg() returns one row per group; transform() returns a result of the same length as the original data.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab16.html"><small>&larr; Previous</small>Practical 16</a><a class="pn next" href="lab18.html"><small>Next &rarr;</small>Practical 18</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

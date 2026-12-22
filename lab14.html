@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical 14: Create Dummy Variables and Perform Permutations and Random Sampling | Python for Data Analysis and Visualization</title>
+<meta name="description" content="Lab Practical 14: Create Dummy Variables and Perform Permutations and Random Sampling">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html"><span class="logo">Py</span><span><b>Python for Data Analysis</b><small>Practical Companion</small></span></a>
+  <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
+  <nav><a href="index.html" class="">Home</a>
+<a href="index.html#chapters" class="">Chapters</a>
+<a href="index.html#labs" class="on">Lab Practicals</a>
+<a href="setup.html" class="">Setup</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> &rsaquo; <a href="index.html#labs">Lab Practicals</a> &rsaquo; Practical 14</p>
+<p class="kicker lab">Lab Practical 14 of 18 &middot; C9P</p>
+<h1><span class="num">Experiment 14</span> Create Dummy Variables and Perform Permutations and Random Sampling</h1>
+<p class="sec">Chapter 8: String Operations and Feature Engineering &middot; Based on Programs <a href="c08p15.html">8.15</a>, <a href="c08p16.html">8.16</a>, <a href="c08p17.html">8.17</a>, <a href="c08p18.html">8.18</a></p>
+<section><h2>Aim</h2><p>To convert categorical columns into dummy (indicator) variables, to shuffle rows with a permutation, and to draw random samples of rows with and without replacement.</p></section>
+<section><h2>Program</h2><div class="code" data-file="lab14.py">
+ <div class="codehead"><span class="fname">lab14.py <small>44 lines</small></span>
+  <span class="acts"><button class="btn" data-act="copy">Copy Code</button><a class="btn" href="code/lab14.py" download>Download</a><button class="btn run" data-act="run">&#9654; Run Program</button></span></div>
+ <pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arun"</span><span class="p">,</span> <span class="s2">"Priya"</span><span class="p">,</span> <span class="s2">"Kiran"</span><span class="p">,</span> <span class="s2">"Divya"</span><span class="p">],</span>
+                         <span class="s2">"city"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Ongole"</span><span class="p">,</span>
+                                  <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">],</span>
+                         <span class="s2">"stream"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BCom"</span><span class="p">,</span> <span class="s2">"BA"</span><span class="p">,</span> <span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BCom"</span><span class="p">],</span>
+                         <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">66</span><span class="p">]})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+
+<span class="c1"># Step 1: Create dummy (indicator) variables</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Dummy variables from the column city:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"city"</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Dummies with a prefix, joined to the data:"</span><span class="p">)</span>
+<span class="n">dummies</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"stream"</span><span class="p">],</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"stream"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="p">[[</span><span class="s2">"name"</span><span class="p">]]</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dummies</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">get_dummies() on the DataFrame, dropping the first category:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"city"</span><span class="p">],</span> <span class="n">drop_first</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">))</span>
+
+<span class="c1"># Step 2: Dummy variables from bins of a numeric column</span>
+<span class="n">bins</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">69</span><span class="p">,</span> <span class="mi">79</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>
+              <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"C"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Grade dummies from bins of marks:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">bins</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"grade"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">))</span>
+
+<span class="c1"># Step 3: Permutation - shuffle the rows</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">order</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">students</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Random order of positions:"</span><span class="p">,</span> <span class="n">order</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows in shuffled order:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="n">order</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">A permutation of the numbers 1 to 6:"</span><span class="p">,</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)))</span>
+
+<span class="c1"># Step 4: Random sampling</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Sample of 3 students without replacement:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Sample of 50</span><span class="si">% o</span><span class="s2">f the students:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">frac</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">boot</span> <span class="o">=</span> <span class="n">students</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Sample of 6 with replacement (rows may repeat):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">boot</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Different students in the sample:"</span><span class="p">,</span> <span class="n">boot</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Random choice of 5 cities:"</span><span class="p">,</span>
+      <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">(),</span> <span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+</code></pre>
+ <textarea class="src" hidden>import numpy as np
+import pandas as pd
+
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arun&quot;, &quot;Priya&quot;, &quot;Kiran&quot;, &quot;Divya&quot;],
+                         &quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Ongole&quot;,
+                                  &quot;Nellore&quot;, &quot;Guntur&quot;],
+                         &quot;stream&quot;: [&quot;BSc&quot;, &quot;BCom&quot;, &quot;BA&quot;, &quot;BSc&quot;, &quot;BSc&quot;, &quot;BCom&quot;],
+                         &quot;marks&quot;: [78, 85, 62, 91, 70, 66]})
+print(students)
+
+# Step 1: Create dummy (indicator) variables
+print(&quot;\nDummy variables from the column city:&quot;)
+print(pd.get_dummies(students[&quot;city&quot;], dtype=int))
+print(&quot;\nDummies with a prefix, joined to the data:&quot;)
+dummies = pd.get_dummies(students[&quot;stream&quot;], prefix=&quot;stream&quot;, dtype=int)
+print(students[[&quot;name&quot;]].join(dummies))
+print(&quot;\nget_dummies() on the DataFrame, dropping the first category:&quot;)
+print(pd.get_dummies(students, columns=[&quot;city&quot;], drop_first=True, dtype=int))
+
+# Step 2: Dummy variables from bins of a numeric column
+bins = pd.cut(students[&quot;marks&quot;], bins=[0, 69, 79, 100],
+              labels=[&quot;C&quot;, &quot;B&quot;, &quot;A&quot;])
+print(&quot;\nGrade dummies from bins of marks:&quot;)
+print(pd.get_dummies(bins, prefix=&quot;grade&quot;, dtype=int))
+
+# Step 3: Permutation - shuffle the rows
+rng = np.random.default_rng(seed=7)
+order = rng.permutation(len(students))
+print(&quot;\nRandom order of positions:&quot;, order)
+print(&quot;Rows in shuffled order:&quot;)
+print(students.take(order))
+print(&quot;\nA permutation of the numbers 1 to 6:&quot;, rng.permutation(np.arange(1, 7)))
+
+# Step 4: Random sampling
+print(&quot;\nSample of 3 students without replacement:&quot;)
+print(students.sample(n=3, random_state=1))
+print(&quot;\nSample of 50% of the students:&quot;)
+print(students.sample(frac=0.5, random_state=2))
+boot = students.sample(n=6, replace=True, random_state=3)
+print(&quot;\nSample of 6 with replacement (rows may repeat):&quot;)
+print(boot)
+print(&quot;Different students in the sample:&quot;, boot[&quot;name&quot;].nunique())
+print(&quot;\nRandom choice of 5 cities:&quot;,
+      rng.choice(students[&quot;city&quot;].unique(), size=5))</textarea>
+</div></section>
+<section><h2>Output</h2><figure class="shot"><img src="img/lab14.png" alt="Output of the program in Jupyter Notebook" loading="lazy"><figcaption>Output produced in Jupyter Notebook (Python 3.15)</figcaption></figure>
+<details class="txt"><summary>Output as text</summary><pre>    name     city stream  marks
+0   Ravi   Guntur    BSc     78
+1   Sita  Nellore   BCom     85
+2   Arun   Guntur     BA     62
+3  Priya   Ongole    BSc     91
+4  Kiran  Nellore    BSc     70
+5  Divya   Guntur   BCom     66
+
+Dummy variables from the column city:
+   Guntur  Nellore  Ongole
+0       1        0       0
+1       0        1       0
+2       1        0       0
+3       0        0       1
+4       0        1       0
+5       1        0       0
+
+Dummies with a prefix, joined to the data:
+    name  stream_BA  stream_BCom  stream_BSc
+0   Ravi          0            0           1
+1   Sita          0            1           0
+2   Arun          1            0           0
+3  Priya          0            0           1
+4  Kiran          0            0           1
+5  Divya          0            1           0
+
+get_dummies() on the DataFrame, dropping the first category:
+    name stream  marks  city_Nellore  city_Ongole
+0   Ravi    BSc     78             0            0
+1   Sita   BCom     85             1            0
+2   Arun     BA     62             0            0
+3  Priya    BSc     91             0            1
+4  Kiran    BSc     70             1            0
+5  Divya   BCom     66             0            0
+
+Grade dummies from bins of marks:
+   grade_C  grade_B  grade_A
+0        0        1        0
+1        0        0        1
+2        1        0        0
+3        0        0        1
+4        0        1        0
+5        1        0        0
+
+Random order of positions: [5 2 0 4 1 3]
+Rows in shuffled order:
+    name     city stream  marks
+5  Divya   Guntur   BCom     66
+2   Arun   Guntur     BA     62
+0   Ravi   Guntur    BSc     78
+4  Kiran  Nellore    BSc     70
+1   Sita  Nellore   BCom     85
+3  Priya   Ongole    BSc     91
+
+A permutation of the numbers 1 to 6: [6 1 5 2 4 3]
+
+Sample of 3 students without replacement:
+    name     city stream  marks
+2   Arun   Guntur     BA     62
+1   Sita  Nellore   BCom     85
+4  Kiran  Nellore    BSc     70
+
+Sample of 50% of the students:
+    name     city stream  marks
+4  Kiran  Nellore    BSc     70
+1   Sita  Nellore   BCom     85
+3  Priya   Ongole    BSc     91
+
+Sample of 6 with replacement (rows may repeat):
+    name     city stream  marks
+2   Arun   Guntur     BA     62
+0   Ravi   Guntur    BSc     78
+1   Sita  Nellore   BCom     85
+3  Priya   Ongole    BSc     91
+0   Ravi   Guntur    BSc     78
+0   Ravi   Guntur    BSc     78
+Different students in the sample: 4
+
+Random choice of 5 cities: [&#x27;Ongole&#x27; &#x27;Ongole&#x27; &#x27;Guntur&#x27; &#x27;Nellore&#x27; &#x27;Ongole&#x27;]</pre></details></section>
+<section><h2>How the program works</h2><ul class="steps"><li>Step 1 uses pd.get_dummies(), which creates one 0/1 column for each category; dtype=int shows 0 and 1 instead of False and True. prefix names the new columns, join() attaches them to the data, and drop_first=True leaves out the first category (Guntur), which can be inferred when all the other columns are 0.</li><li>Step 2 first divides the marks into ranges with pd.cut() (up to 69 = C, 70–79 = B, 80 and above = A) and then makes grade dummies from these bins.</li><li>Step 3 creates a random order of the positions 0 to 5 with rng.permutation() and rearranges the rows with take(). The seed 7 makes the order the same in every run.</li><li>Step 4 uses sample(). Without replacement, each row can appear only once. frac=0.5 takes half the rows. With replace=True, the same row can be drawn again, so Ravi appears three times and only 4 different students are in the sample.</li></ul></section>
+<section class="runner" id="run" data-deps="[]">
+ <h2>Run it yourself</h2>
+ <p class="muted">Edit the code below and press <b>Run</b>. Python runs inside this web page (Pyodide); nothing is installed on your computer. The first run downloads Python and the libraries, which takes 10&ndash;40 seconds; later runs are quick. The browser version of Python is 32-bit, so whole numbers may show as <code>int32</code> (4 bytes) instead of <code>int64</code>, and memory sizes and library versions may differ slightly from the recorded output.</p>
+ <textarea class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Program code">import numpy as np
+import pandas as pd
+
+students = pd.DataFrame({&quot;name&quot;: [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arun&quot;, &quot;Priya&quot;, &quot;Kiran&quot;, &quot;Divya&quot;],
+                         &quot;city&quot;: [&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Guntur&quot;, &quot;Ongole&quot;,
+                                  &quot;Nellore&quot;, &quot;Guntur&quot;],
+                         &quot;stream&quot;: [&quot;BSc&quot;, &quot;BCom&quot;, &quot;BA&quot;, &quot;BSc&quot;, &quot;BSc&quot;, &quot;BCom&quot;],
+                         &quot;marks&quot;: [78, 85, 62, 91, 70, 66]})
+print(students)
+
+# Step 1: Create dummy (indicator) variables
+print(&quot;\nDummy variables from the column city:&quot;)
+print(pd.get_dummies(students[&quot;city&quot;], dtype=int))
+print(&quot;\nDummies with a prefix, joined to the data:&quot;)
+dummies = pd.get_dummies(students[&quot;stream&quot;], prefix=&quot;stream&quot;, dtype=int)
+print(students[[&quot;name&quot;]].join(dummies))
+print(&quot;\nget_dummies() on the DataFrame, dropping the first category:&quot;)
+print(pd.get_dummies(students, columns=[&quot;city&quot;], drop_first=True, dtype=int))
+
+# Step 2: Dummy variables from bins of a numeric column
+bins = pd.cut(students[&quot;marks&quot;], bins=[0, 69, 79, 100],
+              labels=[&quot;C&quot;, &quot;B&quot;, &quot;A&quot;])
+print(&quot;\nGrade dummies from bins of marks:&quot;)
+print(pd.get_dummies(bins, prefix=&quot;grade&quot;, dtype=int))
+
+# Step 3: Permutation - shuffle the rows
+rng = np.random.default_rng(seed=7)
+order = rng.permutation(len(students))
+print(&quot;\nRandom order of positions:&quot;, order)
+print(&quot;Rows in shuffled order:&quot;)
+print(students.take(order))
+print(&quot;\nA permutation of the numbers 1 to 6:&quot;, rng.permutation(np.arange(1, 7)))
+
+# Step 4: Random sampling
+print(&quot;\nSample of 3 students without replacement:&quot;)
+print(students.sample(n=3, random_state=1))
+print(&quot;\nSample of 50% of the students:&quot;)
+print(students.sample(frac=0.5, random_state=2))
+boot = students.sample(n=6, replace=True, random_state=3)
+print(&quot;\nSample of 6 with replacement (rows may repeat):&quot;)
+print(boot)
+print(&quot;Different students in the sample:&quot;, boot[&quot;name&quot;].nunique())
+print(&quot;\nRandom choice of 5 cities:&quot;,
+      rng.choice(students[&quot;city&quot;].unique(), size=5))</textarea>
+ <div class="runbar"><button class="btn run" data-act="exec">&#9654; Run</button><button class="btn" data-act="reset">Reset code</button><span class="status" aria-live="polite"></span></div>
+ <div class="out" hidden></div>
+</section>
+<section><h2>Execution instructions</h2><ol><li>Install Python 3.15, Jupyter Notebook and the libraries as given on the <a href="setup.html">Setup</a> page (one time only).</li><li>Open Command Prompt, move to your practical folder (for example <code>cd Documents\DataAnalysis</code>) and start Jupyter with <code>py -3.15 -m notebook</code>.</li><li>Create a new notebook named <code>Practical14</code>, paste the program into a code cell with <b>Copy Code</b> and press <b>Shift + Enter</b>.</li><li>Compare the result with the output shown above. Alternatively, save the program as <code>lab14.py</code> with <b>Download</b> and run <code>py -3.15 lab14.py</code> in Command Prompt.</li></ol></section>
+<section><h2>Viva questions</h2><details class="qa"><summary>Q1. What is a dummy variable?</summary><p>A 0/1 column that shows whether a row belongs to one category.</p></details><details class="qa"><summary>Q2. Why is drop_first=True used?</summary><p>To avoid a redundant column, because the dropped category is known when all the other dummies are 0.</p></details><details class="qa"><summary>Q3. What is a permutation?</summary><p>A rearrangement of all the items in a random order, without repeating or leaving out any item.</p></details><details class="qa"><summary>Q4. What is the difference between sampling with and without replacement?</summary><p>Without replacement a row is selected at most once; with replacement the same row may be selected again.</p></details><details class="qa"><summary>Q5. What is the use of random_state?</summary><p>It fixes the seed so that the same sample is drawn every time.</p></details></section>
+<nav class="prevnext"><a class="pn prev" href="lab13.html"><small>&larr; Previous</small>Practical 13</a><a class="pn next" href="lab15.html"><small>Next &rarr;</small>Practical 15</a></nav>
+</main>
+<footer>
+ <div class="wrap">Companion website to the textbook <i>Python for Data Analysis and Visualization</i> by Dr. Puneet Kumar.</div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
